@@ -30,13 +30,13 @@ import (
 	gitlab "gitlab.com/gitlab-org/api/client-go/v3"
 	"golang.org/x/oauth2"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/common"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/forge"
+	"github.com/PorKeat/LynxCI/server/forge/common"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 const (

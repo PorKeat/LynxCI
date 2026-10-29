@@ -28,10 +28,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/forge"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	"github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 // newRPCForge connects the addon RPC client to an RPC server backed by impl
@@ -138,16 +138,16 @@ func TestRPCRoundTrip(t *testing.T) {
 
 	t.Run("file and dir", func(t *testing.T) {
 		impl := forge_mocks.NewMockForge(t)
-		impl.On("File", mock.Anything, user, repo, pipeline, ".woodpecker.yaml").Return([]byte("steps: []"), nil)
-		meta := []*types.FileMeta{{Name: ".woodpecker/a.yaml", Data: []byte("a")}}
-		impl.On("Dir", mock.Anything, user, repo, pipeline, ".woodpecker").Return(meta, nil)
+		impl.On("File", mock.Anything, user, repo, pipeline, ".lynx-ci.yaml").Return([]byte("steps: []"), nil)
+		meta := []*types.FileMeta{{Name: ".lynx-ci/a.yaml", Data: []byte("a")}}
+		impl.On("Dir", mock.Anything, user, repo, pipeline, ".lynx-ci").Return(meta, nil)
 
 		f := newRPCForge(t, impl)
-		data, err := f.File(ctx, user, repo, pipeline, ".woodpecker.yaml")
+		data, err := f.File(ctx, user, repo, pipeline, ".lynx-ci.yaml")
 		require.NoError(t, err)
 		assert.Equal(t, []byte("steps: []"), data)
 
-		dir, err := f.Dir(ctx, user, repo, pipeline, ".woodpecker")
+		dir, err := f.Dir(ctx, user, repo, pipeline, ".lynx-ci")
 		require.NoError(t, err)
 		assert.Equal(t, meta, dir)
 	})

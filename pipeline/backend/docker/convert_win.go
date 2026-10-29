@@ -19,7 +19,7 @@ import (
 	"regexp"
 	"strings"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 const (

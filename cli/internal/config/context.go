@@ -42,7 +42,7 @@ type Contexts struct {
 }
 
 func getContextsPath() (string, error) {
-	configPath, err := xdg.ConfigFile("woodpecker/contexts.json")
+	configPath, err := xdg.ConfigFile("lynx-ci/contexts.json")
 	if err != nil {
 		return "", err
 	}

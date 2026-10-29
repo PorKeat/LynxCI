@@ -24,29 +24,29 @@ import (
 )
 
 func TestFindPipelineConfig(t *testing.T) {
-	t.Run("PrefersWoodpeckerDirectory", func(t *testing.T) {
+	t.Run("PrefersLynxCIDirectory", func(t *testing.T) {
 		repoRoot := t.TempDir()
-		require.NoError(t, os.Mkdir(filepath.Join(repoRoot, ".woodpecker"), 0o755))
-		require.NoError(t, os.WriteFile(filepath.Join(repoRoot, ".woodpecker.yaml"), []byte("steps: {}\n"), 0o644))
+		require.NoError(t, os.Mkdir(filepath.Join(repoRoot, ".lynx-ci"), 0o755))
+		require.NoError(t, os.WriteFile(filepath.Join(repoRoot, ".lynx-ci.yaml"), []byte("steps: {}\n"), 0o644))
 
 		isDir, config, found, err := FindPipelineConfig(repoRoot)
 
 		require.NoError(t, err)
 		assert.True(t, found)
 		assert.True(t, isDir)
-		assert.Equal(t, filepath.Join(repoRoot, ".woodpecker"), config)
+		assert.Equal(t, filepath.Join(repoRoot, ".lynx-ci"), config)
 	})
 
 	t.Run("FindsFileConfig", func(t *testing.T) {
 		repoRoot := t.TempDir()
-		require.NoError(t, os.WriteFile(filepath.Join(repoRoot, ".woodpecker.yml"), []byte("steps: {}\n"), 0o644))
+		require.NoError(t, os.WriteFile(filepath.Join(repoRoot, ".lynx-ci.yml"), []byte("steps: {}\n"), 0o644))
 
 		isDir, config, found, err := FindPipelineConfig(repoRoot)
 
 		require.NoError(t, err)
 		assert.True(t, found)
 		assert.False(t, isDir)
-		assert.Equal(t, filepath.Join(repoRoot, ".woodpecker.yml"), config)
+		assert.Equal(t, filepath.Join(repoRoot, ".lynx-ci.yml"), config)
 	})
 
 	t.Run("MissingConfig", func(t *testing.T) {
@@ -73,13 +73,13 @@ func TestResolvePath(t *testing.T) {
 
 	t.Run("DirWithConfig", func(t *testing.T) {
 		dir := t.TempDir()
-		require.NoError(t, os.Mkdir(filepath.Join(dir, ".woodpecker"), 0o755))
+		require.NoError(t, os.Mkdir(filepath.Join(dir, ".lynx-ci"), 0o755))
 
 		path, isDir, err := resolvePath(dir)
 
 		require.NoError(t, err)
 		assert.True(t, isDir)
-		assert.Equal(t, filepath.Join(dir, ".woodpecker"), path)
+		assert.Equal(t, filepath.Join(dir, ".lynx-ci"), path)
 	})
 
 	t.Run("DirWithoutConfig", func(t *testing.T) {

@@ -21,12 +21,12 @@ import (
 
 	docs "github.com/urfave/cli-docs/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cmd/agent/core"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/docker"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/local"
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/dot_env"
+	"github.com/PorKeat/LynxCI/cmd/agent/core"
+	"github.com/PorKeat/LynxCI/pipeline/backend/docker"
+	"github.com/PorKeat/LynxCI/pipeline/backend/kubernetes"
+	"github.com/PorKeat/LynxCI/pipeline/backend/local"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/shared/dot_env"
 )
 
 var backends = []backend_types.Backend{

@@ -34,14 +34,14 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 func TestIsAvailable(t *testing.T) {
 	t.Run("not available in container", func(t *testing.T) {
 		backend := New()
 
-		t.Setenv("WOODPECKER_IN_CONTAINER", "true")
+		t.Setenv("LYNXCI_IN_CONTAINER", "true")
 
 		available := backend.IsAvailable(t.Context())
 		assert.False(t, available)
@@ -50,7 +50,7 @@ func TestIsAvailable(t *testing.T) {
 	t.Run("available without container env and no cli context", func(t *testing.T) {
 		backend := New()
 
-		os.Unsetenv("WOODPECKER_IN_CONTAINER")
+		os.Unsetenv("LYNXCI_IN_CONTAINER")
 		available := backend.IsAvailable(t.Context())
 		assert.True(t, available)
 	})

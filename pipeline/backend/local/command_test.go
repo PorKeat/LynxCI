@@ -28,12 +28,12 @@ import (
 
 func TestLookupShellPath(t *testing.T) {
 	t.Run("default", func(t *testing.T) {
-		assert.Equal(t, "woodpecker-test-shell", lookupShellPath("woodpecker-test-shell"))
+		assert.Equal(t, "lynx-ci-test-shell", lookupShellPath("lynx-ci-test-shell"))
 	})
 
 	t.Run("override", func(t *testing.T) {
-		t.Setenv("WOODPECKER_SHELL_PATH_woodpecker-test-shell", "/custom/path/woodpecker-test-shell")
-		assert.Equal(t, "/custom/path/woodpecker-test-shell", lookupShellPath("woodpecker-test-shell"))
+		t.Setenv("LYNXCI_SHELL_PATH_lynx-ci-test-shell", "/custom/path/lynx-ci-test-shell")
+		assert.Equal(t, "/custom/path/lynx-ci-test-shell", lookupShellPath("lynx-ci-test-shell"))
 	})
 }
 

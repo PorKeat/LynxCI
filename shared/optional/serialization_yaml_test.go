@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
 
-	"go.woodpecker-ci.org/woodpecker/v3/shared/optional"
+	"github.com/PorKeat/LynxCI/shared/optional"
 )
 
 type testBoolStruct struct {

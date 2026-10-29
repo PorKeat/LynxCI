@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/oauth2"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func TestConvertStatus(t *testing.T) {

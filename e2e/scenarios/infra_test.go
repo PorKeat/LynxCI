@@ -15,7 +15,7 @@
 //go:build test
 
 // Package scenarios contains end-to-end integration tests that run a real
-// in-process Woodpecker server (with MockForge) and a real in-process agent
+// in-process LynxCI server (with MockForge) and a real in-process agent
 // (with the dummy backend). Tests trigger pipelines via server/pipeline.Create
 // and assert on final DB state.
 package scenarios
@@ -29,17 +29,17 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/e2e/setup"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pipeline"
+	"github.com/PorKeat/LynxCI/e2e/setup"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pipeline"
 )
 
 // TestMain sets global log level to warn so test output isn't buried in JSON.
-// Override by setting WOODPECKER_LOG_LEVEL=trace before running tests.
+// Override by setting LYNXCI_LOG_LEVEL=trace before running tests.
 func TestMain(m *testing.M) {
 	level := zerolog.WarnLevel
-	if lvl := os.Getenv("WOODPECKER_LOG_LEVEL"); lvl != "" {
+	if lvl := os.Getenv("LYNXCI_LOG_LEVEL"); lvl != "" {
 		if l, err := zerolog.ParseLevel(lvl); err == nil {
 			level = l
 		}
@@ -69,7 +69,7 @@ steps:
 // This is the "does the plumbing work at all" gate — it runs first.
 func TestInfraSmoke(t *testing.T) {
 	env := setup.StartServer(t.Context(), t, []*forge_types.FileMeta{
-		{Name: ".woodpecker.yaml", Data: simpleSuccessYAML},
+		{Name: ".lynx-ci.yaml", Data: simpleSuccessYAML},
 	})
 	agent := setup.StartAgent(t, env.GRPCAddr)
 	setup.WaitForAgentRegistered(t, env.Store, agent)
@@ -85,7 +85,7 @@ func TestInfraSmoke(t *testing.T) {
 	workflows, err := env.Store.WorkflowGetTree(finished)
 	require.NoError(t, err)
 	require.Len(t, workflows, 1, "smoke test expects exactly one workflow")
-	assert.Equal(t, "woodpecker", workflows[0].Name)
+	assert.Equal(t, "lynx-ci", workflows[0].Name)
 	assert.Equal(t, model.StatusSuccess, workflows[0].State)
 	assert.Greater(t, workflows[0].AgentID, int64(0), "workflow should record agent that ran it")
 }

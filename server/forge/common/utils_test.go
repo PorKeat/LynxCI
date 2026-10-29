@@ -20,11 +20,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/common"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/forge/common"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 func TestNetrc(t *testing.T) {

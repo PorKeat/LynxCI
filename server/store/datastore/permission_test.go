@@ -19,8 +19,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func TestPermFind(t *testing.T) {
@@ -117,15 +117,15 @@ func TestPermPruneDeleteAll(t *testing.T) {
 
 	repo1 := &model.Repo{
 		UserID:        1,
-		FullName:      "woodpecker-ci/woodpecker1",
-		Owner:         "woodpecker-ci",
+		FullName:      "lynx-ci/lynx-ci1",
+		Owner:         "lynx-ci",
 		Name:          "repo1",
 		ForgeRemoteID: "101",
 	}
 	repo2 := &model.Repo{
 		UserID:        1,
-		FullName:      "woodpecker-ci/woodpecker2",
-		Owner:         "woodpecker",
+		FullName:      "lynx-ci/lynx-ci2",
+		Owner:         "lynx-ci",
 		Name:          "repo2",
 		ForgeRemoteID: "102",
 	}
@@ -156,15 +156,15 @@ func TestPermPruneKeepOne(t *testing.T) {
 
 	repo1 := &model.Repo{
 		UserID:        1,
-		FullName:      "woodpecker-ci/woodpecker1",
-		Owner:         "woodpecker-ci",
+		FullName:      "lynx-ci/lynx-ci1",
+		Owner:         "lynx-ci",
 		Name:          "repo1",
 		ForgeRemoteID: "101",
 	}
 	repo2 := &model.Repo{
 		UserID:        1,
-		FullName:      "woodpecker-ci/woodpecker2",
-		Owner:         "woodpecker",
+		FullName:      "lynx-ci/lynx-ci2",
+		Owner:         "lynx-ci",
 		Name:          "repo2",
 		ForgeRemoteID: "102",
 	}

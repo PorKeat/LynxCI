@@ -10,16 +10,16 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 FROM docker.io/alpine:3.24
 
 RUN apk add -U --no-cache ca-certificates tzdata && \
-  adduser -u 1000 -g 1000 woodpecker -D && \
-  mkdir -p /etc/woodpecker && \
-  chown -R woodpecker:woodpecker /etc/woodpecker
+  adduser -u 1000 -g 1000 lynx-ci -D && \
+  mkdir -p /etc/lynx-ci && \
+  chown -R lynx-ci:lynx-ci /etc/lynx-ci
 
 ENV GODEBUG=netdns=go
-# Internal setting do NOT change! Signals that woodpecker is running inside a container
-ENV WOODPECKER_IN_CONTAINER=true
+# Internal setting do NOT change! Signals that lynx-ci is running inside a container
+ENV LYNXCI_IN_CONTAINER=true
 EXPOSE 3000
 
-COPY --from=build /src/dist/woodpecker-agent /bin/
+COPY --from=build /src/dist/lynx-ci-agent /bin/
 
-HEALTHCHECK CMD ["/bin/woodpecker-agent", "ping"]
-ENTRYPOINT ["/bin/woodpecker-agent"]
+HEALTHCHECK CMD ["/bin/lynx-ci-agent", "ping"]
+ENTRYPOINT ["/bin/lynx-ci-agent"]

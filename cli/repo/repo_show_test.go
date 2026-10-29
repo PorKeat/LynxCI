@@ -23,32 +23,32 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker/mocks"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci/mocks"
 )
 
 func TestRepoShow(t *testing.T) {
 	tests := []struct {
 		name      string
 		repoID    int64
-		mockRepo  *woodpecker.Repo
+		mockRepo  *lynxci.Repo
 		mockError error
 		wantErr   bool
-		expected  *woodpecker.Repo
+		expected  *lynxci.Repo
 		args      []string
 	}{
 		{
 			name:     "valid repo by ID",
 			repoID:   123,
-			mockRepo: &woodpecker.Repo{Name: "test-repo"},
-			expected: &woodpecker.Repo{Name: "test-repo"},
+			mockRepo: &lynxci.Repo{Name: "test-repo"},
+			expected: &lynxci.Repo{Name: "test-repo"},
 			args:     []string{"show", "123"},
 		},
 		{
 			name:     "valid repo by full name",
 			repoID:   456,
-			mockRepo: &woodpecker.Repo{ID: 456, Name: "repo", Owner: "owner"},
-			expected: &woodpecker.Repo{ID: 456, Name: "repo", Owner: "owner"},
+			mockRepo: &lynxci.Repo{ID: 456, Name: "repo", Owner: "owner"},
+			expected: &lynxci.Repo{ID: 456, Name: "repo", Owner: "owner"},
 			args:     []string{"show", "owner/repo"},
 		},
 		{

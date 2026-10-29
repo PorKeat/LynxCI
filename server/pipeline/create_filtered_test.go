@@ -20,15 +20,15 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	config_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/config/mocks"
-	manager_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/mocks"
-	registry_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/registry/mocks"
-	secret_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/secret/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	config_service_mocks "github.com/PorKeat/LynxCI/server/services/config/mocks"
+	manager_mocks "github.com/PorKeat/LynxCI/server/services/mocks"
+	registry_service_mocks "github.com/PorKeat/LynxCI/server/services/registry/mocks"
+	secret_service_mocks "github.com/PorKeat/LynxCI/server/services/secret/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 // Create must return ErrFiltered unwrapped so callers can use errors.Is.
@@ -51,7 +51,7 @@ func TestCreateSkipCommitMessageReturnsErrFiltered(t *testing.T) {
 
 // The `when` filter path persists the pipeline first, then deletes it.
 func TestCreateAllWorkflowsFilteredReturnsErrFiltered(t *testing.T) {
-	repo := &model.Repo{ID: 1, UserID: 1, FullName: "octocat/hello-world", Config: ".woodpecker.yaml"}
+	repo := &model.Repo{ID: 1, UserID: 1, FullName: "octocat/hello-world", Config: ".lynx-ci.yaml"}
 
 	// A push webhook against a tag-only workflow leaves nothing to run.
 	yaml := []byte("when:\n  - event: tag\n\nsteps:\n  - name: test\n    image: alpine\n    commands:\n      - echo hi\n")
@@ -75,7 +75,7 @@ func TestCreateAllWorkflowsFilteredReturnsErrFiltered(t *testing.T) {
 
 	configService := config_service_mocks.NewMockService(t)
 	configService.On("Fetch", mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything).
-		Return([]*forge_types.FileMeta{{Name: ".woodpecker.yaml", Data: yaml}}, nil)
+		Return([]*forge_types.FileMeta{{Name: ".lynx-ci.yaml", Data: yaml}}, nil)
 	mockManager.On("ConfigServiceFromRepo", mock.Anything).Return(configService)
 
 	secretService := secret_service_mocks.NewMockService(t)

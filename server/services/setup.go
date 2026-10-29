@@ -26,13 +26,13 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/config"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/registry"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/secret"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/services/config"
+	"github.com/PorKeat/LynxCI/server/services/registry"
+	"github.com/PorKeat/LynxCI/server/services/secret"
+	"github.com/PorKeat/LynxCI/server/services/utils"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func setupRegistryService(store store.Store, dockerConfig, endpoint string, includeNetrc bool, client *utils.Client) registry.Service {
@@ -74,7 +74,7 @@ func setupConfigService(c *cli.Command, client *utils.Client) (config.Service, e
 	timeout := c.Duration("forge-timeout")
 	retries := c.Uint("forge-retry")
 	if retries == 0 {
-		return nil, fmt.Errorf("WOODPECKER_FORGE_RETRY can not be 0")
+		return nil, fmt.Errorf("LYNXCI_FORGE_RETRY can not be 0")
 	}
 	configFetcher := config.NewForge(timeout, retries, c.StringSlice("default-pipeline-configs"), c.StringSlice("default-pipeline-config-extensions"))
 

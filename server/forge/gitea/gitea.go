@@ -29,14 +29,14 @@ import (
 	"github.com/rs/zerolog/log"
 	"golang.org/x/oauth2"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/common"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/httputil"
-	shared_utils "go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/forge"
+	"github.com/PorKeat/LynxCI/server/forge/common"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/shared/httputil"
+	shared_utils "github.com/PorKeat/LynxCI/shared/utils"
 )
 
 const (
@@ -169,7 +169,7 @@ func (c *Gitea) Refresh(ctx context.Context, user *model.User) (bool, error) {
 
 // Teams is supported by the Gitea driver.
 func (c *Gitea) Teams(ctx context.Context, u *model.User, p *model.ListOptions) ([]*model.Team, error) {
-	// we paginate internally (https://github.com/woodpecker-ci/woodpecker/issues/5667)
+	// we paginate internally (https://github.com/PorKeat/LynxCI/issues/5667)
 	if p.Page != 1 {
 		return nil, nil
 	}
@@ -234,7 +234,7 @@ func (c *Gitea) Repo(ctx context.Context, u *model.User, remoteID model.ForgeRem
 // Repos returns a list of all repositories for the Gitea account, including
 // organization repositories.
 func (c *Gitea) Repos(ctx context.Context, u *model.User, p *model.ListOptions) ([]*model.Repo, error) {
-	// we paginate internally (https://github.com/woodpecker-ci/woodpecker/issues/5667)
+	// we paginate internally (https://github.com/PorKeat/LynxCI/issues/5667)
 	if p.Page != 1 {
 		return nil, nil
 	}
@@ -605,7 +605,7 @@ func (c *Gitea) newClientToken(ctx context.Context, token string) (*gitea.Client
 	return client, err
 }
 
-// getStatus is a helper function that converts a Woodpecker
+// getStatus is a helper function that converts a LynxCI
 // status to a Gitea status.
 func getStatus(status model.StatusValue) gitea.StatusState {
 	switch status {

@@ -37,7 +37,7 @@ const (
 )
 
 func testDriver() string {
-	driver := os.Getenv("WOODPECKER_DATABASE_DRIVER")
+	driver := os.Getenv("LYNXCI_DATABASE_DRIVER")
 	if len(driver) == 0 {
 		return "sqlite3"
 	}
@@ -71,7 +71,7 @@ func testDB(t *testing.T, initNewDB bool) (engine *xorm.Engine, closeDB func()) 
 		require.NoError(t, err)
 		return engine, closeDB
 	case "mysql":
-		config := os.Getenv("WOODPECKER_DATABASE_DATASOURCE")
+		config := os.Getenv("LYNXCI_DATABASE_DATASOURCE")
 		if !initNewDB {
 			t.Logf("do not have dump to test against")
 			t.SkipNow()
@@ -80,7 +80,7 @@ func testDB(t *testing.T, initNewDB bool) (engine *xorm.Engine, closeDB func()) 
 		require.NoError(t, err)
 		return engine, closeDB
 	case "postgres":
-		config := os.Getenv("WOODPECKER_DATABASE_DATASOURCE")
+		config := os.Getenv("LYNXCI_DATABASE_DATASOURCE")
 		closeDB = func() {
 			cleanPostgresDB(t, config)
 		}

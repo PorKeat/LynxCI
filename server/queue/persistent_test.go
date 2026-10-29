@@ -19,9 +19,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 // A task that lingers in the in-memory queue but is already gone from the

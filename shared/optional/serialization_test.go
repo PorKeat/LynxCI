@@ -6,7 +6,7 @@
 package optional_test
 
 import (
-	"go.woodpecker-ci.org/woodpecker/v3/shared/optional"
+	"github.com/PorKeat/LynxCI/shared/optional"
 )
 
 type testSerializationStruct struct {

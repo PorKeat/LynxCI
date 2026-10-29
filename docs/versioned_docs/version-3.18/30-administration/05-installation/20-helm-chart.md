@@ -1,9 +1,9 @@
 # Helm Chart
 
-Woodpecker provides a [Helm chart](https://github.com/woodpecker-ci/helm) for Kubernetes environments:
+LynxCI provides a [Helm chart](https://github.com/lynx-ci/helm) for Kubernetes environments:
 
 ```bash
-helm install woodpecker oci://ghcr.io/woodpecker-ci/helm/woodpecker --version <VERSION>
+helm install lynx-ci oci://ghcr.io/lynx-ci/helm/lynx-ci --version <VERSION>
 ```
 
 ## Metrics

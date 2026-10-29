@@ -21,7 +21,7 @@ import (
 	"github.com/google/go-github/v93/github"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 const (
@@ -46,7 +46,7 @@ const (
 	refSpec   = "%s:%s"
 )
 
-// convertStatus is a helper function used to convert a Woodpecker status to a
+// convertStatus is a helper function used to convert a LynxCI status to a
 // GitHub commit status.
 func convertStatus(status model.StatusValue) string {
 	switch status {
@@ -64,7 +64,7 @@ func convertStatus(status model.StatusValue) string {
 	}
 }
 
-// convertDesc is a helper function used to convert a Woodpecker status to a
+// convertDesc is a helper function used to convert a LynxCI status to a
 // GitHub status description.
 func convertDesc(status model.StatusValue) string {
 	switch status {
@@ -84,7 +84,7 @@ func convertDesc(status model.StatusValue) string {
 }
 
 // convertRepo is a helper function used to convert a GitHub repository
-// structure to the common Woodpecker repository structure.
+// structure to the common LynxCI repository structure.
 func convertRepo(from *github.Repository) *model.Repo {
 	repo := &model.Repo{
 		ForgeRemoteID: model.ForgeRemoteID(fmt.Sprint(from.GetID())),
@@ -104,7 +104,7 @@ func convertRepo(from *github.Repository) *model.Repo {
 }
 
 // convertPerm is a helper function used to convert a GitHub repository
-// permissions to the common Woodpecker permissions structure.
+// permissions to the common LynxCI permissions structure.
 func convertPerm(perm *github.RepositoryPermissions) *model.Perm {
 	return &model.Perm{
 		Admin: perm.GetAdmin(),
@@ -114,7 +114,7 @@ func convertPerm(perm *github.RepositoryPermissions) *model.Perm {
 }
 
 // convertRepoList is a helper function used to convert a GitHub repository
-// list to the common Woodpecker repository structure.
+// list to the common LynxCI repository structure.
 func convertRepoList(from []*github.Repository) []*model.Repo {
 	var repos []*model.Repo
 	for _, repo := range from {
@@ -124,7 +124,7 @@ func convertRepoList(from []*github.Repository) []*model.Repo {
 }
 
 // convertTeamList is a helper function used to convert a GitHub team list to
-// the common Woodpecker repository structure.
+// the common LynxCI repository structure.
 func convertTeamList(from []*github.Organization) []*model.Team {
 	var teams []*model.Team
 	for _, team := range from {
@@ -134,7 +134,7 @@ func convertTeamList(from []*github.Organization) []*model.Team {
 }
 
 // convertTeam is a helper function used to convert a GitHub team structure
-// to the common Woodpecker repository structure.
+// to the common LynxCI repository structure.
 func convertTeam(from *github.Organization) *model.Team {
 	return &model.Team{
 		Login:  from.GetLogin(),
@@ -143,7 +143,7 @@ func convertTeam(from *github.Organization) *model.Team {
 }
 
 // convertRepoHook is a helper function used to extract the Repository details
-// from a webhook and convert to the common Woodpecker repository structure.
+// from a webhook and convert to the common LynxCI repository structure.
 func convertRepoHook(eventRepo *github.PushEventRepository) *model.Repo {
 	repo := &model.Repo{
 		ForgeRemoteID: model.ForgeRemoteID(fmt.Sprint(eventRepo.GetID())),
@@ -164,7 +164,7 @@ func convertRepoHook(eventRepo *github.PushEventRepository) *model.Repo {
 }
 
 // convertLabels is a helper function used to convert a GitHub label list to
-// the common Woodpecker label structure.
+// the common LynxCI label structure.
 func convertLabels(from []*github.Label) []string {
 	labels := make([]string, len(from))
 	for i, label := range from {

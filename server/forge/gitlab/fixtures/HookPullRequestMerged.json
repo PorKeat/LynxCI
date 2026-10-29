@@ -10,21 +10,21 @@
   },
   "project": {
     "id": 32059612,
-    "name": "woodpecker-test",
+    "name": "lynx-ci-test",
     "description": "",
-    "web_url": "https://gitlab.com/anbraten/woodpecker-test",
+    "web_url": "https://gitlab.com/anbraten/lynx-ci-test",
     "avatar_url": null,
-    "git_ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-    "git_http_url": "https://gitlab.com/anbraten/woodpecker-test.git",
+    "git_ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+    "git_http_url": "https://gitlab.com/anbraten/lynx-ci-test.git",
     "namespace": "Anbraten",
     "visibility_level": 20,
-    "path_with_namespace": "anbraten/woodpecker-test",
+    "path_with_namespace": "anbraten/lynx-ci-test",
     "default_branch": "main",
     "ci_config_path": "",
-    "homepage": "https://gitlab.com/anbraten/woodpecker-test",
-    "url": "git@gitlab.com:anbraten/woodpecker-test.git",
-    "ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-    "http_url": "https://gitlab.com/anbraten/woodpecker-test.git"
+    "homepage": "https://gitlab.com/anbraten/lynx-ci-test",
+    "url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+    "ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+    "http_url": "https://gitlab.com/anbraten/lynx-ci-test.git"
   },
   "object_attributes": {
     "assignee_id": null,
@@ -55,49 +55,49 @@
     "title": "Add new file",
     "updated_at": "2023-12-05 18:43:00 UTC",
     "updated_by_id": null,
-    "url": "https://gitlab.com/anbraten/woodpecker-test/-/merge_requests/4",
+    "url": "https://gitlab.com/anbraten/lynx-ci-test/-/merge_requests/4",
     "source": {
       "id": 32059612,
-      "name": "woodpecker-test",
+      "name": "lynx-ci-test",
       "description": "",
-      "web_url": "https://gitlab.com/anbraten/woodpecker-test",
+      "web_url": "https://gitlab.com/anbraten/lynx-ci-test",
       "avatar_url": null,
-      "git_ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "git_http_url": "https://gitlab.com/anbraten/woodpecker-test.git",
+      "git_ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "git_http_url": "https://gitlab.com/anbraten/lynx-ci-test.git",
       "namespace": "Anbraten",
       "visibility_level": 20,
-      "path_with_namespace": "anbraten/woodpecker-test",
+      "path_with_namespace": "anbraten/lynx-ci-test",
       "default_branch": "main",
       "ci_config_path": "",
-      "homepage": "https://gitlab.com/anbraten/woodpecker-test",
-      "url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "http_url": "https://gitlab.com/anbraten/woodpecker-test.git"
+      "homepage": "https://gitlab.com/anbraten/lynx-ci-test",
+      "url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "http_url": "https://gitlab.com/anbraten/lynx-ci-test.git"
     },
     "target": {
       "id": 32059612,
-      "name": "woodpecker-test",
+      "name": "lynx-ci-test",
       "description": "",
-      "web_url": "https://gitlab.com/anbraten/woodpecker-test",
+      "web_url": "https://gitlab.com/anbraten/lynx-ci-test",
       "avatar_url": null,
-      "git_ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "git_http_url": "https://gitlab.com/anbraten/woodpecker-test.git",
+      "git_ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "git_http_url": "https://gitlab.com/anbraten/lynx-ci-test.git",
       "namespace": "Anbraten",
       "visibility_level": 20,
-      "path_with_namespace": "anbraten/woodpecker-test",
+      "path_with_namespace": "anbraten/lynx-ci-test",
       "default_branch": "main",
       "ci_config_path": "",
-      "homepage": "https://gitlab.com/anbraten/woodpecker-test",
-      "url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "ssh_url": "git@gitlab.com:anbraten/woodpecker-test.git",
-      "http_url": "https://gitlab.com/anbraten/woodpecker-test.git"
+      "homepage": "https://gitlab.com/anbraten/lynx-ci-test",
+      "url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "ssh_url": "git@gitlab.com:anbraten/lynx-ci-test.git",
+      "http_url": "https://gitlab.com/anbraten/lynx-ci-test.git"
     },
     "last_commit": {
       "id": "3e4db3586b65dd401de8c77b3ac343fd24cbf89b",
       "message": "Add new file",
       "title": "Add new file",
       "timestamp": "2023-12-05T18:39:57+00:00",
-      "url": "https://gitlab.com/anbraten/woodpecker-test/-/commit/3e4db3586b65dd401de8c77b3ac343fd24cbf89b",
+      "url": "https://gitlab.com/anbraten/lynx-ci-test/-/commit/3e4db3586b65dd401de8c77b3ac343fd24cbf89b",
       "author": {
         "name": "Anbraten",
         "email": "[redacted]"
@@ -130,9 +130,9 @@
     }
   },
   "repository": {
-    "name": "woodpecker-test",
-    "url": "git@gitlab.com:anbraten/woodpecker-test.git",
+    "name": "lynx-ci-test",
+    "url": "git@gitlab.com:anbraten/lynx-ci-test.git",
     "description": "",
-    "homepage": "https://gitlab.com/anbraten/woodpecker-test"
+    "homepage": "https://gitlab.com/anbraten/lynx-ci-test"
   }
 }

@@ -28,12 +28,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/session"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/logging"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pubsub"
+	"github.com/PorKeat/LynxCI/server/router/middleware/session"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 const (

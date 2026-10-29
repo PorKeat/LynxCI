@@ -1,8 +1,8 @@
 FROM --platform=$BUILDPLATFORM docker.io/golang:1.27 AS build
 
-RUN groupadd -g 1000 woodpecker && \
-  useradd -u 1000 -g 1000 woodpecker && \
-  mkdir -p /var/lib/woodpecker
+RUN groupadd -g 1000 lynx-ci && \
+  useradd -u 1000 -g 1000 lynx-ci && \
+  mkdir -p /var/lib/lynx-ci
 
 # add backward compatible timezone names (US/Eastern, Asia/Calcutta, ...) to match alpine images
 RUN apt update && \
@@ -16,24 +16,24 @@ COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certifica
 COPY --from=build /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=build /etc/passwd /etc/passwd
 COPY --from=build /etc/group /etc/group
-COPY --from=build --chown=woodpecker:woodpecker /var/lib/woodpecker /var/lib/woodpecker
+COPY --from=build --chown=lynx-ci:lynx-ci /var/lib/lynx-ci /var/lib/lynx-ci
 
 FROM scratch
 ARG TARGETOS TARGETARCH
 ENV GODEBUG=netdns=go
-# Internal setting do NOT change! Signals that woodpecker is running inside a container
-ENV WOODPECKER_IN_CONTAINER=true
-ENV XDG_CACHE_HOME=/var/lib/woodpecker
-ENV XDG_DATA_HOME=/var/lib/woodpecker
-ENV SQLITE_TMPDIR=/var/lib/woodpecker
+# Internal setting do NOT change! Signals that lynx-ci is running inside a container
+ENV LYNXCI_IN_CONTAINER=true
+ENV XDG_CACHE_HOME=/var/lib/lynx-ci
+ENV XDG_DATA_HOME=/var/lib/lynx-ci
+ENV SQLITE_TMPDIR=/var/lib/lynx-ci
 EXPOSE 8000 9000 80 443
 
 # copy system files as single layer from stage image
 COPY --from=stage / /
 # copy server binary
-COPY dist/server/${TARGETOS}_${TARGETARCH}/woodpecker-server /bin/
+COPY dist/server/${TARGETOS}_${TARGETARCH}/lynx-ci-server /bin/
 
-USER woodpecker
+USER lynx-ci
 
-HEALTHCHECK CMD ["/bin/woodpecker-server", "ping"]
-ENTRYPOINT ["/bin/woodpecker-server"]
+HEALTHCHECK CMD ["/bin/lynx-ci-server", "ping"]
+ENTRYPOINT ["/bin/lynx-ci-server"]

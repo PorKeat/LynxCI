@@ -24,7 +24,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"golang.org/x/oauth2"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func convertStatus(status model.StatusValue) bitbucket.BuildStatusState {

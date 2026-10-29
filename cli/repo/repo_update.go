@@ -21,8 +21,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var repoUpdateCmd = &cli.Command{
@@ -66,7 +66,7 @@ var repoUpdateCmd = &cli.Command{
 		},
 		&cli.StringFlag{
 			Name:  "config",
-			Usage: "repository configuration path. Example: .woodpecker.yml",
+			Usage: "repository configuration path. Example: .lynx-ci.yml",
 		},
 		&cli.IntFlag{
 			Name:  "pipeline-counter",
@@ -99,18 +99,18 @@ func repoUpdate(ctx context.Context, c *cli.Command) error {
 		unsafe          = c.Bool("unsafe")
 	)
 
-	patch := new(woodpecker.RepoPatch)
+	patch := new(lynxci.RepoPatch)
 	// TODO remove in next release
 	if c.IsSet("trusted") {
 		trusted := c.Bool("trusted")
-		patch.Trusted = &woodpecker.TrustedConfigurationPatch{
+		patch.Trusted = &lynxci.TrustedConfigurationPatch{
 			Network:  &trusted,
 			Security: &trusted,
 			Volumes:  &trusted,
 		}
 	}
 	if c.IsSet("trusted-security") || c.IsSet("trusted-network") || c.IsSet("trusted-volumes") {
-		patch.Trusted = new(woodpecker.TrustedConfigurationPatch)
+		patch.Trusted = new(lynxci.TrustedConfigurationPatch)
 
 		if c.IsSet("trusted-security") {
 			t := c.Bool("trusted-security")
@@ -132,7 +132,7 @@ func repoUpdate(ctx context.Context, c *cli.Command) error {
 	}
 
 	if c.IsSet("require-approval") {
-		if mode := woodpecker.ApprovalMode(requireApproval); mode.Valid() {
+		if mode := lynxci.ApprovalMode(requireApproval); mode.Valid() {
 			patch.RequireApproval = &mode
 		} else {
 			return fmt.Errorf("update approval mode failed: '%s' is no valid mode", mode)

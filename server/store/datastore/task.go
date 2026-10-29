@@ -15,7 +15,7 @@
 package datastore
 
 import (
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func (s storage) TaskList() ([]*model.Task, error) {

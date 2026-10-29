@@ -18,8 +18,8 @@ import (
 	"context"
 	"errors"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 type combined struct {

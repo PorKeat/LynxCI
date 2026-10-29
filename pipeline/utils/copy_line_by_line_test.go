@@ -23,7 +23,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/utils"
+	"github.com/PorKeat/LynxCI/pipeline/utils"
 )
 
 type testWriter struct {

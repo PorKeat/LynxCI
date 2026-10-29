@@ -22,10 +22,10 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/output"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/pipeline/deploy"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/pipeline/log"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/output"
+	"github.com/PorKeat/LynxCI/cli/pipeline/deploy"
+	"github.com/PorKeat/LynxCI/cli/pipeline/log"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 // Command exports the pipeline command set.
@@ -50,7 +50,7 @@ var Command = &cli.Command{
 	},
 }
 
-func pipelineOutput(c *cli.Command, pipelines []*woodpecker.Pipeline, fd ...io.Writer) error {
+func pipelineOutput(c *cli.Command, pipelines []*lynxci.Pipeline, fd ...io.Writer) error {
 	outFmt, outOpt := output.ParseOutputOptions(c.String("output"))
 	noHeader := c.Bool("output-no-headers")
 

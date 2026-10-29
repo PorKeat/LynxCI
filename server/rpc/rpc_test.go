@@ -24,11 +24,11 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pipeline"
-	scheduler_mocks "go.woodpecker-ci.org/woodpecker/v3/server/scheduler/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pipeline"
+	scheduler_mocks "github.com/PorKeat/LynxCI/server/scheduler/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 func TestRegisterAgent(t *testing.T) {

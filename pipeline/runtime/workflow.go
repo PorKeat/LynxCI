@@ -24,9 +24,9 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/state"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/state"
 )
 
 // Run starts the workflow, executes all stages sequentially, and tears down the

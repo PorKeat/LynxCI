@@ -2,11 +2,11 @@
 
 # NAME
 
-woodpecker-cli - command line utility
+lynx-ci-cli - command line utility
 
 # SYNOPSIS
 
-woodpecker-cli
+lynx-ci-cli
 
 ```
 [--config|-c]=[value]
@@ -24,12 +24,12 @@ woodpecker-cli
 
 # DESCRIPTION
 
-Woodpecker command line utility
+LynxCI command line utility
 
 **Usage**:
 
 ```
-woodpecker-cli [GLOBAL OPTIONS] [command [COMMAND OPTIONS]] [ARGUMENTS...]
+lynx-ci-cli [GLOBAL OPTIONS] [command [COMMAND OPTIONS]] [ARGUMENTS...]
 ```
 
 # GLOBAL OPTIONS
@@ -247,7 +247,7 @@ execute a local pipeline
 
 **--backend-docker-network**="": backend docker network
 
-**--backend-docker-stop-timeout**="": seconds Woodpecker waits for a container to stop gracefully before forcefully killing it (default: 20)
+**--backend-docker-stop-timeout**="": seconds LynxCI waits for a container to stop gracefully before forcefully killing it (default: 20)
 
 **--backend-docker-tls-verify**: enable or disable TLS verification for connecting to docker server (default: true)
 
@@ -263,9 +263,9 @@ execute a local pipeline
 
 **--backend-k8s-cluster-domain**="": backend k8s cluster domain, used to build the DNS search entry (default: cluster.local)
 
-**--backend-k8s-namespace**="": backend k8s namespace, if used with WOODPECKER_BACKEND_K8S_NAMESPACE_PER_ORGANIZATION, this will be the prefix for the namespace appended with the organization name. (default: woodpecker)
+**--backend-k8s-namespace**="": backend k8s namespace, if used with LYNXCI_BACKEND_K8S_NAMESPACE_PER_ORGANIZATION, this will be the prefix for the namespace appended with the organization name. (default: lynx-ci)
 
-**--backend-k8s-namespace-per-org**: Whether to enable namespace segregation per organization feature. When enabled, Woodpecker will create the Kubernetes resources to separated Kubernetes namespaces per Woodpecker organization. (default: false)
+**--backend-k8s-namespace-per-org**: Whether to enable namespace segregation per organization feature. When enabled, LynxCI will create the Kubernetes resources to separated Kubernetes namespaces per LynxCI organization. (default: false)
 
 **--backend-k8s-permission-init-image**="": image used by the workspace permission init container (default: busybox:stable-musl)
 
@@ -299,7 +299,7 @@ execute a local pipeline
 
 **--backend-k8s-service-account-name-allow-from-step**: whether to allow using service account name from step's backend options (default: false)
 
-**--backend-k8s-stop-timeout**="": seconds Woodpecker waits for pods to stop gracefully before forcefully killing them (default: 20)
+**--backend-k8s-stop-timeout**="": seconds LynxCI waits for pods to stop gracefully before forcefully killing them (default: 20)
 
 **--backend-k8s-storage-class**="": backend k8s storage class
 
@@ -351,7 +351,7 @@ execute a local pipeline
 
 **--local**: run from local directory (default: true)
 
-**--metadata-file**="": path to pipeline metadata file (normally downloaded from UI). Parameters can be adjusted by applying additional cli flags. The metadata format is only expected to work with the same Woodpecker version it was downloaded from and is not intended to be portable between versions
+**--metadata-file**="": path to pipeline metadata file (normally downloaded from UI). Parameters can be adjusted by applying additional cli flags. The metadata format is only expected to work with the same LynxCI version it was downloaded from and is not intended to be portable between versions
 
 **--netrc-machine**="": 
 
@@ -449,11 +449,11 @@ execute a local pipeline
 
 **--system-host**="": Set the metadata environment variable "CI_SYSTEM_HOST".
 
-**--system-name**="": Set the metadata environment variable "CI_SYSTEM_NAME". (default: woodpecker)
+**--system-name**="": Set the metadata environment variable "CI_SYSTEM_NAME". (default: lynx-ci)
 
 **--system-platform**="": Set the metadata environment variable "CI_SYSTEM_PLATFORM".
 
-**--system-url**="": Set the metadata environment variable "CI_SYSTEM_URL". (default: https://github.com/woodpecker-ci/woodpecker)
+**--system-url**="": Set the metadata environment variable "CI_SYSTEM_URL". (default: https://github.com/PorKeat/LynxCI)
 
 **--timeout**="": pipeline timeout (default: 1h0m0s)
 
@@ -463,7 +463,7 @@ execute a local pipeline
 
 **--workflow-number**="": Set the metadata environment variable "CI_WORKFLOW_NUMBER". (default: 0)
 
-**--workspace-base**="":  (default: /woodpecker)
+**--workspace-base**="":  (default: /lynx-ci)
 
 **--workspace-path**="":  (default: src)
 
@@ -951,7 +951,7 @@ synchronize the repository list
 
 update a repository
 
-**--config**="": repository configuration path. Example: .woodpecker.yml
+**--config**="": repository configuration path. Example: .lynx-ci.yml
 
 **--pipeline-counter**="": repository starting pipeline number (default: 0)
 
@@ -971,16 +971,16 @@ update a repository
 
 ## setup
 
-setup the woodpecker-cli for the first time
+setup the lynx-ci-cli for the first time
 
 **--context, --ctx**="": name for the context (defaults to 'default')
 
-**--server**="": URL of the woodpecker server
+**--server**="": URL of the lynx-ci server
 
-**--token**="": token to authenticate with the woodpecker server
+**--token**="": token to authenticate with the lynx-ci server
 
 ## update
 
-update the woodpecker-cli to the latest version
+update the lynx-ci-cli to the latest version
 
 **--force**: force update even if the latest version is already installed (default: false)

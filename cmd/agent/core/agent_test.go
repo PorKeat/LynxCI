@@ -27,9 +27,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/urfave/cli/v3"
 
-	agent_rpc "go.woodpecker-ci.org/woodpecker/v3/agent/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/local"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	agent_rpc "github.com/PorKeat/LynxCI/agent/rpc"
+	"github.com/PorKeat/LynxCI/pipeline/backend/local"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 func TestStringSliceAddToMap(t *testing.T) {
@@ -87,8 +87,8 @@ func TestStringSliceAddToMap(t *testing.T) {
 }
 
 func TestGrpcDialConfigUsesRegisteredKeepaliveFlags(t *testing.T) {
-	t.Setenv("WOODPECKER_KEEPALIVE_TIME", "10m")
-	t.Setenv("WOODPECKER_KEEPALIVE_TIMEOUT", "30s")
+	t.Setenv("LYNXCI_KEEPALIVE_TIME", "10m")
+	t.Setenv("LYNXCI_KEEPALIVE_TIMEOUT", "30s")
 
 	app := GenApp(nil)
 	var dialConfig agent_rpc.DialConfig
@@ -96,7 +96,7 @@ func TestGrpcDialConfigUsesRegisteredKeepaliveFlags(t *testing.T) {
 		dialConfig = grpcDialConfig(c, AgentConfig{}, false)
 		return nil
 	}
-	assert.NoError(t, app.Run(t.Context(), []string{"woodpecker-agent"}))
+	assert.NoError(t, app.Run(t.Context(), []string{"lynx-ci-agent"}))
 
 	assert.Equal(t, 10*time.Minute, dialConfig.KeepaliveTime)
 	assert.Equal(t, 30*time.Second, dialConfig.KeepaliveTimeout)
@@ -106,7 +106,7 @@ func TestAgentSecretNotInEnvironment(t *testing.T) {
 	if _, err := exec.LookPath("env"); err != nil {
 		t.Skip("env binary not found")
 	}
-	t.Setenv("WOODPECKER_AGENT_SECRET", "agent-secret-value")
+	t.Setenv("LYNXCI_AGENT_SECRET", "agent-secret-value")
 
 	app := GenApp(nil)
 	var token string
@@ -114,11 +114,11 @@ func TestAgentSecretNotInEnvironment(t *testing.T) {
 		token = c.String("grpc-token")
 		return nil
 	}
-	require.NoError(t, app.Run(t.Context(), []string{"woodpecker-agent"}))
+	require.NoError(t, app.Run(t.Context(), []string{"lynx-ci-agent"}))
 
 	assert.Equal(t, "agent-secret-value", token)
-	_, found := os.LookupEnv("WOODPECKER_AGENT_SECRET")
-	assert.False(t, found, "WOODPECKER_AGENT_SECRET still in agent environment")
+	_, found := os.LookupEnv("LYNXCI_AGENT_SECRET")
+	assert.False(t, found, "LYNXCI_AGENT_SECRET still in agent environment")
 
 	// a local backend step must not inherit the secret from the agent
 	backend := local.New()
@@ -133,5 +133,5 @@ func TestAgentSecretNotInEnvironment(t *testing.T) {
 	_, err = backend.WaitStep(t.Context(), step, "task")
 	require.NoError(t, err)
 
-	assert.False(t, strings.Contains(string(stepEnv), "WOODPECKER_AGENT_SECRET="), "local step inherited WOODPECKER_AGENT_SECRET")
+	assert.False(t, strings.Contains(string(stepEnv), "LYNXCI_AGENT_SECRET="), "local step inherited LYNXCI_AGENT_SECRET")
 }

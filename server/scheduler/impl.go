@@ -22,11 +22,11 @@ import (
 	"github.com/oklog/ulid/v2"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub"
-	"go.woodpecker-ci.org/woodpecker/v3/server/queue"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pubsub"
+	"github.com/PorKeat/LynxCI/server/queue"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 type impl struct {

@@ -21,15 +21,15 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/builder"
-	pipeline_metadata "go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pipeline/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/builder"
+	pipeline_metadata "github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/forge"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pipeline/metadata"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 // ListWorkflows fetches the config for the given, not persisted, pipeline and

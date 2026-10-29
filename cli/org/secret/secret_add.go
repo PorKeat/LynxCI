@@ -21,9 +21,9 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var secretCreateCmd = &cli.Command{
@@ -64,7 +64,7 @@ func secretCreate(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	secret := &woodpecker.Secret{
+	secret := &lynxci.Secret{
 		Name:   strings.ToLower(c.String("name")),
 		Value:  c.String("value"),
 		Images: c.StringSlice("image"),
@@ -92,8 +92,8 @@ func secretCreate(ctx context.Context, c *cli.Command) error {
 }
 
 var defaultSecretEvents = []string{
-	woodpecker.EventPush,
-	woodpecker.EventTag,
-	woodpecker.EventRelease,
-	woodpecker.EventDeploy,
+	lynxci.EventPush,
+	lynxci.EventTag,
+	lynxci.EventRelease,
+	lynxci.EventDeploy,
 }

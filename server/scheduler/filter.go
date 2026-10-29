@@ -18,9 +18,9 @@ import (
 	"maps"
 	"strings"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/pipeline"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 // createFilterFunc builds a FilterFn that matches queue tasks against the

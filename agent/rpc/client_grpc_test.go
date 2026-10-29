@@ -29,8 +29,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc/proto"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/rpc/proto"
 )
 
 func TestSetConnectionRetryTimeout(t *testing.T) {
@@ -113,7 +113,7 @@ func TestRetryRPCUnauthenticatedRetriesUntilContextCancellation(t *testing.T) {
 }
 
 type logRecorderClient struct {
-	proto.WoodpeckerClient
+	proto.LynxCIClient
 
 	mu      sync.Mutex
 	batches [][]*proto.LogEntry

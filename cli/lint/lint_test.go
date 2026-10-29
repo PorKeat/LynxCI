@@ -24,10 +24,10 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-func TestLintPrefersWoodpeckerDirectory(t *testing.T) {
+func TestLintPrefersLynxCIDirectory(t *testing.T) {
 	repoRoot := t.TempDir()
 
-	writeFile(t, filepath.Join(repoRoot, ".woodpecker", "pipeline.yaml"), `steps:
+	writeFile(t, filepath.Join(repoRoot, ".lynx-ci", "pipeline.yaml"), `steps:
   test:
     image: alpine
     commands:
@@ -46,7 +46,7 @@ func TestLintPrefersWoodpeckerDirectory(t *testing.T) {
 func TestLintWithFileConfig(t *testing.T) {
 	repoRoot := t.TempDir()
 
-	writeFile(t, filepath.Join(repoRoot, ".woodpecker.yml"), `steps:
+	writeFile(t, filepath.Join(repoRoot, ".lynx-ci.yml"), `steps:
   test:
     image: alpine
     commands:
@@ -89,7 +89,7 @@ func runLintCommand(t *testing.T, dir string, fn func(c *cli.Command)) {
 			return nil
 		},
 	}
-	require.NoError(t, command.Run(t.Context(), []string{"woodpecker-cli", dir}))
+	require.NoError(t, command.Run(t.Context(), []string{"lynx-ci-cli", dir}))
 }
 
 func writeFile(t *testing.T, path, content string) {

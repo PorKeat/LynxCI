@@ -22,9 +22,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func TestCombinedRegistryListPipeline(t *testing.T) {

@@ -19,8 +19,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/internal"
 )
 
 var secretDeleteCmd = &cli.Command{

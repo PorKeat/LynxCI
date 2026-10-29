@@ -22,15 +22,15 @@ import (
 	"github.com/gdgvda/cron"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pipeline"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/forge"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pipeline"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 const (
-	// Specifies the interval woodpecker checks for new crons to exec.
+	// Specifies the interval lynx-ci checks for new crons to exec.
 	checkTime = time.Minute
 
 	// Specifies the batch size of crons to retrieve per check from database.

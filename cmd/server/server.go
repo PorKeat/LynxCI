@@ -37,15 +37,15 @@ import (
 	"github.com/urfave/cli/v3"
 	"golang.org/x/sync/errgroup"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	cron_scheduler "go.woodpecker-ci.org/woodpecker/v3/server/cron"
-	"go.woodpecker-ci.org/woodpecker/v3/server/metric"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/server/web"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/logger"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/server"
+	cron_scheduler "github.com/PorKeat/LynxCI/server/cron"
+	"github.com/PorKeat/LynxCI/server/metric"
+	"github.com/PorKeat/LynxCI/server/router"
+	"github.com/PorKeat/LynxCI/server/router/middleware"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/server/web"
+	"github.com/PorKeat/LynxCI/shared/logger"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 const (
@@ -81,20 +81,20 @@ func run(ctx context.Context, c *cli.Command) error {
 	}
 
 	if c.String("server-host") == "" {
-		return fmt.Errorf("WOODPECKER_HOST is not properly configured")
+		return fmt.Errorf("LYNXCI_HOST is not properly configured")
 	}
 
 	if !strings.Contains(c.String("server-host"), "://") {
-		return fmt.Errorf("WOODPECKER_HOST must be <scheme>://<hostname> format")
+		return fmt.Errorf("LYNXCI_HOST must be <scheme>://<hostname> format")
 	}
 
 	if _, err := url.Parse(c.String("server-host")); err != nil {
-		return fmt.Errorf("could not parse WOODPECKER_HOST: %w", err)
+		return fmt.Errorf("could not parse LYNXCI_HOST: %w", err)
 	}
 
 	if strings.Contains(c.String("server-host"), "://localhost") {
 		log.Warn().Msg(
-			"WOODPECKER_HOST should probably be publicly accessible (not localhost)",
+			"LYNXCI_HOST should probably be publicly accessible (not localhost)",
 		)
 	}
 
@@ -125,7 +125,7 @@ func run(ctx context.Context, c *cli.Command) error {
 	// wait for all services until one do stops with an error
 	serviceWaitingGroup := errgroup.Group{}
 
-	log.Info().Msgf("starting Woodpecker server with version '%s'", version.String())
+	log.Info().Msgf("starting LynxCI server with version '%s'", version.String())
 
 	metric.StartMetricsCollector(ctx, c, _store)
 

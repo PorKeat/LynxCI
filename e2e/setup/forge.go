@@ -21,9 +21,9 @@ import (
 
 	"github.com/stretchr/testify/mock"
 
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 // newMockForge builds a MockForge that serves the given files for any
@@ -44,7 +44,7 @@ func newMockForge(t *testing.T, files []*forge_types.FileMeta) *forge_mocks.Mock
 
 	m.On(
 		"Dir",
-		mock.Anything, mock.Anything, mock.Anything, mock.Anything, ".woodpecker",
+		mock.Anything, mock.Anything, mock.Anything, mock.Anything, ".lynx-ci",
 	).Return(files, nil).Maybe()
 
 	// Status reporting back to forge — no-op.

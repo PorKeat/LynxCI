@@ -24,12 +24,12 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/tink-crypto/tink-go/v2/subtle/random"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/session"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/token"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/router/middleware/session"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/shared/token"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 // GetSelf

@@ -22,8 +22,8 @@ import (
 	"code.gitea.io/sdk/gitea"
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/gitea/fixtures"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/forge/gitea/fixtures"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func TestParsePush(t *testing.T) {
@@ -181,7 +181,7 @@ func TestToPerm(t *testing.T) {
 
 func TestToTeam(t *testing.T) {
 	from := &gitea.Organization{
-		Name:      "woodpecker",
+		Name:      "lynx-ci",
 		AvatarURL: "/avatars/1",
 	}
 

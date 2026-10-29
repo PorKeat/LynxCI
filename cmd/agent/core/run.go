@@ -22,17 +22,17 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cmd/shared"
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/logger"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/cmd/shared"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/shared/logger"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 func GenApp(backends []backend_types.Backend) *cli.Command {
 	app := &cli.Command{}
-	app.Name = "woodpecker-agent"
+	app.Name = "lynx-ci-agent"
 	app.Version = version.String()
-	app.Usage = "woodpecker agent"
+	app.Usage = "lynx-ci agent"
 	app.Action = runWithRetry(backends)
 	app.Commands = []*cli.Command{
 		{

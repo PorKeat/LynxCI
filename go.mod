@@ -1,4 +1,4 @@
-module go.woodpecker-ci.org/woodpecker/v3
+module github.com/PorKeat/LynxCI
 
 go 1.27.0
 

@@ -1,0 +1,19 @@
+[Unit]
+Description=LynxCI server
+Documentation=https://lynx-ci.org/docs/administration/configuration/server
+Requires=network.target
+After=network.target
+ConditionFileNotEmpty=/etc/lynx-ci/lynx-ci-server.env
+ConditionPathExists=/etc/lynx-ci/lynx-ci-server.env
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/lynx-ci/lynx-ci-server.env
+User=lynx-ci
+Group=lynx-ci
+ExecStart=/usr/local/bin/lynx-ci-server
+WorkingDirectory=/var/lib/lynx-ci/
+StateDirectory=lynx-ci
+
+[Install]
+WantedBy=multi-user.target

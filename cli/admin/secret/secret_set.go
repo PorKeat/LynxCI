@@ -21,8 +21,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var secretUpdateCmd = &cli.Command{
@@ -61,7 +61,7 @@ func secretUpdate(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	secret := &woodpecker.Secret{
+	secret := &lynxci.Secret{
 		Name:   strings.ToLower(c.String("name")),
 		Value:  c.String("value"),
 		Images: c.StringSlice("image"),

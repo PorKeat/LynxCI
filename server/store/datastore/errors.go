@@ -17,7 +17,7 @@ package datastore
 import (
 	"fmt"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 type ErrorRepoNotExist struct {

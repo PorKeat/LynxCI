@@ -22,15 +22,15 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	config_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/config/mocks"
-	manager_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/mocks"
-	registry_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/registry/mocks"
-	secret_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/secret/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	config_service_mocks "github.com/PorKeat/LynxCI/server/services/config/mocks"
+	manager_mocks "github.com/PorKeat/LynxCI/server/services/mocks"
+	registry_service_mocks "github.com/PorKeat/LynxCI/server/services/registry/mocks"
+	secret_service_mocks "github.com/PorKeat/LynxCI/server/services/secret/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 // TestConfigPersistedBeforeParsing verifies that pipeline configs are persisted
@@ -43,13 +43,13 @@ func TestConfigPersistedBeforeParsing(t *testing.T) {
 
 	pipeline := &model.Pipeline{ID: 1, RepoID: 10}
 	forgeYamls := []*forge_types.FileMeta{
-		{Name: ".woodpecker.yaml", Data: []byte("steps:\n  test:\n    image: alpine")},
+		{Name: ".lynx-ci.yaml", Data: []byte("steps:\n  test:\n    image: alpine")},
 	}
 
-	persistedConfig := &model.Config{ID: 1, RepoID: 10, Name: "woodpecker"}
+	persistedConfig := &model.Config{ID: 1, RepoID: 10, Name: "lynx-ci"}
 	mockStore.On("ConfigPersist", &model.Config{
 		RepoID: int64(10),
-		Name:   "woodpecker",
+		Name:   "lynx-ci",
 		Data:   forgeYamls[0].Data,
 	}).Return(persistedConfig, nil)
 
@@ -76,7 +76,7 @@ func TestConfigPersistedBeforeParsing(t *testing.T) {
 // as an error. Create runs in a bare goroutine for webhooks and crons, so a
 // panic here would crash the whole server.
 func TestCreateWorkflowSaveErrorReturnsError(t *testing.T) {
-	repo := &model.Repo{ID: 1, UserID: 1, FullName: "octocat/hello-world", Config: ".woodpecker.yaml"}
+	repo := &model.Repo{ID: 1, UserID: 1, FullName: "octocat/hello-world", Config: ".lynx-ci.yaml"}
 	yaml := []byte("when:\n  - event: push\n\nsteps:\n  - name: test\n    image: alpine\n    commands:\n      - echo hi\n")
 
 	mockStore := store_mocks.NewMockStore(t)
@@ -97,7 +97,7 @@ func TestCreateWorkflowSaveErrorReturnsError(t *testing.T) {
 
 	configService := config_service_mocks.NewMockService(t)
 	configService.On("Fetch", mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything).
-		Return([]*forge_types.FileMeta{{Name: ".woodpecker.yaml", Data: yaml}}, nil)
+		Return([]*forge_types.FileMeta{{Name: ".lynx-ci.yaml", Data: yaml}}, nil)
 	mockManager.On("ConfigServiceFromRepo", mock.Anything).Return(configService)
 
 	secretService := secret_service_mocks.NewMockService(t)

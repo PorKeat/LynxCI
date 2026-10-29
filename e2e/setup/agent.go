@@ -26,13 +26,13 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"go.woodpecker-ci.org/woodpecker/v3/agent"
-	agent_rpc "go.woodpecker-ci.org/woodpecker/v3/agent/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/dummy"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/agent"
+	agent_rpc "github.com/PorKeat/LynxCI/agent/rpc"
+	"github.com/PorKeat/LynxCI/pipeline/backend/dummy"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 const (

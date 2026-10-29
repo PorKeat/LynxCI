@@ -27,8 +27,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/web"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/web"
 )
 
 var indexHTML []byte

@@ -240,7 +240,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  plugins/woodpecker-plugins:
+  plugins/lynx-ci-plugins:
     dependencies:
       fuse.js:
         specifier: ^7.1.0

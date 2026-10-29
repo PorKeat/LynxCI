@@ -35,8 +35,8 @@ func TestNewAppHasDecodeBase64Command(t *testing.T) {
 }
 
 func TestNewAppRunsDecodeBase64WithoutConfig(t *testing.T) {
-	if os.Getenv("WOODPECKER_DECODE_BASE64_HELPER") == "1" {
-		err := newApp().Run(t.Context(), []string{"woodpecker-cli", "decode-base64", "KyBlY2hvIGhpCg=="})
+	if os.Getenv("LYNXCI_DECODE_BASE64_HELPER") == "1" {
+		err := newApp().Run(t.Context(), []string{"lynx-ci-cli", "decode-base64", "KyBlY2hvIGhpCg=="})
 		if err != nil {
 			os.Exit(1)
 		}
@@ -46,8 +46,8 @@ func TestNewAppRunsDecodeBase64WithoutConfig(t *testing.T) {
 	command := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestNewAppRunsDecodeBase64WithoutConfig$")
 	command.Env = append(
 		os.Environ(),
-		"WOODPECKER_DECODE_BASE64_HELPER=1",
-		"WOODPECKER_DISABLE_UPDATE_CHECK=true",
+		"LYNXCI_DECODE_BASE64_HELPER=1",
+		"LYNXCI_DISABLE_UPDATE_CHECK=true",
 		"XDG_CONFIG_HOME="+t.TempDir(),
 	)
 	output, err := command.CombinedOutput()

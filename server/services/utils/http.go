@@ -34,8 +34,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/yaronf/httpsign"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/utils/hostmatcher"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/httputil"
+	"github.com/PorKeat/LynxCI/server/services/utils/hostmatcher"
+	"github.com/PorKeat/LynxCI/shared/httputil"
 )
 
 type Client struct {
@@ -48,9 +48,9 @@ func getHTTPClient(privateKey crypto.PrivateKey, allowedHostListValue string) (*
 	if allowedHostListValue == "" {
 		allowedHostListValue = hostmatcher.MatchBuiltinExternal
 	}
-	allowedHostMatcher := hostmatcher.ParseHostMatchList("WOODPECKER_EXTENSIONS_ALLOWED_HOSTS", allowedHostListValue)
+	allowedHostMatcher := hostmatcher.ParseHostMatchList("LYNXCI_EXTENSIONS_ALLOWED_HOSTS", allowedHostListValue)
 
-	pubKeyID := "woodpecker-ci-extensions"
+	pubKeyID := "lynx-ci-extensions"
 
 	ed25519Key, ok := privateKey.(ed25519.PrivateKey)
 	if !ok {

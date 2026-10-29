@@ -23,8 +23,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 func TestPipelineOutput(t *testing.T) {
@@ -66,7 +66,7 @@ func TestPipelineOutput(t *testing.T) {
 		},
 	}
 
-	pipelines := []*woodpecker.Pipeline{
+	pipelines := []*lynxci.Pipeline{
 		{
 			Number:  1,
 			Status:  "success",

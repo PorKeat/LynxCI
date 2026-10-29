@@ -17,26 +17,26 @@ package main
 import (
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/admin"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/context"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/exec"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/info"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/lint"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/org"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/pipeline"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/repo"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/setup"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/update"
-	"go.woodpecker-ci.org/woodpecker/v3/cmd/shared"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/cli/admin"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/context"
+	"github.com/PorKeat/LynxCI/cli/exec"
+	"github.com/PorKeat/LynxCI/cli/info"
+	"github.com/PorKeat/LynxCI/cli/lint"
+	"github.com/PorKeat/LynxCI/cli/org"
+	"github.com/PorKeat/LynxCI/cli/pipeline"
+	"github.com/PorKeat/LynxCI/cli/repo"
+	"github.com/PorKeat/LynxCI/cli/setup"
+	"github.com/PorKeat/LynxCI/cli/update"
+	"github.com/PorKeat/LynxCI/cmd/shared"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 //go:generate go run docs.go app.go
 func newApp() *cli.Command {
 	app := &cli.Command{}
-	app.Name = "woodpecker-cli"
-	app.Description = "Woodpecker command line utility"
+	app.Name = "lynx-ci-cli"
+	app.Description = "LynxCI command line utility"
 	app.Version = version.String()
 	app.Usage = "command line utility"
 	app.Flags = common.GlobalFlags

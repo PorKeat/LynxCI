@@ -11,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/shared/optional"
+	"github.com/PorKeat/LynxCI/shared/optional"
 )
 
 func TestOptionalToJson(t *testing.T) {

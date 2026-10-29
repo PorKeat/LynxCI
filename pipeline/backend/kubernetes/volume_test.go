@@ -20,29 +20,29 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 func TestPvcName(t *testing.T) {
-	name, err := volumeName("woodpecker_cache:/woodpecker/src/cache")
+	name, err := volumeName("lynx-ci_cache:/lynx-ci/src/cache")
 	assert.NoError(t, err)
-	assert.Equal(t, "woodpecker-cache", name)
+	assert.Equal(t, "lynx-ci-cache", name)
 
-	name, err = volumeName("woodpecker\\cache")
+	name, err = volumeName("lynx-ci\\cache")
 	assert.NoError(t, err)
-	assert.Equal(t, "woodpecker-cache", name)
+	assert.Equal(t, "lynx-ci-cache", name)
 
-	name, err = volumeName("-woodpecker.cache:/woodpecker/src/cache")
+	name, err = volumeName("-lynx-ci.cache:/lynx-ci/src/cache")
 	assert.NoError(t, err)
-	assert.Equal(t, "woodpecker.cache", name)
+	assert.Equal(t, "lynx-ci.cache", name)
 }
 
 func TestPvcMount(t *testing.T) {
-	mount := volumeMountPath("woodpecker-cache:/woodpecker/src/cache")
-	assert.Equal(t, "/woodpecker/src/cache", mount)
+	mount := volumeMountPath("lynx-ci-cache:/lynx-ci/src/cache")
+	assert.Equal(t, "/lynx-ci/src/cache", mount)
 
-	mount = volumeMountPath("/woodpecker/src/cache")
-	assert.Equal(t, "/woodpecker/src/cache", mount)
+	mount = volumeMountPath("/lynx-ci/src/cache")
+	assert.Equal(t, "/lynx-ci/src/cache", mount)
 }
 
 func TestPersistentVolumeClaim(t *testing.T) {
@@ -126,13 +126,13 @@ func TestDropLocalPathsInsideWorkspace(t *testing.T) {
 		Stages: []*types.Stage{{
 			Steps: []*types.Step{
 				{
-					WorkspaceBase: "/woodpecker",
+					WorkspaceBase: "/lynx-ci",
 					Volumes: []string{
-						"wp_workflow_0_default:/woodpecker",
-						"/home/user/repo:/woodpecker/src",
-						"woodpecker-cache:/cache",
+						"wp_workflow_0_default:/lynx-ci",
+						"/home/user/repo:/lynx-ci/src",
+						"lynx-ci-cache:/cache",
 						"/host/data:/data",
-						"/host/woodpecker-not-below:/woodpecker-not-below",
+						"/host/lynx-ci-not-below:/lynx-ci-not-below",
 					},
 				},
 			},
@@ -142,10 +142,10 @@ func TestDropLocalPathsInsideWorkspace(t *testing.T) {
 	dropLocalPathsInsideWorkspace(conf)
 
 	assert.Equal(t, []string{
-		"wp_workflow_0_default:/woodpecker",
-		"woodpecker-cache:/cache",
+		"wp_workflow_0_default:/lynx-ci",
+		"lynx-ci-cache:/cache",
 		"/host/data:/data",
-		"/host/woodpecker-not-below:/woodpecker-not-below",
+		"/host/lynx-ci-not-below:/lynx-ci-not-below",
 	}, conf.Stages[0].Steps[0].Volumes)
 }
 
@@ -154,10 +154,10 @@ func TestDropLocalPathsInsideWorkspaceAtBase(t *testing.T) {
 		Stages: []*types.Stage{{
 			Steps: []*types.Step{
 				{
-					WorkspaceBase: "/woodpecker",
+					WorkspaceBase: "/lynx-ci",
 					Volumes: []string{
-						"/home/user/repo:/woodpecker",
-						"wp_workflow_0_default:/woodpecker",
+						"/home/user/repo:/lynx-ci",
+						"wp_workflow_0_default:/lynx-ci",
 					},
 				},
 			},
@@ -167,6 +167,6 @@ func TestDropLocalPathsInsideWorkspaceAtBase(t *testing.T) {
 	dropLocalPathsInsideWorkspace(conf)
 
 	assert.Equal(t, []string{
-		"wp_workflow_0_default:/woodpecker",
+		"wp_workflow_0_default:/lynx-ci",
 	}, conf.Stages[0].Steps[0].Volumes)
 }

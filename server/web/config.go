@@ -25,10 +25,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/session"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/token"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/router/middleware/session"
+	"github.com/PorKeat/LynxCI/shared/token"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 func Config(c *gin.Context) {
@@ -96,14 +96,14 @@ func Config(c *gin.Context) {
 }
 
 const configTemplate = `
-window.WOODPECKER_USER = {{ json .user }};
-window.WOODPECKER_CSRF = "{{ .csrf }}";
-window.WOODPECKER_VERSION = "{{ .version }}";
-window.WOODPECKER_ROOT_PATH = "{{ .root_path }}";
-window.WOODPECKER_ENABLE_SWAGGER = {{ .enable_swagger }};
-window.WOODPECKER_SKIP_VERSION_CHECK = {{ .skip_version_check }}
-window.WOODPECKER_USER_REGISTERED_AGENTS = {{ .user_registered_agents }}
-window.WOODPECKER_MAX_PIPELINE_LOG_LINE_COUNT = {{ .max_pipeline_log_line_count }}
-window.WOODPECKER_DEFAULT_CONFIG_PATHS = {{ json .default_config_paths }}
-window.WOODPECKER_PERM_SYNC_INTERVAL = {{ .perm_sync_interval }}
+window.LYNXCI_USER = {{ json .user }};
+window.LYNXCI_CSRF = "{{ .csrf }}";
+window.LYNXCI_VERSION = "{{ .version }}";
+window.LYNXCI_ROOT_PATH = "{{ .root_path }}";
+window.LYNXCI_ENABLE_SWAGGER = {{ .enable_swagger }};
+window.LYNXCI_SKIP_VERSION_CHECK = {{ .skip_version_check }}
+window.LYNXCI_USER_REGISTERED_AGENTS = {{ .user_registered_agents }}
+window.LYNXCI_MAX_PIPELINE_LOG_LINE_COUNT = {{ .max_pipeline_log_line_count }}
+window.LYNXCI_DEFAULT_CONFIG_PATHS = {{ json .default_config_paths }}
+window.LYNXCI_PERM_SYNC_INTERVAL = {{ .perm_sync_interval }}
 `

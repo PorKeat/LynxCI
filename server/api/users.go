@@ -25,11 +25,11 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/tink-crypto/tink-go/v2/subtle/random"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/session"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/router/middleware/session"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 const defaultForgeID = 1
@@ -133,11 +133,11 @@ func PatchUser(c *gin.Context) {
 		}
 	}
 
-	// a revoked admin from WOODPECKER_ADMIN would get admin back at the next sign in
+	// a revoked admin from LYNXCI_ADMIN would get admin back at the next sign in
 	admins := server.Config.Permissions.Admins
 	if !in.Admin && admins.IsAdmin(user) {
 		admins.Revoke(user.Login)
-		log.Warn().Str("user", user.Login).Msg("admin from WOODPECKER_ADMIN is revoked until the server restarts, also remove the user from WOODPECKER_ADMIN")
+		log.Warn().Str("user", user.Login).Msg("admin from LYNXCI_ADMIN is revoked until the server restarts, also remove the user from LYNXCI_ADMIN")
 	}
 
 	// TODO: disallow to change login, email, avatar if the user is using oauth

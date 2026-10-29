@@ -17,7 +17,7 @@ package logging
 import (
 	"io"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 // Logger handles the process logging.

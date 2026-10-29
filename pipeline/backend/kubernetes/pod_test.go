@@ -24,7 +24,7 @@ import (
 	kube_core_v1 "k8s.io/api/core/v1"
 	kube_meta_v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 const taskUUID = "11301"
@@ -38,9 +38,9 @@ func TestPodName(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, "wp-01he8bebctabr3kgk0qj36d2me-0a", name)
 
-	name, err = podName(&types.Step{UUID: "01he8bebctabr3kgk0qj36d2me-0-services-0..woodpecker-runtime.svc.cluster.local"})
+	name, err = podName(&types.Step{UUID: "01he8bebctabr3kgk0qj36d2me-0-services-0..lynx-ci-runtime.svc.cluster.local"})
 	assert.NoError(t, err)
-	assert.Equal(t, "wp-01he8bebctabr3kgk0qj36d2me-0-services-0.woodpecker-runtime.svc.cluster.local", name)
+	assert.Equal(t, "wp-01he8bebctabr3kgk0qj36d2me-0-services-0.lynx-ci-runtime.svc.cluster.local", name)
 }
 
 func TestStepToPodName(t *testing.T) {
@@ -75,11 +75,11 @@ func TestPodMeta(t *testing.T) {
 		UUID:        "01he8bebctabr3kg",
 		Type:        types.StepTypeService,
 		Image:       "postgres:16",
-		WorkingDir:  "/woodpecker/src",
-		Environment: map[string]string{"CI": "woodpecker"},
+		WorkingDir:  "/lynx-ci/src",
+		Environment: map[string]string{"CI": "lynx-ci"},
 		Ports:       []types.Port{{Number: 5432}},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, BackendOptions{}, "wp-01he8bebctabr3kg-0", taskUUID)
 	assert.NoError(t, err)
 	assert.EqualValues(t, "wp-svc-01he8bebctabr3kg-postgres", meta.Labels[ServiceLabel])
@@ -92,11 +92,11 @@ func TestPodMeta(t *testing.T) {
 		Detached:    true,
 		Type:        types.StepTypeService,
 		Image:       "postgres:16",
-		WorkingDir:  "/woodpecker/src",
-		Environment: map[string]string{"CI": "woodpecker"},
+		WorkingDir:  "/lynx-ci/src",
+		Environment: map[string]string{"CI": "lynx-ci"},
 		Ports:       []types.Port{{Number: 5432}},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, BackendOptions{}, "wp-01he8bebctabr3kg-0", taskUUID)
 	assert.NoError(t, err)
 	assert.EqualValues(t, "wp-svc-01he8bebctabr3kg-postgres", meta.Labels[ServiceLabel])
@@ -107,10 +107,10 @@ func TestPodMeta(t *testing.T) {
 		UUID:        "01he8bebctabr3kg",
 		Detached:    true,
 		Image:       "postgres:16",
-		WorkingDir:  "/woodpecker/src",
-		Environment: map[string]string{"CI": "woodpecker"},
+		WorkingDir:  "/lynx-ci/src",
+		Environment: map[string]string{"CI": "lynx-ci"},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, BackendOptions{}, "wp-01he8bebctabr3kg-0", taskUUID)
 	assert.NoError(t, err)
 	assert.EqualValues(t, "", meta.Labels[ServiceLabel])
@@ -172,10 +172,10 @@ func TestStepNameAsLabelInPod(t *testing.T) {
 		Name:        "Build & Deploy (staging)",
 		Image:       "alpine:latest",
 		UUID:        "01he8bebctabr3kgk0qj36d2me-1",
-		WorkingDir:  "/woodpecker/src",
+		WorkingDir:  "/lynx-ci/src",
 		Environment: make(map[string]string),
 	}
-	meta, err := podMeta(step, &config{Namespace: "woodpecker"}, BackendOptions{}, "wp-01he8bebctabr3kgk0qj36d2me-1", taskUUID)
+	meta, err := podMeta(step, &config{Namespace: "lynx-ci"}, BackendOptions{}, "wp-01he8bebctabr3kgk0qj36d2me-1", taskUUID)
 	assert.NoError(t, err)
 	assert.Equal(t, "build-deploy-staging", meta.Labels[StepLabel])
 	assert.Equal(t, "build-deploy-staging", meta.Labels[StepLabelLegacy])
@@ -195,9 +195,9 @@ func TestPodHostnameSanitized(t *testing.T) {
 		Name:        "Update repos",
 		Image:       "alpine:latest",
 		UUID:        "01he8bebctabr3kgk0qj36d2me-1",
-		WorkingDir:  "/woodpecker/src",
+		WorkingDir:  "/lynx-ci/src",
 		Environment: make(map[string]string),
-	}, &config{Namespace: "woodpecker"}, "wp-01he8bebctabr3kgk0qj36d2me-1", "linux/amd64", BackendOptions{}, taskUUID)
+	}, &config{Namespace: "lynx-ci"}, "wp-01he8bebctabr3kgk0qj36d2me-1", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
 	assert.Equal(t, "update-repos", pod.Spec.Hostname)
 }
@@ -210,16 +210,16 @@ func TestPodClusterDomain(t *testing.T) {
 	}
 
 	pod, err := mkPod(step, &config{
-		Namespace:     "woodpecker",
+		Namespace:     "lynx-ci",
 		ClusterDomain: "k8s.example.com",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"wp-hsvc-11301.woodpecker.svc.k8s.example.com"}, pod.Spec.DNSConfig.Searches)
+	assert.Equal(t, []string{"wp-hsvc-11301.lynx-ci.svc.k8s.example.com"}, pod.Spec.DNSConfig.Searches)
 
 	// an unset cluster domain falls back to the Kubernetes default
-	pod, err = mkPod(step, &config{Namespace: "woodpecker"}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
+	pod, err = mkPod(step, &config{Namespace: "lynx-ci"}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"wp-hsvc-11301.woodpecker.svc.cluster.local"}, pod.Spec.DNSConfig.Searches)
+	assert.Equal(t, []string{"wp-hsvc-11301.lynx-ci.svc.cluster.local"}, pod.Spec.DNSConfig.Searches)
 }
 
 func TestTinyPod(t *testing.T) {
@@ -227,11 +227,11 @@ func TestTinyPod(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "build-via-gradle",
-				"woodpecker-ci.org/step": "build-via-gradle",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "build-via-gradle",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -256,7 +256,7 @@ func TestTinyPod(t *testing.T) {
 						"<<UNORDERED>>",
 						{
 							"name": "CI",
-							"value": "woodpecker"
+							"value": "lynx-ci"
 						},
 						{
 							"name": "SHELL",
@@ -271,14 +271,14 @@ func TestTinyPod(t *testing.T) {
 					"volumeMounts": [
 						{
 							"name": "workspace",
-							"mountPath": "/woodpecker/src"
+							"mountPath": "/lynx-ci/src"
 						}
 					]
 				}
 			],
 			"restartPolicy": "Never",
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "build-via-gradle"
@@ -290,14 +290,14 @@ func TestTinyPod(t *testing.T) {
 		Name:        "build-via-gradle",
 		Image:       "gradle:8.4.0-jdk21",
 		UUID:        "01he8bebctabr3kgk0qj36d2me-0",
-		WorkingDir:  "/woodpecker/src",
+		WorkingDir:  "/lynx-ci/src",
 		Pull:        false,
 		Privileged:  false,
 		Commands:    []string{"gradle build"},
-		Volumes:     []string{"workspace:/woodpecker/src"},
-		Environment: map[string]string{"CI": "woodpecker"},
+		Volumes:     []string{"workspace:/lynx-ci/src"},
+		Environment: map[string]string{"CI": "lynx-ci"},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
 
@@ -316,32 +316,32 @@ func TestServiceWorkspaceVolume(t *testing.T) {
 		Image:         "postgres:16",
 		UUID:          "01he8bebctabr3kgk0qj36d2me-0",
 		Type:          types.StepTypeService,
-		WorkingDir:    "/woodpecker/src",
-		WorkspaceBase: "/woodpecker",
+		WorkingDir:    "/lynx-ci/src",
+		WorkspaceBase: "/lynx-ci",
 		Environment:   make(map[string]string),
-		Volumes:       []string{"workspace:/woodpecker", "cache:/cache"},
+		Volumes:       []string{"workspace:/lynx-ci", "cache:/cache"},
 	}
 
-	pod, err := mkPod(step, &config{Namespace: "woodpecker"}, "wp-svc-postgres", "linux/amd64", BackendOptions{}, taskUUID)
+	pod, err := mkPod(step, &config{Namespace: "lynx-ci"}, "wp-svc-postgres", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
 	assert.Len(t, pod.Spec.Volumes, 2)
 	assert.Equal(t, "workspace", pod.Spec.Volumes[0].Name)
-	assert.Equal(t, "/woodpecker", pod.Spec.Containers[0].VolumeMounts[0].MountPath)
+	assert.Equal(t, "/lynx-ci", pod.Spec.Containers[0].VolumeMounts[0].MountPath)
 	assert.Equal(t, "cache", pod.Spec.Volumes[1].Name)
 	assert.Equal(t, "/cache", pod.Spec.Containers[0].VolumeMounts[1].MountPath)
 
-	pod, err = mkPod(step, &config{Namespace: "woodpecker"}, "wp-svc-postgres", "linux/amd64", BackendOptions{WorkspaceVolume: &disableWorkspaceVolume}, taskUUID)
+	pod, err = mkPod(step, &config{Namespace: "lynx-ci"}, "wp-svc-postgres", "linux/amd64", BackendOptions{WorkspaceVolume: &disableWorkspaceVolume}, taskUUID)
 	assert.NoError(t, err)
 	assert.Len(t, pod.Spec.Volumes, 1)
 	assert.Equal(t, "cache", pod.Spec.Volumes[0].Name)
 	assert.Len(t, pod.Spec.Containers[0].VolumeMounts, 1)
 	assert.Equal(t, "/cache", pod.Spec.Containers[0].VolumeMounts[0].MountPath)
 
-	pod, err = mkPod(step, &config{Namespace: "woodpecker"}, "wp-svc-postgres", "linux/amd64", BackendOptions{WorkspaceVolume: &useWorkspaceVolume}, taskUUID)
+	pod, err = mkPod(step, &config{Namespace: "lynx-ci"}, "wp-svc-postgres", "linux/amd64", BackendOptions{WorkspaceVolume: &useWorkspaceVolume}, taskUUID)
 	assert.NoError(t, err)
 	assert.Len(t, pod.Spec.Volumes, 2)
 	assert.Equal(t, "workspace", pod.Spec.Volumes[0].Name)
-	assert.Equal(t, "/woodpecker", pod.Spec.Containers[0].VolumeMounts[0].MountPath)
+	assert.Equal(t, "/lynx-ci", pod.Spec.Containers[0].VolumeMounts[0].MountPath)
 	assert.Equal(t, "cache", pod.Spec.Volumes[1].Name)
 	assert.Equal(t, "/cache", pod.Spec.Containers[0].VolumeMounts[1].MountPath)
 }
@@ -351,13 +351,13 @@ func TestFullPod(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"app": "test",
-				"part-of": "woodpecker-ci",
+				"part-of": "lynx-ci",
 				"step": "go-test",
-				"woodpecker-ci.org/step": "go-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "go-test",
+				"lynx-ci.org/task-uuid": "11301"
 			},
 			"annotations": {
 				"apps.kubernetes.io/pod-index": "0",
@@ -367,9 +367,9 @@ func TestFullPod(t *testing.T) {
 		"spec": {
 			"volumes": [
 				{
-					"name": "woodpecker-cache",
+					"name": "lynx-ci-cache",
 					"persistentVolumeClaim": {
-						"claimName": "woodpecker-cache"
+						"claimName": "lynx-ci-cache"
 					}
 				}
 			],
@@ -421,8 +421,8 @@ func TestFullPod(t *testing.T) {
 					},
 					"volumeMounts": [
 						{
-							"name": "woodpecker-cache",
-							"mountPath": "/woodpecker/src/cache"
+							"name": "lynx-ci-cache",
+							"mountPath": "/lynx-ci/src/cache"
 						}
 					],
 					"imagePullPolicy": "Always",
@@ -490,7 +490,7 @@ func TestFullPod(t *testing.T) {
 				}
 			],
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]},
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "go-test"
 		},
@@ -532,12 +532,12 @@ func TestFullPod(t *testing.T) {
 		UUID:        "01he8bebctabr3kgk0qj36d2me-0",
 		Name:        "go-test",
 		Image:       "meltwater/drone-cache",
-		WorkingDir:  "/woodpecker/src",
+		WorkingDir:  "/lynx-ci/src",
 		Pull:        true,
 		Privileged:  true,
 		Commands:    []string{"go get", "go test"},
 		Entrypoint:  []string{"/bin/sh", "-c"},
-		Volumes:     []string{"woodpecker-cache:/woodpecker/src/cache"},
+		Volumes:     []string{"lynx-ci-cache:/lynx-ci/src/cache"},
 		Environment: map[string]string{"CGO": "0"},
 		ExtraHosts:  hostAliases,
 		Ports:       ports,
@@ -546,7 +546,7 @@ func TestFullPod(t *testing.T) {
 			Password: "bar",
 		},
 	}, &config{
-		Namespace:                       "woodpecker",
+		Namespace:                       "lynx-ci",
 		ImagePullSecretNames:            []string{"regcred", "another-pull-secret"},
 		PodLabels:                       map[string]string{"app": "test"},
 		PodLabelsAllowFromStep:          true,
@@ -562,7 +562,7 @@ func TestFullPod(t *testing.T) {
 		"wp-01he8bebctabr3kgk0qj36d2me-0",
 		"linux/amd64",
 		BackendOptions{
-			Labels:             map[string]string{"part-of": "woodpecker-ci"},
+			Labels:             map[string]string{"part-of": "lynx-ci"},
 			Annotations:        map[string]string{"kubernetes.io/limit-ranger": "LimitRanger plugin set: cpu, memory request and limit for container"},
 			NodeSelector:       map[string]string{"storage": "ssd"},
 			RuntimeClassName:   &runtimeClass,
@@ -601,7 +601,7 @@ func TestPodPrivilege(t *testing.T) {
 			UUID:       "01he8bebctabr3kgk0qj36d2me-0",
 			Privileged: stepPrivileged,
 		}, &config{
-			Namespace:       "woodpecker",
+			Namespace:       "lynx-ci",
 			SecurityContext: secCtxCfg,
 		}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", opts, "11301")
 	}
@@ -779,11 +779,11 @@ func TestScratchPod(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "curl-google",
-				"woodpecker-ci.org/step": "curl-google",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "curl-google",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -801,7 +801,7 @@ func TestScratchPod(t *testing.T) {
 			],
 			"restartPolicy": "Never",
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "curl-google"
@@ -815,7 +815,7 @@ func TestScratchPod(t *testing.T) {
 		UUID:       "01he8bebctabr3kgk0qj36d2me-0",
 		Entrypoint: []string{"/usr/bin/curl", "-v", "google.com"},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
 	assert.NoError(t, err)
 
@@ -831,11 +831,11 @@ func TestSecrets(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-3kgk0qj36d2me01he8bebctabr-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "test-secrets",
-				"woodpecker-ci.org/step": "test-secrets",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "test-secrets",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -892,7 +892,7 @@ func TestSecrets(t *testing.T) {
 					"volumeMounts": [
 						{
 							"name": "workspace",
-							"mountPath": "/woodpecker/src"
+							"mountPath": "/lynx-ci/src"
 						},
 						{
 							"name": "reg-cred",
@@ -905,7 +905,7 @@ func TestSecrets(t *testing.T) {
 			],
 			"restartPolicy": "Never",
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "test-secrets"
@@ -918,9 +918,9 @@ func TestSecrets(t *testing.T) {
 		Image:       "alpine",
 		UUID:        "01he8bebctabr3kgk0qj36d2me-0",
 		Environment: map[string]string{"CGO": "0"},
-		Volumes:     []string{"workspace:/woodpecker/src"},
+		Volumes:     []string{"workspace:/lynx-ci/src"},
 	}, &config{
-		Namespace:                  "woodpecker",
+		Namespace:                  "lynx-ci",
 		NativeSecretsAllowFromStep: true,
 	}, "wp-3kgk0qj36d2me01he8bebctabr-0", "linux/amd64", BackendOptions{
 		Secrets: []SecretRef{
@@ -957,11 +957,11 @@ func TestPodTolerations(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "toleration-test",
-				"woodpecker-ci.org/step": "toleration-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "toleration-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -986,7 +986,7 @@ func TestPodTolerations(t *testing.T) {
 				}
 			],
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "toleration-test"
@@ -1004,7 +1004,7 @@ func TestPodTolerations(t *testing.T) {
 		Image: "alpine",
 		UUID:  "01he8bebctabr3kgk0qj36d2me-0",
 	}, &config{
-		Namespace:                   "woodpecker",
+		Namespace:                   "lynx-ci",
 		PodTolerations:              globalTolerations,
 		PodTolerationsAllowFromStep: false,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
@@ -1022,11 +1022,11 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "toleration-test",
-				"woodpecker-ci.org/step": "toleration-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "toleration-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1039,7 +1039,7 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 			],
 			"restartPolicy": "Never",
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "toleration-test"
@@ -1050,11 +1050,11 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "toleration-test",
-				"woodpecker-ci.org/step": "toleration-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "toleration-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1074,7 +1074,7 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 				}
 			],
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "toleration-test"
@@ -1093,7 +1093,7 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 	}
 
 	pod, err := mkPod(step, &config{
-		Namespace:                   "woodpecker",
+		Namespace:                   "lynx-ci",
 		PodTolerationsAllowFromStep: false,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		Tolerations: stepTolerations,
@@ -1107,7 +1107,7 @@ func TestPodTolerationsAllowFromStep(t *testing.T) {
 	ja.Assertf(string(podJSON), expectedDisallow)
 
 	pod, err = mkPod(step, &config{
-		Namespace:                   "woodpecker",
+		Namespace:                   "lynx-ci",
 		PodTolerationsAllowFromStep: true,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		Tolerations: stepTolerations,
@@ -1130,7 +1130,7 @@ func TestServiceAccountNameAllowFromStep(t *testing.T) {
 
 	// When disabled (default), a step-provided service account name must be ignored.
 	pod, err := mkPod(step, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		ServiceAccountName: "privileged-sa",
 	}, taskUUID)
@@ -1139,7 +1139,7 @@ func TestServiceAccountNameAllowFromStep(t *testing.T) {
 
 	// When explicitly enabled by the admin, the step value is honored.
 	pod, err = mkPod(step, &config{
-		Namespace:                       "woodpecker",
+		Namespace:                       "lynx-ci",
 		ServiceAccountNameAllowFromStep: true,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		ServiceAccountName: "privileged-sa",
@@ -1152,7 +1152,7 @@ func TestStepSecret(t *testing.T) {
 	const expected = `{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0-step-secret",
-			"namespace": "woodpecker"
+			"namespace": "lynx-ci"
 		},
 		"type": "Opaque",
 		"stringData": {
@@ -1168,7 +1168,7 @@ func TestStepSecret(t *testing.T) {
 			"VERY_SECRET": "secret_value",
 		},
 	}, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	})
 	assert.NoError(t, err)
 
@@ -1184,11 +1184,11 @@ func TestPodAffinity(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "affinity-test",
-				"woodpecker-ci.org/step": "affinity-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "affinity-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1205,14 +1205,14 @@ func TestPodAffinity(t *testing.T) {
 					"requiredDuringSchedulingIgnoredDuringExecution": [
 						{
 							"labelSelector": {},
-							"matchLabelKeys": ["woodpecker-ci.org/task-uuid"],
+							"matchLabelKeys": ["lynx-ci.org/task-uuid"],
 							"topologyKey": "kubernetes.io/hostname"
 						}
 					]
 				}
 			},
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "affinity-test"
@@ -1225,7 +1225,7 @@ func TestPodAffinity(t *testing.T) {
 			RequiredDuringSchedulingIgnoredDuringExecution: []kube_core_v1.PodAffinityTerm{
 				{
 					LabelSelector:  &kube_meta_v1.LabelSelector{},
-					MatchLabelKeys: []string{"woodpecker-ci.org/task-uuid"},
+					MatchLabelKeys: []string{"lynx-ci.org/task-uuid"},
 					TopologyKey:    "kubernetes.io/hostname",
 				},
 			},
@@ -1237,7 +1237,7 @@ func TestPodAffinity(t *testing.T) {
 		Image: "alpine",
 		UUID:  "01he8bebctabr3kgk0qj36d2me-0",
 	}, &config{
-		Namespace:                "woodpecker",
+		Namespace:                "lynx-ci",
 		PodAffinity:              agentAffinity,
 		PodAffinityAllowFromStep: false,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{}, taskUUID)
@@ -1255,11 +1255,11 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "affinity-test",
-				"woodpecker-ci.org/step": "affinity-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "affinity-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1272,7 +1272,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 			],
 			"restartPolicy": "Never",
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "affinity-test"
@@ -1283,11 +1283,11 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "affinity-test",
-				"woodpecker-ci.org/step": "affinity-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "affinity-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1307,7 +1307,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 							"podAffinityTerm": {
 								"labelSelector": {
 									"matchLabels": {
-										"app": "woodpecker"
+										"app": "lynx-ci"
 									}
 								},
 								"topologyKey": "kubernetes.io/hostname"
@@ -1317,7 +1317,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 				}
 			},
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "affinity-test"
@@ -1333,7 +1333,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 					PodAffinityTerm: kube_core_v1.PodAffinityTerm{
 						LabelSelector: &kube_meta_v1.LabelSelector{
 							MatchLabels: map[string]string{
-								"app": "woodpecker",
+								"app": "lynx-ci",
 							},
 						},
 						TopologyKey: "kubernetes.io/hostname",
@@ -1350,7 +1350,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 	}
 
 	pod, err := mkPod(step, &config{
-		Namespace:                "woodpecker",
+		Namespace:                "lynx-ci",
 		PodAffinity:              nil,
 		PodAffinityAllowFromStep: false,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
@@ -1365,7 +1365,7 @@ func TestPodAffinityAllowFromStep(t *testing.T) {
 	ja.Assertf(string(podJSON), expectedDisallow)
 
 	pod, err = mkPod(step, &config{
-		Namespace:                "woodpecker",
+		Namespace:                "lynx-ci",
 		PodAffinity:              nil,
 		PodAffinityAllowFromStep: true,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
@@ -1385,11 +1385,11 @@ func TestPodAffinityStepOverridesAgent(t *testing.T) {
 	{
 		"metadata": {
 			"name": "wp-01he8bebctabr3kgk0qj36d2me-0",
-			"namespace": "woodpecker",
+			"namespace": "lynx-ci",
 			"labels": {
 				"step": "affinity-test",
-				"woodpecker-ci.org/step": "affinity-test",
-				"woodpecker-ci.org/task-uuid": "11301"
+				"lynx-ci.org/step": "affinity-test",
+				"lynx-ci.org/task-uuid": "11301"
 			}
 		},
 		"spec": {
@@ -1419,7 +1419,7 @@ func TestPodAffinityStepOverridesAgent(t *testing.T) {
 				}
 			},
 			"dnsConfig": {
-				"searches": ["wp-hsvc-11301.woodpecker.svc.cluster.local"]
+				"searches": ["wp-hsvc-11301.lynx-ci.svc.cluster.local"]
 			},
 			"subdomain": "wp-hsvc-11301",
 			"hostname": "affinity-test"
@@ -1468,7 +1468,7 @@ func TestPodAffinityStepOverridesAgent(t *testing.T) {
 		Image: "alpine",
 		UUID:  "01he8bebctabr3kgk0qj36d2me-0",
 	}, &config{
-		Namespace:                "woodpecker",
+		Namespace:                "lynx-ci",
 		PodAffinity:              agentAffinity,
 		PodAffinityAllowFromStep: true,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
@@ -1490,7 +1490,7 @@ func TestHostUsers(t *testing.T) {
 			Image: "golang:1.16",
 			UUID:  "01he8bebctabr3kgk0qj36d2me-0",
 		}, &config{
-			Namespace: "woodpecker",
+			Namespace: "lynx-ci",
 		}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 			HostUsers: hostUsers,
 		}, "11301")
@@ -1521,7 +1521,7 @@ func TestUserNamespaces(t *testing.T) {
 			Image: "golang:1.16",
 			UUID:  "01he8bebctabr3kgk0qj36d2me-0",
 		}, &config{
-			Namespace:            "woodpecker",
+			Namespace:            "lynx-ci",
 			EnableUserNamespaces: enableUserNamespaces,
 		}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 			HostUsers: hostUsers,
@@ -1561,7 +1561,7 @@ func TestInitContainer(t *testing.T) {
 		"args": [
 			"mkdir",
 			"-p",
-			"/woodpecker/src/github.com/woodpecker-ci/woodpecker"
+			"/lynx-ci/src/github.com/PorKeat/LynxCI"
 		],
 		"resources": {
 			"requests": {
@@ -1580,7 +1580,7 @@ func TestInitContainer(t *testing.T) {
 		"volumeMounts": [
 			{
 				"name": "workspace",
-				"mountPath": "/woodpecker/src"
+				"mountPath": "/lynx-ci/src"
 			}
 		]
 	}`
@@ -1589,10 +1589,10 @@ func TestInitContainer(t *testing.T) {
 		Name:       "clone",
 		Image:      "docker.io/woodpeckerci/plugin-git",
 		UUID:       "01he8bebctabr3kgk0qj36d2me-0",
-		WorkingDir: "/woodpecker/src/github.com/woodpecker-ci/woodpecker",
-		Volumes:    []string{"workspace:/woodpecker/src", "other:/other"},
+		WorkingDir: "/lynx-ci/src/github.com/PorKeat/LynxCI",
+		Volumes:    []string{"workspace:/lynx-ci/src", "other:/other"},
 	}, &config{
-		Namespace:           "woodpecker",
+		Namespace:           "lynx-ci",
 		PermissionInitImage: "busybox:stable-musl",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		SecurityContext: &SecurityContext{
@@ -1619,18 +1619,18 @@ func TestUnrequiredInitContainer(t *testing.T) {
 			Image:      "docker.io/woodpeckerci/plugin-git",
 			UUID:       "01he8bebctabr3kgk0qj36d2me-0",
 			WorkingDir: workingDir,
-			Volumes:    []string{"workspace:/woodpecker/src"},
+			Volumes:    []string{"workspace:/lynx-ci/src"},
 		}, &config{
-			Namespace: "woodpecker",
+			Namespace: "lynx-ci",
 		}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", backendOpts, taskUUID)
 	}
 	// no security context (pod running as root), does not need init container
-	pod, err := createTestPod("/woodpecker/src/github.com/woodpecker-ci/woodpecker", BackendOptions{})
+	pod, err := createTestPod("/lynx-ci/src/github.com/PorKeat/LynxCI", BackendOptions{})
 	assert.NoError(t, err)
 	assert.Nil(t, pod.Spec.InitContainers)
 
 	// explicit security context requesting root, does not need init container
-	pod, err = createTestPod("/woodpecker/src/github.com/woodpecker-ci/woodpecker", BackendOptions{
+	pod, err = createTestPod("/lynx-ci/src/github.com/PorKeat/LynxCI", BackendOptions{
 		SecurityContext: &SecurityContext{
 			RunAsNonRoot: newBool(false),
 			RunAsUser:    newInt64(0),
@@ -1650,7 +1650,7 @@ func TestUnrequiredInitContainer(t *testing.T) {
 	assert.Nil(t, pod.Spec.InitContainers)
 
 	// workingDir is exactly the same as the workspace volume mount path, does not need init container
-	pod, err = createTestPod("/woodpecker/src", BackendOptions{
+	pod, err = createTestPod("/lynx-ci/src", BackendOptions{
 		SecurityContext: &SecurityContext{
 			RunAsNonRoot: newBool(true),
 			RunAsUser:    newInt64(1000),

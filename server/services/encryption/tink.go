@@ -21,8 +21,8 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/tink-crypto/tink-go/v2/tink"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/encryption/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	"github.com/PorKeat/LynxCI/server/services/encryption/types"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 type tinkEncryptionService struct {

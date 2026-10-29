@@ -20,8 +20,8 @@ import (
 
 	"github.com/hashicorp/go-plugin"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/log"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/services/log"
 )
 
 func Serve(impl log.Service) {

@@ -22,10 +22,10 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/tracing"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/logging"
+	"github.com/PorKeat/LynxCI/pipeline/tracing"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 // Runtime represents a workflow state executed by a specific backend.

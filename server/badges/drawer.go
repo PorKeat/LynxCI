@@ -15,7 +15,7 @@ import (
 	"golang.org/x/image/font/opentype"
 	"golang.org/x/image/font/sfnt"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/badges/fonts"
+	"github.com/PorKeat/LynxCI/server/badges/fonts"
 )
 
 type badge struct {

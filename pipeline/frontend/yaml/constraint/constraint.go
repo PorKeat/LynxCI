@@ -23,9 +23,9 @@ import (
 	"github.com/expr-lang/expr"
 	"go.yaml.in/yaml/v4"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	yaml_base_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/types/base"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/optional"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	yaml_base_types "github.com/PorKeat/LynxCI/pipeline/frontend/yaml/types/base"
+	"github.com/PorKeat/LynxCI/shared/optional"
 )
 
 const (

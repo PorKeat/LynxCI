@@ -1,9 +1,9 @@
 <template>
-  <WoodpeckerIcon class="woodpecker h-15" />
+  <LynxCIIcon class="lynx-ci h-15" />
 </template>
 
 <script lang="ts" setup>
-import WoodpeckerIcon from '~/assets/woodpecker.svg?component';
+import LynxCIIcon from '~/assets/lynx-ci.svg?component';
 </script>
 
 <style scoped>
@@ -27,7 +27,7 @@ import WoodpeckerIcon from '~/assets/woodpecker.svg?component';
   }
 }
 
-.woodpecker :deep(path) {
+.lynx-ci :deep(path) {
   animation: peck 1s ease infinite;
   @apply fill-wp-text-100;
 }

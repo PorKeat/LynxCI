@@ -20,8 +20,8 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/shared/dot_env"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/shared/dot_env"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 func main() {

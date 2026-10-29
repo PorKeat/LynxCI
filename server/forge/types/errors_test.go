@@ -49,8 +49,8 @@ func TestErrConfigNotFound(t *testing.T) {
 
 	t.Run("message lists configs", func(t *testing.T) {
 		t.Parallel()
-		err := &ErrConfigNotFound{Configs: []string{".woodpecker.yml", ".woodpecker/"}}
-		assert.Equal(t, "configs not found: .woodpecker.yml, .woodpecker/", err.Error())
+		err := &ErrConfigNotFound{Configs: []string{".lynx-ci.yml", ".lynx-ci/"}}
+		assert.Equal(t, "configs not found: .lynx-ci.yml, .lynx-ci/", err.Error())
 	})
 
 	t.Run("errors.Is matches any ErrConfigNotFound", func(t *testing.T) {

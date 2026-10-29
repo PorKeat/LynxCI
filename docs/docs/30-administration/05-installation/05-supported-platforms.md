@@ -1,19 +1,19 @@
 # Supported platforms
 
-Woodpecker is shipped as container images and as pre-built binaries on the [GitHub releases](https://github.com/woodpecker-ci/woodpecker/releases/latest) page. Not every component is available for every platform: the server and the Docker/Kubernetes backends are Linux-centric, while the agent and CLI run on a wider set of operating systems via the Local backend.
+LynxCI is shipped as container images and as pre-built binaries on the [GitHub releases](https://github.com/PorKeat/LynxCI/releases/latest) page. Not every component is available for every platform: the server and the Docker/Kubernetes backends are Linux-centric, while the agent and CLI run on a wider set of operating systems via the Local backend.
 
 ## Components
 
 | Component           | Purpose                                                                                                                                                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `woodpecker-server` | Web UI, API, webhook receiver, pipeline scheduler.                                                                                                                                                                        |
-| `woodpecker-agent`  | Executes pipeline workflows via a backend ([Docker](../10-configuration/11-backends/10-docker.md), [Kubernetes](../10-configuration/11-backends/20-kubernetes.md), [Local](../10-configuration/11-backends/30-local.md)). |
-| `woodpecker-cli`    | Command-line utility for interacting with the server.                                                                                                                                                                     |
+| `lynx-ci-server` | Web UI, API, webhook receiver, pipeline scheduler.                                                                                                                                                                        |
+| `lynx-ci-agent`  | Executes pipeline workflows via a backend ([Docker](../10-configuration/11-backends/10-docker.md), [Kubernetes](../10-configuration/11-backends/20-kubernetes.md), [Local](../10-configuration/11-backends/30-local.md)). |
+| `lynx-ci-cli`    | Command-line utility for interacting with the server.                                                                                                                                                                     |
 | `plugin-git`        | Default clone plugin, invoked automatically by the agent at the start of every workflow. Distributed as a container image; binaries are also published for use with the Local backend.                                    |
 
 ## Component / platform matrix
 
-The table lists what is officially built and published by the Woodpecker project. "Image" means a container image is pushed to DockerHub and Quay. "Binary" means a pre-built tarball or `.exe` is attached to the GitHub release.
+The table lists what is officially built and published by the LynxCI project. "Image" means a container image is pushed to DockerHub and Quay. "Binary" means a pre-built tarball or `.exe` is attached to the GitHub release.
 
 | OS / Architecture                    | server         | agent          | cli            | plugin-git     |
 | ------------------------------------ | -------------- | -------------- | -------------- | -------------- |
@@ -48,7 +48,7 @@ The agent can run on any platform listed above, but the available execution back
 
 [^win-docker]: Works through WSL2 with Docker Desktop, and with native Windows containers.
 
-[^freebsd-docker]: FreeBSD Docker backend support is a work in progress; see [woodpecker-ci/woodpecker#6655](https://github.com/woodpecker-ci/woodpecker/issues/6655).
+[^freebsd-docker]: FreeBSD Docker backend support is a work in progress; see [PorKeat/LynxCI#6655](https://github.com/PorKeat/LynxCI/issues/6655).
 
 Notes:
 

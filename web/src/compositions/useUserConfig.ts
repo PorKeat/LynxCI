@@ -8,7 +8,7 @@ interface UserConfig {
 }
 
 const config = useStorage<UserConfig>(
-  'woodpecker:user-config',
+  'lynx-ci:user-config',
   {
     isPipelineFeedOpen: false,
     redirectUrl: '',

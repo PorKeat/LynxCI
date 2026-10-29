@@ -43,7 +43,7 @@ import (
 	"k8s.io/client-go/tools/cache"
 	"sigs.k8s.io/yaml"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 const (

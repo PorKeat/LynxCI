@@ -1,24 +1,24 @@
-name: woodpecker-agent
+name: lynx-ci-agent
 arch: amd64
 platform: linux
 version: ${VERSION_NUMBER}
-description: Woodpecker Agent
-homepage: https://woodpecker-ci.org/
+description: LynxCI Agent
+homepage: https://lynx-ci.org/
 license: Apache 2.0
-maintainer: Woodpecker Authors <maintainer@woodpecker-ci.org>
+maintainer: LynxCI Authors <maintainer@lynx-ci.org>
 section: daemon/system
 scripts:
-  preinstall: ./nfpm/woodpecker-system-user.preinstall.sh
+  preinstall: ./nfpm/lynx-ci-system-user.preinstall.sh
 contents:
-  - src: ./dist/agent/linux_amd64/woodpecker-agent
-    dst: /usr/local/bin/woodpecker-agent
-  - src: ./nfpm/woodpecker-agent.service
-    dst: /usr/local/lib/systemd/system/woodpecker-agent.service
-  - src: ./nfpm/woodpecker-agent.env.example
-    dst: /etc/woodpecker/woodpecker-agent.env.example
-  - dst: /var/lib/woodpecker/
+  - src: ./dist/agent/linux_amd64/lynx-ci-agent
+    dst: /usr/local/bin/lynx-ci-agent
+  - src: ./nfpm/lynx-ci-agent.service
+    dst: /usr/local/lib/systemd/system/lynx-ci-agent.service
+  - src: ./nfpm/lynx-ci-agent.env.example
+    dst: /etc/lynx-ci/lynx-ci-agent.env.example
+  - dst: /var/lib/lynx-ci/
     type: dir
     file_info:
-      owner: woodpecker
-      group: woodpecker
+      owner: lynx-ci
+      group: lynx-ci
       mode: 0750

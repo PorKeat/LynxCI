@@ -21,9 +21,9 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var registryListCmd = &cli.Command{
@@ -43,7 +43,7 @@ func registryList(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	opt := woodpecker.RegistryListOptions{}
+	opt := lynxci.RegistryListOptions{}
 
 	list, err := client.GlobalRegistryList(opt)
 	if err != nil {

@@ -25,15 +25,15 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub/memory"
-	"go.woodpecker-ci.org/woodpecker/v3/server/queue"
-	queue_mocks "go.woodpecker-ci.org/woodpecker/v3/server/queue/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/scheduler"
-	manager_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pubsub/memory"
+	"github.com/PorKeat/LynxCI/server/queue"
+	queue_mocks "github.com/PorKeat/LynxCI/server/queue/mocks"
+	"github.com/PorKeat/LynxCI/server/scheduler"
+	manager_mocks "github.com/PorKeat/LynxCI/server/services/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 var fakeAgent = &model.Agent{

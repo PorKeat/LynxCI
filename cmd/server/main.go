@@ -22,9 +22,9 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	_ "go.woodpecker-ci.org/woodpecker/v3/cmd/server/openapi"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/dot_env"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	_ "github.com/PorKeat/LynxCI/cmd/server/openapi"
+	"github.com/PorKeat/LynxCI/shared/dot_env"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 func main() {

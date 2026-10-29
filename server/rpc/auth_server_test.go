@@ -21,19 +21,19 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc/proto"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/rpc/proto"
+	"github.com/PorKeat/LynxCI/server/model"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
-// newAuthServer is a test helper that wires up a WoodpeckerAuthServer with the
+// newAuthServer is a test helper that wires up a LynxCIAuthServer with the
 // given master token and a mock store, then returns both so tests can set
 // expectations before calling Auth / getAgent.
-func newAuthServer(t *testing.T, masterToken string, store *store_mocks.MockStore) *WoodpeckerAuthServer {
+func newAuthServer(t *testing.T, masterToken string, store *store_mocks.MockStore) *LynxCIAuthServer {
 	t.Helper()
 	jwtManager := NewJWTManager("test-secret")
-	return NewWoodpeckerAuthServer(jwtManager, masterToken, store)
+	return NewLynxCIAuthServer(jwtManager, masterToken, store)
 }
 
 func TestAuth(t *testing.T) {

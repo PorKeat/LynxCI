@@ -27,17 +27,17 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/server/metric"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub/memory"
-	"go.woodpecker-ci.org/woodpecker/v3/server/queue"
-	queue_mocks "go.woodpecker-ci.org/woodpecker/v3/server/queue/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/scheduler"
-	log_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/log/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/logging"
+	"github.com/PorKeat/LynxCI/server/metric"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pubsub/memory"
+	"github.com/PorKeat/LynxCI/server/queue"
+	queue_mocks "github.com/PorKeat/LynxCI/server/queue/mocks"
+	"github.com/PorKeat/LynxCI/server/scheduler"
+	log_mocks "github.com/PorKeat/LynxCI/server/services/log/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 // newTestRPC creates an RPC instance with common test infrastructure.
@@ -45,11 +45,11 @@ func newTestRPC(t *testing.T, mockStore *store_mocks.MockStore, q queue.Queue) R
 	t.Helper()
 
 	pipelineTime := prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "woodpecker_test",
+		Namespace: "lynx-ci_test",
 		Name:      "pipeline_time_" + t.Name(),
 	}, []string{"repo", "branch", "status", "pipeline"})
 	pipelineCount := prometheus.NewCounterVec(prometheus.CounterOpts{
-		Namespace: "woodpecker_test",
+		Namespace: "lynx-ci_test",
 		Name:      "pipeline_count_" + t.Name(),
 	}, []string{"repo", "branch", "status", "pipeline"})
 
@@ -966,11 +966,11 @@ func TestRPCUpdateStepTypeMetric(t *testing.T) {
 			metric.StepDurationRecord = origDuration
 		})
 		metric.FailurePipelineStepInfoCount = prometheus.NewCounterVec(
-			prometheus.CounterOpts{Namespace: "woodpecker_test", Name: "step_failures_commands", Help: "test"},
+			prometheus.CounterOpts{Namespace: "lynx-ci_test", Name: "step_failures_commands", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 		metric.StepDurationRecord = prometheus.NewHistogramVec(
-			prometheus.HistogramOpts{Namespace: "woodpecker_test", Name: "step_duration_commands", Help: "test"},
+			prometheus.HistogramOpts{Namespace: "lynx-ci_test", Name: "step_duration_commands", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 
@@ -1028,11 +1028,11 @@ func TestRPCUpdateStepTypeMetric(t *testing.T) {
 			metric.StepDurationRecord = origDuration
 		})
 		metric.FailurePipelineStepInfoCount = prometheus.NewCounterVec(
-			prometheus.CounterOpts{Namespace: "woodpecker_test", Name: "step_failures_service", Help: "test"},
+			prometheus.CounterOpts{Namespace: "lynx-ci_test", Name: "step_failures_service", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 		metric.StepDurationRecord = prometheus.NewHistogramVec(
-			prometheus.HistogramOpts{Namespace: "woodpecker_test", Name: "step_duration_service", Help: "test"},
+			prometheus.HistogramOpts{Namespace: "lynx-ci_test", Name: "step_duration_service", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 
@@ -1090,11 +1090,11 @@ func TestRPCUpdateStepTypeMetric(t *testing.T) {
 			metric.StepDurationRecord = origDuration
 		})
 		metric.FailurePipelineStepInfoCount = prometheus.NewCounterVec(
-			prometheus.CounterOpts{Namespace: "woodpecker_test", Name: "step_failures_success_exit", Help: "test"},
+			prometheus.CounterOpts{Namespace: "lynx-ci_test", Name: "step_failures_success_exit", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 		metric.StepDurationRecord = prometheus.NewHistogramVec(
-			prometheus.HistogramOpts{Namespace: "woodpecker_test", Name: "step_duration_success_exit", Help: "test"},
+			prometheus.HistogramOpts{Namespace: "lynx-ci_test", Name: "step_duration_success_exit", Help: "test"},
 			[]string{"workflow", "repo", "step", "type"},
 		)
 

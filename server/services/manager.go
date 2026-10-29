@@ -22,14 +22,14 @@ import (
 	"github.com/jellydator/ttlcache/v3"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/config"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/environment"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/registry"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/secret"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
+	"github.com/PorKeat/LynxCI/server/forge"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/services/config"
+	"github.com/PorKeat/LynxCI/server/services/environment"
+	"github.com/PorKeat/LynxCI/server/services/registry"
+	"github.com/PorKeat/LynxCI/server/services/secret"
+	"github.com/PorKeat/LynxCI/server/services/utils"
+	"github.com/PorKeat/LynxCI/server/store"
 )
 
 const forgeCacheTTL = 10 * time.Minute

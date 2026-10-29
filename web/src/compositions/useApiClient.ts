@@ -1,17 +1,17 @@
-import WoodpeckerClient from '~/lib/api';
+import LynxCIClient from '~/lib/api';
 
 import useConfig from './useConfig';
 
-let apiClient: WoodpeckerClient | undefined;
+let apiClient: LynxCIClient | undefined;
 
-export default (): WoodpeckerClient => {
+export default (): LynxCIClient => {
   if (!apiClient) {
     const config = useConfig();
     const server = config.rootPath;
     const token = null;
     const csrf = config.csrf ?? null;
 
-    apiClient = new WoodpeckerClient(server, token, csrf);
+    apiClient = new LynxCIClient(server, token, csrf);
   }
 
   return apiClient;

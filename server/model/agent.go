@@ -21,7 +21,7 @@ import (
 
 	"github.com/tink-crypto/tink-go/v2/subtle/random"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline"
+	"github.com/PorKeat/LynxCI/pipeline"
 )
 
 type Agent struct {

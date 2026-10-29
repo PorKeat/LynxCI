@@ -25,17 +25,17 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/api"
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	config_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/config/mocks"
-	manager_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/permissions"
-	registry_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/registry/mocks"
-	secret_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/secret/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/token"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/api"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	"github.com/PorKeat/LynxCI/server/model"
+	config_service_mocks "github.com/PorKeat/LynxCI/server/services/config/mocks"
+	manager_mocks "github.com/PorKeat/LynxCI/server/services/mocks"
+	"github.com/PorKeat/LynxCI/server/services/permissions"
+	registry_service_mocks "github.com/PorKeat/LynxCI/server/services/registry/mocks"
+	secret_service_mocks "github.com/PorKeat/LynxCI/server/services/secret/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/shared/token"
 )
 
 func TestHook(t *testing.T) {

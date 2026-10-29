@@ -24,18 +24,18 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc/proto"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/rpc/proto"
+	"github.com/PorKeat/LynxCI/server/model"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	"github.com/PorKeat/LynxCI/version"
 )
 
-// newTestServer builds a WoodpeckerServer whose peer talks to the given mocked
+// newTestServer builds a LynxCIServer whose peer talks to the given mocked
 // store. A fresh prometheus registry avoids duplicate-collector panics when
 // several servers are constructed in one test binary.
-func newTestServer(t *testing.T, store *store_mocks.MockStore) *WoodpeckerServer {
+func newTestServer(t *testing.T, store *store_mocks.MockStore) *LynxCIServer {
 	t.Helper()
-	server, ok := NewWoodpeckerServer(nil, nil, store, prometheus.NewRegistry()).(*WoodpeckerServer)
+	server, ok := NewLynxCIServer(nil, nil, store, prometheus.NewRegistry()).(*LynxCIServer)
 	require.True(t, ok)
 	return server
 }
@@ -44,12 +44,12 @@ func ctxWithAgentID(id int64) context.Context {
 	return context.WithValue(context.Background(), agentIDKey, id)
 }
 
-func TestNewWoodpeckerServer(t *testing.T) {
+func TestNewLynxCIServer(t *testing.T) {
 	t.Parallel()
 
-	srv := NewWoodpeckerServer(nil, nil, store_mocks.NewMockStore(t), prometheus.NewRegistry())
+	srv := NewLynxCIServer(nil, nil, store_mocks.NewMockStore(t), prometheus.NewRegistry())
 	assert.NotNil(t, srv)
-	assert.IsType(t, &WoodpeckerServer{}, srv)
+	assert.IsType(t, &LynxCIServer{}, srv)
 }
 
 func TestServerVersion(t *testing.T) {

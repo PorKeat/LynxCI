@@ -23,7 +23,7 @@ when:
 steps:
   - name: echo
     image: dummy
-    commands: echo "hello woodpecker"
+    commands: echo "hello lynx-ci"
     environment:
       SLEEP: '1s'
 
@@ -33,7 +33,7 @@ services:
     commands: echo "i am a service"
 ```
 
-This could be executed via `woodpecker-cli --log-level trace exec --backend-engine dummy example.yaml`:
+This could be executed via `lynx-ci-cli --log-level trace exec --backend-engine dummy example.yaml`:
 
 <!-- cspell:disable -->
 

@@ -17,7 +17,7 @@
             },
             "internal": {
                 "internal": "Belső",
-                "desc": "Csak authentikált felhasználók láthatják a Woodpecker oldalát ennek a projektnek."
+                "desc": "Csak authentikált felhasználók láthatják a LynxCI oldalát ennek a projektnek."
             },
             "visibility": "Projekt láthatósága"
         },
@@ -35,7 +35,7 @@
                     "desc": "A kiválasztott esemény elődizések leállítják a függőben lévő és futó pipelineokat ugyanazon eseménynél, mielőtt elindítaná a következőt."
                 },
                 "pipeline_path": {
-                    "default": "Alapértelmezetten: .woodpecker/*.{'{yaml,yml}'} -> .woodpecker.yaml -> .woodpecker.yml",
+                    "default": "Alapértelmezetten: .lynx-ci/*.{'{yaml,yml}'} -> .lynx-ci.yaml -> .lynx-ci.yml",
                     "path": "Pipeline elérési útja",
                     "desc_path_example": "saját/elérési_utam/",
                     "desc": "Az élérési út a pipeline konfigurációdhoz (például {0}). A Mappáknak {1}-ra kéne végződnie.",
@@ -172,7 +172,7 @@
                 "metadata_download_successful": "Metadat sikeresen letöltve",
                 "no_permission": "Nincs jogosultságod a debug információkhoz",
                 "metadata_exec_title": "Pipeline újrafuttatása lokálisan",
-                "metadata_exec_desc": "A pipeline metaadatának letöltése, hogy lokálisan lehessen futtatni. Így ki tudsz javítani hibákat benne és változtatásokat tesztelni mielőtt véglegesítenéd őket. A Woodpecker CLI, szerverrel azonos verziójának, telepítve kell lennie lokálisan."
+                "metadata_exec_desc": "A pipeline metaadatának letöltése, hogy lokálisan lehessen futtatni. Így ki tudsz javítani hibákat benne és változtatásokat tesztelni mielőtt véglegesítenéd őket. A LynxCI CLI, szerverrel azonos verziójának, telepítve kell lennie lokálisan."
             },
             "no_logs": "Nincsen napló",
             "status": {
@@ -220,8 +220,8 @@
             "load_more": "Még több betöltése",
             "parse_errors": "Elemzési hibák",
             "runtime_errors": "Futásidejű hibák",
-            "version": "A Woodpecker verziója amin a pipeline futtatva volt.",
-            "version_header": "Woodpecker verzió",
+            "version": "A LynxCI verziója amin a pipeline futtatva volt.",
+            "version_header": "LynxCI verzió",
             "cancel_info": {
                 "superseded_by": "Meghaladta a #{pipelineId}",
                 "canceled_by_user": "{user} által lemondva",
@@ -271,10 +271,10 @@
             "success": "Kódtár bekapcsolva",
             "enabled": "Már bekapcsolva",
             "enable": "Bekapcsolás",
-            "conflict_desc": "Ez a kódtár újra létre lett hozva a kohóban egy új IDval, de egy elavult bejegyzés még továbbra is létezik a Woodpeckeren. Töröld az elavultat hogy bekapcsold az újat, vagy Javítsd meg a régit.",
+            "conflict_desc": "Ez a kódtár újra létre lett hozva a kohóban egy új IDval, de egy elavult bejegyzés még továbbra is létezik a LynxCIen. Töröld az elavultat hogy bekapcsold az újat, vagy Javítsd meg a régit.",
             "forge_repo_missing": "Hiányzik a kohó kódtár!",
             "new_forge_repo": "új kódtár a kohóban",
-            "stale_wp_repo": "elavult Woodpecker kódtár",
+            "stale_wp_repo": "elavult LynxCI kódtár",
             "conflict": "Konfliktus"
         },
         "open_in_forge": "Kódtár megnyitása a kohóban",
@@ -556,8 +556,8 @@
             }
         }
     },
-    "welcome": "Üdvözöllek a Woodpeckerben",
-    "running_version": "A Woodpecker {0}-t futtatod",
+    "welcome": "Üdvözöllek a LynxCIben",
+    "running_version": "A LynxCI {0}-t futtatod",
     "oauth_error": "Hiba történt az OAuth szolgáltatóval való kommunikálás közben",
     "login_with": "Belépés {forge}-al",
     "errors": {
@@ -567,7 +567,7 @@
         "not_started": "Nem indult még el",
         "just_now": "Most éppen"
     },
-    "update_woodpecker": "Kérlek frissítsd a Woodpeckered {0}-ra",
+    "update_lynx-ci": "Kérlek frissítsd a LynxCIed {0}-ra",
     "org_level_secret": "szervezeti titkos változó",
     "login_to_cli": "Bejelentkezés a CLIbe",
     "login_to_cli_description": "Ha folytatod, be leszel jelentkeztetve a CLIbe.",
@@ -578,16 +578,16 @@
     "return_to_cli": "Mostmár bezárhatod ezt az ablakot és visszaléphetsz a CLIbe.",
     "settings": "Beállítások",
     "access_denied": "Nincs hozzáférésed ehhez a munkamenethez",
-    "login_to_woodpecker_with": "Bejelentkezés a Woodpeckerbe",
+    "login_to_lynx-ci_with": "Bejelentkezés a LynxCIbe",
     "fullscreen": "Teljes képernyő",
     "exit_fullscreen": "Kilépés teljes képernyőből",
-    "help_translating": "Itt segíthetsz lefordítani a Woodpeckert a saját nyelvedre: {0}.",
+    "help_translating": "Itt segíthetsz lefordítani a LynxCIt a saját nyelvedre: {0}.",
     "weblate": "mi Weblateünk",
     "disabled": "Letiltott",
     "global_level_registry": "Globális registry",
     "org_level_registry": "szervezeti registry",
     "extensions": "Kiterjesztések",
-    "extensions_description": "A kiterjesztések HTTP szolgáltatások, amiket a Woodpecker meg tud hívni a beépítettek helyett.",
+    "extensions_description": "A kiterjesztések HTTP szolgáltatások, amiket a LynxCI meg tud hívni a beépítettek helyett.",
     "extension_endpoint_placeholder": "például https://example.com/api",
     "config_extension_endpoint": "Konfigurációs kiterjesztés végpontja",
     "registry_extension_endpoint": "Registry kiterjesztés végpontja",
@@ -597,10 +597,10 @@
     "extension_netrc": "netrc hitelesítő adatok használata",
     "extension_netrc_desc": "A kohó netrc hitelesítő adatainak elküldése a kiterjesztésnek.",
     "extensions_signatures_public_key": "Publikus kulcs az aláírásokhoz",
-    "extensions_signatures_public_key_description": "Ezt a publikus kulcsot kellene használnia a kiterjesztéseknek a webhook hívások ellenőrzésére, hogy azok valóban a Woodpeckertől érkeznek.",
+    "extensions_signatures_public_key_description": "Ezt a publikus kulcsot kellene használnia a kiterjesztéseknek a webhook hívások ellenőrzésére, hogy azok valóban a LynxCItől érkeznek.",
     "extensions_configuration_saved": "Kiterjesztések konfigurációja mentve",
     "forges": "Kohók",
-    "forges_desc": "Kódtárakat kiszolgáló kohók konfigurációja, mely kódtárakra a Woodpeckernek futnia kell.",
+    "forges_desc": "Kódtárakat kiszolgáló kohók konfigurációja, mely kódtárakra a LynxCInek futnia kell.",
     "add_forge": "Kohó hozzáadása",
     "show_forges": "Kohók mutatása",
     "github": "GitHub",
@@ -646,6 +646,6 @@
     "public_url_for_oauth_if": "Publikus URL az OAuth-hoz ha eltér az URLtől: {0}",
     "forge_saved": "Kohó mentve",
     "allowed_orgs": "Engedélyezett szervezetek",
-    "allowed_orgs_desc": "Szervezetek, melynek tagjai bejelentkezhetnek ezt a kohót használva, a globális WOODPECKER_ORGS beállításon felül.",
+    "allowed_orgs_desc": "Szervezetek, melynek tagjai bejelentkezhetnek ezt a kohót használva, a globális LYNXCI_ORGS beállításon felül.",
     "allowed_orgs_placeholder": "Szervezet neve"
 }

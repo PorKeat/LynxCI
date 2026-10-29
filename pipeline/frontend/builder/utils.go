@@ -18,11 +18,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/constraint"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/matrix"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/constraint"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/matrix"
 )
 
 func SanitizePath(path string) string {

@@ -23,23 +23,23 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal/config"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/setup/ui"
+	"github.com/PorKeat/LynxCI/cli/internal/config"
+	"github.com/PorKeat/LynxCI/cli/setup/ui"
 )
 
 // Command exports the setup command.
 var Command = &cli.Command{
 	Name:      "setup",
-	Usage:     "setup the woodpecker-cli for the first time",
+	Usage:     "setup the lynx-ci-cli for the first time",
 	ArgsUsage: "[server]",
 	Flags: []cli.Flag{
 		&cli.StringFlag{
 			Name:  "server",
-			Usage: "URL of the woodpecker server",
+			Usage: "URL of the lynx-ci server",
 		},
 		&cli.StringFlag{
 			Name:  "token",
-			Usage: "token to authenticate with the woodpecker server",
+			Usage: "token to authenticate with the lynx-ci server",
 		},
 		&cli.StringFlag{
 			Name:    "context",
@@ -80,7 +80,7 @@ func setup(ctx context.Context, c *cli.Command) error {
 	}
 
 	if serverURL == "" {
-		serverURL, err = ui.Ask("Enter the URL of the woodpecker server", "https://ci.woodpecker-ci.org", true)
+		serverURL, err = ui.Ask("Enter the URL of the lynx-ci server", "https://ci.lynx-ci.org", true)
 		if err != nil {
 			return err
 		}

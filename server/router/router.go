@@ -23,14 +23,14 @@ import (
 	swaggo_files "github.com/swaggo/files"
 	swaggo_gin_swagger "github.com/swaggo/gin-swagger"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cmd/server/openapi"
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/api"
-	"go.woodpecker-ci.org/woodpecker/v3/server/api/metrics"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/header"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/session"
-	"go.woodpecker-ci.org/woodpecker/v3/server/router/middleware/token"
-	"go.woodpecker-ci.org/woodpecker/v3/server/web"
+	"github.com/PorKeat/LynxCI/cmd/server/openapi"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/api"
+	"github.com/PorKeat/LynxCI/server/api/metrics"
+	"github.com/PorKeat/LynxCI/server/router/middleware/header"
+	"github.com/PorKeat/LynxCI/server/router/middleware/session"
+	"github.com/PorKeat/LynxCI/server/router/middleware/token"
+	"github.com/PorKeat/LynxCI/server/web"
 )
 
 // Load loads the router.

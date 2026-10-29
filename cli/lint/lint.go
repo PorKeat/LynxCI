@@ -24,21 +24,21 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/linter"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/linter"
+	"github.com/PorKeat/LynxCI/shared/constant"
 )
 
 // Command exports the info command.
 var Command = &cli.Command{
 	Name:      "lint",
 	Usage:     "lint a pipeline configuration file",
-	ArgsUsage: "[path/to/.woodpecker.yaml]",
+	ArgsUsage: "[path/to/.lynx-ci.yaml]",
 	Action:    lint,
 	Flags: []cli.Flag{
 		&cli.StringSliceFlag{
-			Sources: cli.EnvVars("WOODPECKER_PLUGINS_PRIVILEGED"),
+			Sources: cli.EnvVars("LYNXCI_PLUGINS_PRIVILEGED"),
 			Name:    "plugins-privileged",
 			Usage:   "allow plugins to run in privileged mode, if set empty, there is no",
 			Config: cli.StringConfig{
@@ -46,7 +46,7 @@ var Command = &cli.Command{
 			},
 		},
 		&cli.StringSliceFlag{
-			Sources: cli.EnvVars("WOODPECKER_PLUGINS_TRUSTED_CLONE"),
+			Sources: cli.EnvVars("LYNXCI_PLUGINS_TRUSTED_CLONE"),
 			Name:    "plugins-trusted-clone",
 			Usage:   "plugins that are trusted to handle Git credentials in cloning steps",
 			Value:   constant.TrustedClonePlugins,
@@ -55,7 +55,7 @@ var Command = &cli.Command{
 			},
 		},
 		&cli.BoolFlag{
-			Sources: cli.EnvVars("WOODPECKER_LINT_STRICT"),
+			Sources: cli.EnvVars("LYNXCI_LINT_STRICT"),
 			Name:    "strict",
 			Usage:   "treat warnings as errors",
 		},

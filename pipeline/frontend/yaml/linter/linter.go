@@ -21,12 +21,12 @@ import (
 
 	"go.uber.org/multierr"
 
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/linter/schema"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/linter/schema"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/utils"
+	"github.com/PorKeat/LynxCI/shared/constant"
 )
 
 // networkModeNone is a const we use to check to allow to drop network completely
@@ -238,9 +238,9 @@ func (l *Linter) lintImage(config *WorkflowConfig, c *types.Container, area stri
 }
 
 func (l *Linter) lintPrivilegedPlugins(config *WorkflowConfig, c *types.Container, area string) error {
-	// lint for conflicts of https://github.com/woodpecker-ci/woodpecker/pull/3918
+	// lint for conflicts of https://github.com/PorKeat/LynxCI/pull/3918
 	if utils.MatchImage(c.Image, "plugins/docker", "plugins/gcr", "plugins/ecr", "woodpeckerci/plugin-docker-buildx") && !c.Privileged {
-		msg := fmt.Sprintf("The formerly privileged plugin `%s` is no longer privileged by default, if required, add it to `WOODPECKER_PLUGINS_PRIVILEGED`", c.Image)
+		msg := fmt.Sprintf("The formerly privileged plugin `%s` is no longer privileged by default, if required, add it to `LYNXCI_PLUGINS_PRIVILEGED`", c.Image)
 		// check first if user did not add them back
 		if l.privilegedPlugins != nil && !utils.MatchImageDynamic(c.Image, *l.privilegedPlugins...) {
 			return newLinterError(msg, config.File, fmt.Sprintf("%s.%s", area, c.Name), false)
@@ -351,7 +351,7 @@ func (l *Linter) lintDeprecations(config *WorkflowConfig) error {
 			Data: pipeline_errors.DeprecationErrorData{
 				File:  config.File,
 				Field: fmt.Sprintf("%s.runs_on", config.File),
-				Docs:  "https://woodpecker-ci.org/docs/usage/workflow-syntax#status",
+				Docs:  "https://lynx-ci.org/docs/usage/workflow-syntax#status",
 			},
 		})
 	}
@@ -368,7 +368,7 @@ func (l *Linter) lintDeprecations(config *WorkflowConfig) error {
 				Data: pipeline_errors.DeprecationErrorData{
 					File:  config.File,
 					Field: config.File,
-					Docs:  "https://woodpecker-ci.org/docs/usage/environment",
+					Docs:  "https://lynx-ci.org/docs/usage/environment",
 				},
 			})
 		}
@@ -441,7 +441,7 @@ func (l *Linter) lintBadHabits(config *WorkflowConfig) (err error) {
 					Data: pipeline_errors.BadHabitErrorData{
 						File:  config.File,
 						Field: field,
-						Docs:  "https://woodpecker-ci.org/docs/usage/linter#event-filter-for-all-steps",
+						Docs:  "https://lynx-ci.org/docs/usage/linter#event-filter-for-all-steps",
 					},
 					IsWarning: true,
 				})

@@ -23,10 +23,10 @@ import (
 
 	gitlab "gitlab.com/gitlab-org/api/client-go/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/common"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server/forge/common"
+	"github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 const (
@@ -109,7 +109,7 @@ func convertMergeRequestHook(hook *gitlab.MergeEvent, req *http.Request) (mergeI
 	case actionUpdate:
 		if obj.OldRev != "" && obj.State == stateOpened {
 			// if some git action happened then OldRev != "" -> it's a normal pull_request trigger
-			// https://github.com/woodpecker-ci/woodpecker/pull/3338
+			// https://github.com/PorKeat/LynxCI/pull/3338
 			// https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html#merge-request-events
 			pipeline.Event = model.EventPull
 			break

@@ -25,7 +25,7 @@ import (
 	insecure_clear_text_keyset "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset"
 	"github.com/tink-crypto/tink-go/v2/keyset"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func (svc *tinkEncryptionService) loadKeyset() error {

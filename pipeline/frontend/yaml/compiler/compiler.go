@@ -21,11 +21,11 @@ import (
 	"path"
 	"slices"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	yaml_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	yaml_types "github.com/PorKeat/LynxCI/pipeline/frontend/yaml/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/utils"
+	"github.com/PorKeat/LynxCI/shared/constant"
 )
 
 const (

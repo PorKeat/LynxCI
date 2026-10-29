@@ -13,9 +13,9 @@
 | [Multiple workflows](../../../20-usage/25-workflows.md)                                                                | :white_check_mark:     | :white_check_mark:   | :white_check_mark:       | :white_check_mark:     | :white_check_mark:           | :white_check_mark:                                 |
 | [when.path filter](../../../20-usage/20-workflow-syntax.md#path)                                                       | :white_check_mark:     | :white_check_mark:   | :white_check_mark:       | :white_check_mark:     | :white_check_mark:           | :white_check_mark:                                 |
 
-¹ The deployment event can be triggered for all forges from Woodpecker directly. However, only GitHub can trigger them using webhooks.
+¹ The deployment event can be triggered for all forges from LynxCI directly. However, only GitHub can trigger them using webhooks.
 
-In addition to this, Woodpecker supports [addon forges](../100-addons.md) if the forge you are using does not meet the [Woodpecker requirements](../../../92-development/02-core-ideas.md#forges) or your setup is too specific to be included in the Woodpecker core.
+In addition to this, LynxCI supports [addon forges](../100-addons.md) if the forge you are using does not meet the [LynxCI requirements](../../../92-development/02-core-ideas.md#forges) or your setup is too specific to be included in the LynxCI core.
 
 ## Multiple forges
 
@@ -27,17 +27,17 @@ Only **one** forge can be configured using environment variables. Enabling sever
 
 ### Restricting who can log in
 
-[`WOODPECKER_ORGS`](../10-server.md#orgs) applies to all connected forges. In addition, each forge can carry its own list under `Settings` -> `Forges` -> `Advanced options` -> `Allowed organizations`. Members of an organization on that list may log in using that forge, on top of everyone allowed by `WOODPECKER_ORGS`. A forge without an own list only uses `WOODPECKER_ORGS`; if neither is set, organizations are not checked at all.
+[`LYNXCI_ORGS`](../10-server.md#orgs) applies to all connected forges. In addition, each forge can carry its own list under `Settings` -> `Forges` -> `Advanced options` -> `Allowed organizations`. Members of an organization on that list may log in using that forge, on top of everyone allowed by `LYNXCI_ORGS`. A forge without an own list only uses `LYNXCI_ORGS`; if neither is set, organizations are not checked at all.
 
-As organization names are only unique within a single forge, someone could create an organization with a name from `WOODPECKER_ORGS` on another connected forge to gain access. If you connected more than one forge, keep `WOODPECKER_ORGS` empty and configure the allowed organizations of each forge instead, including the one from the environment.
+As organization names are only unique within a single forge, someone could create an organization with a name from `LYNXCI_ORGS` on another connected forge to gain access. If you connected more than one forge, keep `LYNXCI_ORGS` empty and configure the allowed organizations of each forge instead, including the one from the environment.
 
 The forge configured through environment variables has no own environment setting for this, its list is edited in the admin UI like the one of any other forge. Only the options listed in its docs are written back on server start, the allowed organizations are kept.
 
 Use the organization name, for GitLab the group's [`full_path`](https://docs.gitlab.com/api/groups/) like `my-group/my-subgroup`. Matching is case-insensitive and only happens while logging in.
 
-Also see [security boundaries](../../../20-usage/17-security-boundaries.md#what-woodpecker-trusts-the-forge-with).
+Also see [security boundaries](../../../20-usage/17-security-boundaries.md#what-lynx-ci-trusts-the-forge-with).
 
 ### Known limitations
 
-- [`WOODPECKER_ADMIN`](../10-server.md#admin) is matched by login name only. A user with a matching login on **any** connected forge becomes an admin.
+- [`LYNXCI_ADMIN`](../10-server.md#admin) is matched by login name only. A user with a matching login on **any** connected forge becomes an admin.
 - Users are stored per forge, so the same person logging in through two forges gets two independent accounts.

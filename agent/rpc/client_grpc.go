@@ -29,9 +29,9 @@ import (
 	"google.golang.org/grpc/status"
 	grpc_proto "google.golang.org/protobuf/proto"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc/proto"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/rpc/proto"
 )
 
 var (
@@ -53,7 +53,7 @@ const (
 )
 
 type client struct {
-	client proto.WoodpeckerClient
+	client proto.LynxCIClient
 	conn   *grpc.ClientConn
 	logs   chan *proto.LogEntry
 	// connectionRetryTimeout is the maximum time to wait for a connection to be
@@ -68,7 +68,7 @@ type client struct {
 // NewGrpcClient returns a new grpc Client.
 func NewGrpcClient(ctx context.Context, conn *grpc.ClientConn, opts ...ClientOption) rpc.Peer {
 	client := new(client)
-	client.client = proto.NewWoodpeckerClient(conn)
+	client.client = proto.NewLynxCIClient(conn)
 	client.conn = conn
 	client.logEntryBufferSize = 100
 
@@ -123,7 +123,7 @@ func (c *client) retryOpts(op string) []backoff.RetryOption {
 
 	notify := func(err error, next time.Duration) {
 		// The "too_many_pings" GOAWAY is well-known noise; demote to trace.
-		// See https://github.com/woodpecker-ci/woodpecker/issues/717
+		// See https://github.com/PorKeat/LynxCI/issues/717
 		if strings.Contains(err.Error(), `"too_many_pings"`) {
 			log.Trace().Err(err).Dur("retry_in", next).Msgf("grpc: %s(): too many keepalive pings without sending data", op)
 			return

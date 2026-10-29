@@ -22,8 +22,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub/memory"
+	"github.com/PorKeat/LynxCI/server/pubsub"
+	"github.com/PorKeat/LynxCI/server/pubsub/memory"
 )
 
 func TestPubSub(t *testing.T) {

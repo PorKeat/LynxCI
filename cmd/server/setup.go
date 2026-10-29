@@ -28,22 +28,22 @@ import (
 	"github.com/tink-crypto/tink-go/v2/subtle/random"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/cache"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/setup"
-	"go.woodpecker-ci.org/woodpecker/v3/server/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub/memory"
-	"go.woodpecker-ci.org/woodpecker/v3/server/queue"
-	"go.woodpecker-ci.org/woodpecker/v3/server/scheduler"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services"
-	service_log "go.woodpecker-ci.org/woodpecker/v3/server/services/log"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/log/addon"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/log/file"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/permissions"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/datastore"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/cache"
+	"github.com/PorKeat/LynxCI/server/forge/setup"
+	"github.com/PorKeat/LynxCI/server/logging"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/pubsub/memory"
+	"github.com/PorKeat/LynxCI/server/queue"
+	"github.com/PorKeat/LynxCI/server/scheduler"
+	"github.com/PorKeat/LynxCI/server/services"
+	service_log "github.com/PorKeat/LynxCI/server/services/log"
+	"github.com/PorKeat/LynxCI/server/services/log/addon"
+	"github.com/PorKeat/LynxCI/server/services/log/file"
+	"github.com/PorKeat/LynxCI/server/services/permissions"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/server/store/datastore"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func setupStore(ctx context.Context, c *cli.Command) (store.Store, error) {
@@ -274,7 +274,7 @@ func setupEvilGlobals(ctx context.Context, c *cli.Command, s store.Store) (err e
 	// TODO: remove with version 4.x
 	server.Config.Pipeline.ForceIgnoreServiceFailure = c.Bool("force-ignore-service-failure")
 	if server.Config.Pipeline.ForceIgnoreServiceFailure {
-		log.Info().Msg("WOODPECKER_FORCE_IGNORE_SERVICE_FAILURE is true by default. To prepare for v4.0.0, set it to false and update your pipeline definitions if needed.")
+		log.Info().Msg("LYNXCI_FORCE_IGNORE_SERVICE_FAILURE is true by default. To prepare for v4.0.0, set it to false and update your pipeline definitions if needed.")
 	}
 
 	// prometheus

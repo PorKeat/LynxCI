@@ -39,8 +39,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/urfave/cli/v3"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/httputil"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/shared/httputil"
 )
 
 type testCert struct {
@@ -83,7 +83,7 @@ func writeTestCerts(t *testing.T, ca *testCert) string {
 	t.Helper()
 
 	clientCert := newTestCert(t, &x509.Certificate{
-		Subject:     pkix.Name{CommonName: "woodpecker-agent"},
+		Subject:     pkix.Name{CommonName: "lynx-ci-agent"},
 		ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageClientAuth},
 	}, ca)
 	keyDER, err := x509.MarshalECPrivateKey(clientCert.key)
@@ -200,7 +200,7 @@ func TestLoad(t *testing.T) {
 		}
 		require.Len(t, daemon.clientCerts, len(daemon.userAgents), "every request has to present the client certificate")
 		for _, cn := range daemon.clientCerts {
-			assert.Equal(t, "woodpecker-agent", cn)
+			assert.Equal(t, "lynx-ci-agent", cn)
 		}
 	})
 

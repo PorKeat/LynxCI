@@ -19,9 +19,9 @@
             "enabled": "Is scho o",
             "disabled": "Is aus",
             "new_forge_repo": "Neis Repo auf da Forge",
-            "stale_wp_repo": "Oids Woodpecker Repo",
+            "stale_wp_repo": "Oids LynxCI Repo",
             "conflict": "Konflikt",
-            "conflict_desc": "Des Repo is auf da Forge mid na nein ID erstäid woan, aba in Woodpecker is no a oids repo mim selbn Nama gspeichert. Entweda schmeist's oide weg und aktivierst's neue, oda du reparierst's alte.",
+            "conflict_desc": "Des Repo is auf da Forge mid na nein ID erstäid woan, aba in LynxCI is no a oids repo mim selbn Nama gspeichert. Entweda schmeist's oide weg und aktivierst's neue, oda du reparierst's alte.",
             "forge_repo_missing": "Forge repo is ned do!"
         },
         "visibility": {
@@ -36,7 +36,7 @@
             },
             "internal": {
                 "internal": "Intern",
-                "desc": "Nur eigloggte Leit vo da Woodpecker-Instanz kennan des seng."
+                "desc": "Nur eigloggte Leit vo da LynxCI-Instanz kennan des seng."
             }
         },
         "pipeline": {
@@ -117,7 +117,7 @@
                 "metadata_download_successful": "Metadaten erfoigreich runtergladen",
                 "no_permission": "Du deafst de Debug-Infos ned oseng",
                 "metadata_exec_title": "Pipeline lokal neistarten",
-                "metadata_exec_desc": "Load de Metadaten vo dera Pipeline runter um se lokal laufa zu lassn. So kost Probleme fixen und Änderunga testn bevors'd sie commitest. De Woodpecker CLI muas lokal in da gleichn Version wia da Server sei."
+                "metadata_exec_desc": "Load de Metadaten vo dera Pipeline runter um se lokal laufa zu lassn. So kost Probleme fixen und Änderunga testn bevors'd sie commitest. De LynxCI CLI muas lokal in da gleichn Version wia da Server sei."
             },
             "view": "Pipeline oschaun",
             "load_more": "Zoag mea o",
@@ -126,8 +126,8 @@
                 "canceled_by_user": "Abgewürgt duach {user}",
                 "canceled_by_step": "Abgwürgt wenga {step}"
             },
-            "version": "De Woodpecker Version auf dea die Pipeline ausgefüad wurde.",
-            "version_header": "Woodpecker Version"
+            "version": "De LynxCI Version auf dea die Pipeline ausgefüad wurde.",
+            "version_header": "LynxCI Version"
         },
         "manual_pipeline": {
             "title": "Pipeline vo Hand starten",
@@ -162,7 +162,7 @@
                 "success": "Repo-Eistellunga gändert",
                 "pipeline_path": {
                     "path": "Pipeline-Pfad",
-                    "default": "Standardmäßig: .woodpecker/*.{'{yaml,yml}'} -> .woodpecker.yaml -> .woodpecker.yml",
+                    "default": "Standardmäßig: .lynx-ci/*.{'{yaml,yml}'} -> .lynx-ci.yaml -> .lynx-ci.yml",
                     "desc": "Pfad zu deina Pipeline-Config (zum Beispui {0}). Ordner soin mit am {1} aufhörn.",
                     "desc_path_example": "mei/pfad/",
                     "by_default": "Normalerweis: {paths}"
@@ -453,7 +453,7 @@
         }
     },
     "cancel": "Los ma's bleim",
-    "login_to_woodpecker_with": "Bei Woodpecker eilogga mid",
+    "login_to_lynx-ci_with": "Bei LynxCI eilogga mid",
     "login": "Eilogga",
     "repos": "Repositorys",
     "docs": "Doku",
@@ -554,8 +554,8 @@
         "deleted": "Registry-Credentials glöscht"
     },
     "default": "standard",
-    "running_version": "Du host Woodpecker {0} am Laufa",
-    "update_woodpecker": "Bitte update dei Woodpecker-Instanz auf {0}",
+    "running_version": "Du host LynxCI {0} am Laufa",
+    "update_lynx-ci": "Bitte update dei LynxCI-Instanz auf {0}",
     "global_level_secret": "globales Secret",
     "org_level_secret": "Organisations-Secret",
     "login_to_cli": "Bei da CLI eilogga",
@@ -570,11 +570,11 @@
     "org_access_denied": "Du deafst auf de Organisation ned zuagreifen",
     "invalid_state": "Da OAuth-State is ungültig",
     "extensions": "Erweiterunga",
-    "extensions_description": "Erweiterunga san HTTP-Services de wo von Woodpecker aufgruafa wern kennan anstatt de mitglifadn zu nutzn.",
+    "extensions_description": "Erweiterunga san HTTP-Services de wo von LynxCI aufgruafa wern kennan anstatt de mitglifadn zu nutzn.",
     "extension_endpoint_placeholder": "z.B. https://example.com/api",
     "config_extension_endpoint": "Config-Erweiterungs-Endpunkt",
     "extensions_signatures_public_key": "Öffentlicher Schlüssl fia Signaturen",
-    "extensions_signatures_public_key_description": "Der öffentliche Schlüssl soi vo deine Erweiterunga verwendt wern zum Webhook-Aufruaf vo Woodpecker verifizieren.",
+    "extensions_signatures_public_key_description": "Der öffentliche Schlüssl soi vo deine Erweiterunga verwendt wern zum Webhook-Aufruaf vo LynxCI verifizieren.",
     "extensions_configuration_saved": "Erweiterunga-Konfiguration gspeichert",
     "require_approval": {
         "desc": "Vahindere dass böswillige Pipelines Secrets ausplaudern oda schädliche Sachen macha durch Freigab vor da Ausführung.",
@@ -591,7 +591,7 @@
     },
     "no_search_results": "Nix gfundn",
     "forges": "Forges",
-    "forges_desc": "Forges konfigurieren de wo Repos hostn füa de wo Woodpecker laufa soi.",
+    "forges_desc": "Forges konfigurieren de wo Repos hostn füa de wo LynxCI laufa soi.",
     "add_forge": "Forge dazua doa",
     "show_forges": "Forges zoang",
     "github": "GitHub",
@@ -627,7 +627,7 @@
     "forge_saved": "Forge gspeichert",
     "fullscreen": "Vollbild",
     "exit_fullscreen": "Vollbild verlassn",
-    "help_translating": "Du kost helfa Woodpecker in dei Sproch zu übersetzen auf {0}.",
+    "help_translating": "Du kost helfa LynxCI in dei Sproch zu übersetzen auf {0}.",
     "weblate": "unserm Weblate",
     "disabled": "Abgschoidn",
     "config_extension_exclusive": "Ganz Alloa",

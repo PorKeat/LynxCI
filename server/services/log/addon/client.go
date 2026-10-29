@@ -23,9 +23,9 @@ import (
 	"github.com/hashicorp/go-plugin"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	service_log "go.woodpecker-ci.org/woodpecker/v3/server/services/log"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/logger"
+	"github.com/PorKeat/LynxCI/server/model"
+	service_log "github.com/PorKeat/LynxCI/server/services/log"
+	"github.com/PorKeat/LynxCI/shared/logger"
 )
 
 // make sure RPC implements service_log.Service.

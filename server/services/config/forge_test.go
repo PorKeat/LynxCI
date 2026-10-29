@@ -24,11 +24,11 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/config"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
+	"github.com/PorKeat/LynxCI/server/forge/mocks"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/services/config"
+	"github.com/PorKeat/LynxCI/shared/constant"
 )
 
 func TestFetch(t *testing.T) {
@@ -49,75 +49,75 @@ func TestFetch(t *testing.T) {
 		wantErr           bool
 	}{
 		{
-			name:       "Default config - .woodpecker/",
+			name:       "Default config - .lynx-ci/",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/text.txt",
+				name: ".lynx-ci/text.txt",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/release.yml",
+				name: ".lynx-ci/release.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/image.png",
+				name: ".lynx-ci/image.png",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker/release.yml",
+				".lynx-ci/release.yml",
 			},
 			wantErr: false,
 		},
 		{
-			name:       "Default config with .yaml - .woodpecker/",
+			name:       "Default config with .yaml - .lynx-ci/",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/text.txt",
+				name: ".lynx-ci/text.txt",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/release.yaml",
+				name: ".lynx-ci/release.yaml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/image.png",
+				name: ".lynx-ci/image.png",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker/release.yaml",
+				".lynx-ci/release.yaml",
 			},
 			wantErr: false,
 		},
 		{
-			name:       "Default config with .yaml, .yml mix - .woodpecker/",
+			name:       "Default config with .yaml, .yml mix - .lynx-ci/",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/text.txt",
+				name: ".lynx-ci/text.txt",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/release.yaml",
+				name: ".lynx-ci/release.yaml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/other.yml",
+				name: ".lynx-ci/other.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/image.png",
+				name: ".lynx-ci/image.png",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker/release.yaml",
-				".woodpecker/other.yml",
+				".lynx-ci/release.yaml",
+				".lynx-ci/other.yml",
 			},
 			wantErr: false,
 		},
 		{
-			name:       "Default config check .woodpecker.yaml before .woodpecker.yml",
+			name:       "Default config check .lynx-ci.yaml before .lynx-ci.yml",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker.yaml",
+				".lynx-ci.yaml",
 			},
 			wantErr: false,
 		},
@@ -125,11 +125,11 @@ func TestFetch(t *testing.T) {
 			name:       "Override via API with custom config",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker.yml",
+				".lynx-ci.yml",
 			},
 			wantErr: false,
 		},
@@ -137,11 +137,11 @@ func TestFetch(t *testing.T) {
 			name:       "Use old config on 204 response",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker.yaml",
+				".lynx-ci.yaml",
 			},
 			wantErr: false,
 		},
@@ -156,14 +156,14 @@ func TestFetch(t *testing.T) {
 			name:       "Default config - Additional sub-folders",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/test.yml",
+				name: ".lynx-ci/test.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/sub-folder/config.yml",
+				name: ".lynx-ci/sub-folder/config.yml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker/test.yml",
+				".lynx-ci/test.yml",
 			},
 			wantErr: false,
 		},
@@ -171,17 +171,17 @@ func TestFetch(t *testing.T) {
 			name:       "Default config - Additional none .yml files",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/notes.txt",
+				name: ".lynx-ci/notes.txt",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/image.png",
+				name: ".lynx-ci/image.png",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/test.yml",
+				name: ".lynx-ci/test.yml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker/test.yml",
+				".lynx-ci/test.yml",
 			},
 			wantErr: false,
 		},
@@ -189,17 +189,17 @@ func TestFetch(t *testing.T) {
 			name:       "Default config - Empty Folder",
 			repoConfig: " ",
 			files: []file{{
-				name: ".woodpecker/.keep",
+				name: ".lynx-ci/.keep",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: nil,
 			}, {
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{
-				".woodpecker.yaml",
+				".lynx-ci.yaml",
 			},
 			wantErr: false,
 		},
@@ -207,13 +207,13 @@ func TestFetch(t *testing.T) {
 			name:       "Special config - folder (ignoring default files)",
 			repoConfig: ".my-ci-folder/",
 			files: []file{{
-				name: ".woodpecker/test.yml",
+				name: ".lynx-ci/test.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}, {
 				name: ".my-ci-folder/test.yml",

@@ -21,8 +21,8 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/store"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/server/store"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 // Health
@@ -52,7 +52,7 @@ func Health(c *gin.Context) {
 //	@Tags			System
 func Version(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
-		"source":  "https://github.com/woodpecker-ci/woodpecker",
+		"source":  "https://github.com/PorKeat/LynxCI",
 		"version": version.String(),
 	})
 }

@@ -21,9 +21,9 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var userListCmd = &cli.Command{
@@ -40,7 +40,7 @@ func userList(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	opt := woodpecker.UserListOptions{}
+	opt := lynxci.UserListOptions{}
 
 	users, err := client.UserList(opt)
 	if err != nil || len(users) == 0 {

@@ -31,12 +31,12 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/yaronf/httpsign"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	forge_types "go.woodpecker-ci.org/woodpecker/v3/server/forge/types"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/config"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
+	"github.com/PorKeat/LynxCI/server/forge/mocks"
+	forge_types "github.com/PorKeat/LynxCI/server/forge/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/services/config"
+	"github.com/PorKeat/LynxCI/server/services/utils"
+	"github.com/PorKeat/LynxCI/shared/constant"
 )
 
 func TestFetchFromConfigService(t *testing.T) {
@@ -67,10 +67,10 @@ func TestFetchFromConfigService(t *testing.T) {
 			name:       "Default config - Additional sub-folders",
 			repoConfig: "",
 			files: []file{{
-				name: ".woodpecker/test.yml",
+				name: ".lynx-ci/test.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker/sub-folder/config.yml",
+				name: ".lynx-ci/sub-folder/config.yml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{"override1", "override2", "override3"},
@@ -80,13 +80,13 @@ func TestFetchFromConfigService(t *testing.T) {
 			name:       "Fetch empty",
 			repoConfig: " ",
 			files: []file{{
-				name: ".woodpecker/.keep",
+				name: ".lynx-ci/.keep",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: nil,
 			}, {
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}},
 			expectedFileNames: []string{},
@@ -96,13 +96,13 @@ func TestFetchFromConfigService(t *testing.T) {
 			name:       "Use old config",
 			repoConfig: ".my-ci-folder/",
 			files: []file{{
-				name: ".woodpecker/test.yml",
+				name: ".lynx-ci/test.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yml",
+				name: ".lynx-ci.yml",
 				data: dummyData,
 			}, {
-				name: ".woodpecker.yaml",
+				name: ".lynx-ci.yaml",
 				data: dummyData,
 			}, {
 				name: ".my-ci-folder/test.yml",
@@ -120,7 +120,7 @@ func TestFetchFromConfigService(t *testing.T) {
 
 	fixtureHandler := func(w http.ResponseWriter, r *http.Request) {
 		// check signature
-		pubKeyID := "woodpecker-ci-extensions"
+		pubKeyID := "lynx-ci-extensions"
 
 		verifier, err := httpsign.NewEd25519Verifier(pubEd25519Key,
 			httpsign.NewVerifyConfig(),

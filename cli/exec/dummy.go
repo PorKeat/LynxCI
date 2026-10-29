@@ -16,7 +16,7 @@
 
 package exec
 
-import "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/dummy"
+import "github.com/PorKeat/LynxCI/pipeline/backend/dummy"
 
 func init() { //nolint:gochecknoinits
 	backends = append(backends, dummy.New())

@@ -27,9 +27,9 @@
       },
       "status": "UNAPPROVED"
     },
-    "description": "#### What?\n\nGather statistics about active repositories Woodpecker",
+    "description": "#### What?\n\nGather statistics about active repositories LynxCI",
     "updatedDate": 1758262043663,
-    "title": "feat: gather statistics about Woodpecker migration",
+    "title": "feat: gather statistics about LynxCI migration",
     "version": 0,
     "reviewers": [
       {

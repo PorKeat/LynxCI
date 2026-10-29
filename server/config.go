@@ -18,13 +18,13 @@ package server
 import (
 	"time"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/cache"
-	"go.woodpecker-ci.org/woodpecker/v3/server/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/scheduler"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/log"
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/permissions"
+	"github.com/PorKeat/LynxCI/server/cache"
+	"github.com/PorKeat/LynxCI/server/logging"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/scheduler"
+	"github.com/PorKeat/LynxCI/server/services"
+	"github.com/PorKeat/LynxCI/server/services/log"
+	"github.com/PorKeat/LynxCI/server/services/permissions"
 )
 
 var Config = struct {

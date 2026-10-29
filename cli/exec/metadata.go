@@ -24,9 +24,9 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/matrix"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/matrix"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 // return the metadata from the cli context.

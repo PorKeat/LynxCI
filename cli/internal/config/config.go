@@ -84,8 +84,8 @@ func Load(ctx context.Context, c *cli.Command) error {
 	}
 
 	if config.ServerURL == "" || config.Token == "" {
-		log.Info().Msg("woodpecker-cli is not set up, run `woodpecker-cli setup` to create a context")
-		return errors.New("woodpecker-cli is not configured")
+		log.Info().Msg("lynx-ci-cli is not set up, run `lynx-ci-cli setup` to create a context")
+		return errors.New("lynx-ci-cli is not configured")
 	}
 
 	err = c.Set("server", config.ServerURL)
@@ -113,7 +113,7 @@ func getConfigPath(configPath string) (string, error) {
 		return configPath, nil
 	}
 
-	configPath, err := xdg.ConfigFile("woodpecker/config.json")
+	configPath, err := xdg.ConfigFile("lynx-ci/config.json")
 	if err != nil {
 		return "", err
 	}

@@ -20,11 +20,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/compiler"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/constraint"
+	"github.com/PorKeat/LynxCI/pipeline"
+	"github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/compiler"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/constraint"
 )
 
 func TestGlobalEnvsubst(t *testing.T) {
@@ -432,14 +432,14 @@ func TestPipelineName(t *testing.T) {
 		GetWorkflowMetadata: m.GetWorkflowMetadata,
 		RepoTrusted:         &metadata.TrustedConfiguration{},
 		Yamls: []*YamlFile{
-			{Name: ".woodpecker/lint.yml", Data: []byte(`
+			{Name: ".lynx-ci/lint.yml", Data: []byte(`
 when:
   event: push
 steps:
   - name: build
     image: scratch
 `)},
-			{Name: ".woodpecker/.test.yml", Data: []byte(`
+			{Name: ".lynx-ci/.test.yml", Data: []byte(`
 when:
   event: push
 steps:
@@ -620,24 +620,24 @@ func TestSanitizePath(t *testing.T) {
 		sanitizedPath string
 	}{
 		{
-			path:          ".woodpecker/test.yml",
+			path:          ".lynx-ci/test.yml",
 			sanitizedPath: "test",
 		},
 		{
-			path:          ".woodpecker.yml",
-			sanitizedPath: "woodpecker",
+			path:          ".lynx-ci.yml",
+			sanitizedPath: "lynx-ci",
 		},
 		{
 			path:          "folder/sub-folder/test.yml",
 			sanitizedPath: "test",
 		},
 		{
-			path:          ".woodpecker/test.yaml",
+			path:          ".lynx-ci/test.yaml",
 			sanitizedPath: "test",
 		},
 		{
-			path:          ".woodpecker.yaml",
-			sanitizedPath: "woodpecker",
+			path:          ".lynx-ci.yaml",
+			sanitizedPath: "lynx-ci",
 		},
 		{
 			path:          "folder/sub-folder/test.yaml",
@@ -1226,7 +1226,7 @@ func TestSelectedWorkflowByPath(t *testing.T) {
 		GetWorkflowMetadata: m.GetWorkflowMetadata,
 		RepoTrusted:         &metadata.TrustedConfiguration{},
 		Yamls:               selectedWorkflowYamls(),
-		SelectedWorkflow:    ".woodpecker/deploy.yml",
+		SelectedWorkflow:    ".lynx-ci/deploy.yml",
 	}
 
 	items, err := b.Build()

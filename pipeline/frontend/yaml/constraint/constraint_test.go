@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
 )
 
 func TestConstraintStatusSuccessFailure(t *testing.T) {

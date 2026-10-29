@@ -27,12 +27,12 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/dummy"
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/state"
-	tracer_mocks "go.woodpecker-ci.org/woodpecker/v3/pipeline/tracing/mocks"
+	"github.com/PorKeat/LynxCI/pipeline/backend/dummy"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/state"
+	tracer_mocks "github.com/PorKeat/LynxCI/pipeline/tracing/mocks"
 )
 
 //
@@ -1408,7 +1408,7 @@ func TestWorkflowFailingDetachedStepDoesNotFailWorkflow(t *testing.T) {
 // of declaring a step as a service is that it runs alongside the build, not
 // that the build waits for it).
 //
-// Regression for https://github.com/woodpecker-ci/woodpecker/commit/4dd3be7f96
+// Regression for https://github.com/PorKeat/LynxCI/commit/4dd3be7f96
 // which moved the upload waitgroup from per-upload (logger/tracer) to
 // per-detached-goroutine. The detached goroutine wraps WaitStep, which on
 // services blocks until the workflow context is canceled — so the workflow

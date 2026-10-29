@@ -19,10 +19,10 @@ import (
 	"net/url"
 	"strings"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/builder"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/builder"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 type ServerMetadata struct {
@@ -106,7 +106,7 @@ func (s *ServerMetadata) GetWorkflowMetadata(workflow *builder.Workflow) metadat
 		Workflow: fWorkflow,
 		Step:     metadata.Step{},
 		Sys: metadata.System{
-			Name:     "woodpecker",
+			Name:     "lynx-ci",
 			URL:      s.sysURL,
 			Host:     host,
 			Platform: "", // will be set by pipeline platform option or by agent

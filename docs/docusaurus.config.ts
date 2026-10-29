@@ -27,30 +27,30 @@ versions.forEach((v, index) => {
 });
 
 const config = {
-  title: 'Woodpecker CI',
-  tagline: 'Woodpecker is a simple, yet powerful CI/CD engine with great extensibility.',
-  url: 'https://woodpecker-ci.org',
+  title: 'LynxCI CI',
+  tagline: 'LynxCI is a simple, yet powerful CI/CD engine with great extensibility.',
+  url: 'https://lynx-ci.org',
   baseUrl: '/',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
-  organizationName: 'woodpecker-ci',
-  projectName: 'woodpecker-ci.github.io',
+  organizationName: 'lynx-ci',
+  projectName: 'lynx-ci.github.io',
   trailingSlash: false,
   headTags: [
     {
       tagName: 'link',
       attributes: {
-        href: 'https://floss.social/@WoodpeckerCI',
+        href: 'https://floss.social/@LynxCI',
         rel: 'me',
       },
     },
   ],
   themeConfig: {
     navbar: {
-      title: 'Woodpecker',
+      title: 'LynxCI',
       logo: {
-        alt: 'Woodpecker Logo',
+        alt: 'LynxCI Logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -105,10 +105,10 @@ const config = {
           label: 'Sponsor Us',
           position: 'right',
           className: 'header-sponsor-link',
-          href: 'https://opencollective.com/woodpecker-ci',
+          href: 'https://opencollective.com/lynx-ci',
         },
         {
-          href: 'https://github.com/woodpecker-ci/woodpecker',
+          href: 'https://github.com/PorKeat/LynxCI',
           position: 'right',
           className: 'header-github-link',
           'aria-label': 'GitHub repository',
@@ -122,7 +122,7 @@ const config = {
           title: 'Docs',
           items: [
             {
-              label: 'Welcome to Woodpecker',
+              label: 'Welcome to LynxCI',
               to: '/docs/intro',
             },
             {
@@ -158,15 +158,15 @@ const config = {
           items: [
             {
               label: 'Matrix',
-              href: 'https://matrix.to/#/#woodpecker:matrix.org',
+              href: 'https://matrix.to/#/#lynx-ci:matrix.org',
             },
             {
               label: 'Mastodon',
-              href: 'https://floss.social/@WoodpeckerCI',
+              href: 'https://floss.social/@LynxCI',
             },
             {
               label: 'Bluesky',
-              href: 'https://bsky.app/profile/woodpecker-ci.org',
+              href: 'https://bsky.app/profile/lynx-ci.org',
             },
           ],
         },
@@ -175,18 +175,18 @@ const config = {
           items: [
             {
               label: 'Translate',
-              href: 'https://translate.woodpecker-ci.org/engage/woodpecker-ci/',
+              href: 'https://translate.lynx-ci.org/engage/lynx-ci/',
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/woodpecker-ci/woodpecker',
+              href: 'https://github.com/PorKeat/LynxCI',
             },
             {
-              href: 'https://ci.woodpecker-ci.org/repos/3780',
+              href: 'https://ci.lynx-ci.org/repos/3780',
               label: 'CI',
             },
             {
-              href: 'https://opencollective.com/woodpecker-ci',
+              href: 'https://opencollective.com/lynx-ci',
               label: 'Open Collective',
             },
           ],
@@ -216,7 +216,7 @@ const config = {
     },
     announcementBar: {
       id: 'github-star',
-      content: `If you like Woodpecker-CI, <a href=https://github.com/woodpecker-ci/woodpecker rel="noopener noreferrer" target="_blank">give us a star on GitHub</a> ! ⭐️`,
+      content: `If you like LynxCI, <a href=https://github.com/PorKeat/LynxCI rel="noopener noreferrer" target="_blank">give us a star on GitHub</a> ! ⭐️`,
       backgroundColor: 'var(--ifm-color-primary)',
       textColor: 'var(--ifm-color-gray-900)',
     },
@@ -268,7 +268,7 @@ const config = {
     }),
   ],
   themes: [
-    path.resolve(__dirname, 'plugins', 'woodpecker-plugins', 'dist'),
+    path.resolve(__dirname, 'plugins', 'lynx-ci-plugins', 'dist'),
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
@@ -282,7 +282,7 @@ const config = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          editUrl: 'https://github.com/woodpecker-ci/woodpecker/edit/main/docs/',
+          editUrl: 'https://github.com/PorKeat/LynxCI/edit/main/docs/',
           includeCurrentVersion: true,
           lastVersion: versions[0],
           onlyIncludeVersions: includeVersions,

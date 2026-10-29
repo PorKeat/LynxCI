@@ -24,9 +24,9 @@ import (
 	"github.com/tink-crypto/tink-go/v2/subtle/random"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/services/encryption/types"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
-	store_types "go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/services/encryption/types"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
+	store_types "github.com/PorKeat/LynxCI/server/store/types"
 )
 
 // fakeClient is a minimal EncryptionClient that records whether the service was
@@ -97,12 +97,12 @@ func TestDetectKeyType(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
-		{name: "no keys", args: []string{"woodpecker"}, want: keyTypeNone},
-		{name: "raw key", args: []string{"woodpecker", "--encryption-raw-key", "secret"}, want: keyTypeRaw},
-		{name: "tink keyset", args: []string{"woodpecker", "--encryption-tink-keyset", "/tmp/keyset"}, want: keyTypeTink},
+		{name: "no keys", args: []string{"lynx-ci"}, want: keyTypeNone},
+		{name: "raw key", args: []string{"lynx-ci", "--encryption-raw-key", "secret"}, want: keyTypeRaw},
+		{name: "tink keyset", args: []string{"lynx-ci", "--encryption-tink-keyset", "/tmp/keyset"}, want: keyTypeTink},
 		{
 			name:    "both keys is an error",
-			args:    []string{"woodpecker", "--encryption-raw-key", "secret", "--encryption-tink-keyset", "/tmp/keyset"},
+			args:    []string{"lynx-ci", "--encryption-raw-key", "secret", "--encryption-tink-keyset", "/tmp/keyset"},
 			wantErr: true,
 		},
 	}
@@ -163,7 +163,7 @@ func TestServiceBuilder(t *testing.T) {
 			return nil
 		},
 	}
-	require.NoError(t, cmd.Run(t.Context(), []string{"woodpecker"}))
+	require.NoError(t, cmd.Run(t.Context(), []string{"lynx-ci"}))
 }
 
 func TestGetServiceNoKeysIsError(t *testing.T) {

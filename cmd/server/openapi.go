@@ -15,8 +15,8 @@
 package main
 
 import (
-	"go.woodpecker-ci.org/woodpecker/v3/cmd/server/openapi"
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/cmd/server/openapi"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 // Generate docs/openapi.json via:
@@ -26,13 +26,13 @@ import (
 
 // setupOpenAPIStaticConfig initializes static content (version) for the OpenAPI config.
 //
-//	@title			Woodpecker CI API
-//	@description	Woodpecker is a simple, yet powerful CI/CD engine with great extensibility.
-//	@description	To get a personal access token (PAT) for authentication, please log in your Woodpecker server,
+//	@title			LynxCI CI API
+//	@description	LynxCI is a simple, yet powerful CI/CD engine with great extensibility.
+//	@description	To get a personal access token (PAT) for authentication, please log in your LynxCI server,
 //	@description	and go to you personal profile page, by clicking the user icon at the top right.
 //	@BasePath		/api
-//	@contact.name	Woodpecker CI
-//	@contact.url	https://woodpecker-ci.org/
+//	@contact.name	LynxCI CI
+//	@contact.url	https://lynx-ci.org/
 func setupOpenAPIStaticConfig() {
 	openapi.SwaggerInfo.Version = version.String()
 }

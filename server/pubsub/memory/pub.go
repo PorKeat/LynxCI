@@ -22,7 +22,7 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/pubsub"
+	"github.com/PorKeat/LynxCI/server/pubsub"
 )
 
 type publisher struct {

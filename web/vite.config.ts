@@ -17,14 +17,14 @@ const getEnvString = (envVar: string | undefined) => (envVar != null && envVar !
 const viteUserSessCookie = getEnvString(process.env.VITE_DEV_USER_SESS_COOKIE);
 const viteDevProxy = getEnvString(process.env.VITE_DEV_PROXY);
 
-function woodpeckerInfoPlugin(): Plugin {
+function lynxciInfoPlugin(): Plugin {
   return {
-    name: 'woodpecker-info',
+    name: 'lynx-ci-info',
     configureServer() {
       if (viteDevProxy !== undefined) {
         console.log(
           [
-            `Using dev server with proxy to existing Woodpecker server running at: ${viteDevProxy}`,
+            `Using dev server with proxy to existing LynxCI server running at: ${viteDevProxy}`,
             '\n  🚀 Access the UI at http://localhost:8010/',
           ].join('\n'),
         );
@@ -33,8 +33,8 @@ function woodpeckerInfoPlugin(): Plugin {
 
       console.log(
         [
-          '1) Please add `WOODPECKER_DEV_WWW_PROXY=http://localhost:8010` to your `.env` file.',
-          '2) Start the Woodpecker server',
+          '1) Please add `LYNXCI_DEV_WWW_PROXY=http://localhost:8010` to your `.env` file.',
+          '2) Start the LynxCI server',
           '3) If you want to run the vite dev server (`pnpm start`) within a container please set `VITE_DEV_SERVER_HOST=0.0.0.0`.',
           `\n  🚀 Access the UI at http://localhost:8000/`,
         ].join('\n'),
@@ -92,7 +92,7 @@ export default defineConfig({
     })(),
     svgLoader(),
     externalCSSPlugin(),
-    woodpeckerInfoPlugin(),
+    lynxciInfoPlugin(),
     prismjs({
       languages: ['yaml'],
     }),

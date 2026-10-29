@@ -237,9 +237,9 @@
             "reload": "Repositorys neu laden",
             "success": "Repository aktiviert",
             "new_forge_repo": "neues Repo auf der Code-Plattform",
-            "stale_wp_repo": "veraltetes Woodpecker-Repo",
+            "stale_wp_repo": "veraltetes LynxCI-Repo",
             "conflict": "Konflikt",
-            "conflict_desc": "Dieses Repository wurde auf der Code-Plattform mit einer neuen ID erstellt, aber ein alter Eintrag mit demselben Namen existiert noch in Woodpecker. Lösche das alte Repo, um das neue zu aktivieren, oder repariere das alte.",
+            "conflict_desc": "Dieses Repository wurde auf der Code-Plattform mit einer neuen ID erstellt, aber ein alter Eintrag mit demselben Namen existiert noch in LynxCI. Lösche das alte Repo, um das neue zu aktivieren, oder repariere das alte.",
             "forge_repo_missing": "Repo auf der Code-Plattform fehlt!"
         },
         "manual_pipeline": {
@@ -343,7 +343,7 @@
                 "metadata_download_error": "Fehler beim Herunterladen der Metadaten",
                 "title": "Debug",
                 "metadata_exec_title": "Pipeline lokal erneut ausführen",
-                "metadata_exec_desc": "Lade die Metadaten dieser Pipeline herunter, um diese lokal auszuführen. Dies erlaubt dir, Fehler zu beheben und Änderungen zu testen, bevor du einen Commit erstellst. Das Woodpecker-CLI muss in der zum Server passenden Version lokal installiert sein."
+                "metadata_exec_desc": "Lade die Metadaten dieser Pipeline herunter, um diese lokal auszuführen. Dies erlaubt dir, Fehler zu beheben und Änderungen zu testen, bevor du einen Commit erstellst. Das LynxCI-CLI muss in der zum Server passenden Version lokal installiert sein."
             },
             "view": "Pipeline anzeigen",
             "cancel_info": {
@@ -352,8 +352,8 @@
                 "canceled_by_step": "Wegen Schritt {step} abgebrochen"
             },
             "load_more": "Mehr laden",
-            "version": "Die Woodpecker-Version, mit der diese Pipeline ausgeführt wurde.",
-            "version_header": "Woodpecker-Version",
+            "version": "Die LynxCI-Version, mit der diese Pipeline ausgeführt wurde.",
+            "version_header": "LynxCI-Version",
             "parse_errors": "Parse-Fehler",
             "runtime_errors": "Laufzeitfehler"
         },
@@ -439,7 +439,7 @@
                     "placeholder": "Plugin-Image"
                 },
                 "pipeline_path": {
-                    "default": "Standardmäßig: .woodpecker/*.{'{yaml,yml}'} -> .woodpecker.yaml -> .woodpecker.yml",
+                    "default": "Standardmäßig: .lynx-ci/*.{'{yaml,yml}'} -> .lynx-ci.yaml -> .lynx-ci.yml",
                     "desc": "Pfad zu deiner Pipeline-Konfiguration (z. B. {0}). Verzeichnisse sollten mit einem {1} enden.",
                     "desc_path_example": "mein/pfad/",
                     "path": "Pipeline-Pfad",
@@ -474,7 +474,7 @@
                 },
                 "visibility": {
                     "internal": {
-                        "desc": "Nur authentifizierte Benutzer der Woodpecker-Instanz können dieses Projekt sehen.",
+                        "desc": "Nur authentifizierte Benutzer der LynxCI-Instanz können dieses Projekt sehen.",
                         "internal": "Intern"
                     },
                     "private": {
@@ -551,7 +551,7 @@
             },
             "internal": {
                 "internal": "Intern",
-                "desc": "Nur authentifizierte Benutzer der Woodpecker-Instanz können dieses Projekt sehen."
+                "desc": "Nur authentifizierte Benutzer der LynxCI-Instanz können dieses Projekt sehen."
             }
         },
         "refresh": "Repository-Liste neu laden",
@@ -569,7 +569,7 @@
             "desc": "Zuletzt besuchte Repositorys nach Zugriffszeit sortiert"
         }
     },
-    "running_version": "Du verwendest Woodpecker {0}",
+    "running_version": "Du verwendest LynxCI {0}",
     "search": "Suche…",
     "time": {
         "days_short": "t",
@@ -582,7 +582,7 @@
         "just_now": "gerade eben"
     },
     "unknown_error": "Ein unbekannter Fehler ist aufgetreten",
-    "update_woodpecker": "Du solltest deine Woodpecker-Instanz auf {0} aktualisieren",
+    "update_lynx-ci": "Du solltest deine LynxCI-Instanz auf {0} aktualisieren",
     "url": "URL",
     "user": {
         "access_denied": "Du bist nicht berechtigt, dich anzumelden",
@@ -660,7 +660,7 @@
         }
     },
     "username": "Benutzername",
-    "welcome": "Willkommen bei Woodpecker",
+    "welcome": "Willkommen bei LynxCI",
     "login_to_cli": "In CLI anmelden",
     "login_to_cli_description": "Wenn du fortfährst, wirst du im CLI angemeldet.",
     "abort": "Abbrechen",
@@ -768,9 +768,9 @@
     "advanced_options": "Erweiterte Optionen",
     "leave_empty_to_keep_current_value": "Leer lassen, um den aktuellen Wert beizubehalten",
     "forge_deleted": "Plattform gelöscht",
-    "login_to_woodpecker_with": "In Woodpecker anmelden mit",
+    "login_to_lynx-ci_with": "In LynxCI anmelden mit",
     "forges": "Plattformen",
-    "forges_desc": "Die Plattformen konfigurieren, auf denen Repositorys gehostet sind, für die Woodpecker verwendet wird.",
+    "forges_desc": "Die Plattformen konfigurieren, auf denen Repositorys gehostet sind, für die LynxCI verwendet wird.",
     "add_forge": "Plattform hinzufügen",
     "show_forges": "Plattformen anzeigen",
     "github": "GitHub",
@@ -802,14 +802,14 @@
     "developer_settings_to_create": "Gehe zu den {0} und richte die OAuth-Anwendung ein.",
     "weblate": "unserem Weblate",
     "use_this_redirect_url_to_create": "Nutze diese Weiterleitungs-URL, um die OAuth-Anwendung zu erstellen oder zu aktualisieren.",
-    "help_translating": "Du kannst auf {0} helfen, Woodpecker in deine Sprache zu übersetzen.",
+    "help_translating": "Du kannst auf {0} helfen, LynxCI in deine Sprache zu übersetzen.",
     "extensions": "Erweiterungen",
     "extension_endpoint_placeholder": "z. B. https://example.com/api",
     "config_extension_endpoint": "Endpunkt der Konfigurations-Erweiterung",
-    "extensions_description": "Erweiterungen sind HTTP-Dienste, die von Woodpecker anstelle der integrierten aufgerufen werden können.",
+    "extensions_description": "Erweiterungen sind HTTP-Dienste, die von LynxCI anstelle der integrierten aufgerufen werden können.",
     "extensions_signatures_public_key": "Öffentlicher Schlüssel für Signaturen",
     "extensions_configuration_saved": "Konfiguration der Erweiterungen gespeichert",
-    "extensions_signatures_public_key_description": "Dieser öffentliche Schlüssel sollte von deinen Erweiterungen verwendet werden, um Webhook-Aufrufe von Woodpecker zu verifizieren.",
+    "extensions_signatures_public_key_description": "Dieser öffentliche Schlüssel sollte von deinen Erweiterungen verwendet werden, um Webhook-Aufrufe von LynxCI zu verifizieren.",
     "disabled": "Deaktiviert",
     "config_extension_exclusive": "Exklusiv",
     "config_extension_exclusive_desc": "Wenn aktiviert, werden alle anderen Möglichkeiten zum Laden der Konfiguration, einschließlich der Code-Plattform, übersprungen.",
@@ -823,6 +823,6 @@
     "extension_netrc_desc": "Die Netrc-Zugangsdaten der Code-Plattform an die Erweiterung weitergeben.",
     "delete": "Entfernen",
     "allowed_orgs": "Erlaubte Organisationen",
-    "allowed_orgs_desc": "Die Mitglieder dieser Organisationen dürfen sich mit dieser Plattform anmelden, zusätzlich zu den in WOODPECKER_ORGS global konfigurierten.",
+    "allowed_orgs_desc": "Die Mitglieder dieser Organisationen dürfen sich mit dieser Plattform anmelden, zusätzlich zu den in LYNXCI_ORGS global konfigurierten.",
     "allowed_orgs_placeholder": "Organisationsname"
 }

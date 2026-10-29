@@ -22,8 +22,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var pipelineStartCmd = &cli.Command{
@@ -58,7 +58,7 @@ func pipelineStart(ctx context.Context, c *cli.Command) (err error) {
 	var number int64
 	if pipelineArg == "last" {
 		// Fetch the pipeline number from the last pipeline
-		pipeline, err := client.PipelineLast(repoID, woodpecker.PipelineLastOptions{})
+		pipeline, err := client.PipelineLast(repoID, lynxci.PipelineLastOptions{})
 		if err != nil {
 			return err
 		}
@@ -73,7 +73,7 @@ func pipelineStart(ctx context.Context, c *cli.Command) (err error) {
 		}
 	}
 
-	opt := woodpecker.PipelineStartOptions{
+	opt := lynxci.PipelineStartOptions{
 		Params: internal.ParseKeyPair(c.StringSlice("param")),
 	}
 

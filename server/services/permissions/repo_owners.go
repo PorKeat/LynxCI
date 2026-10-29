@@ -17,8 +17,8 @@ package permissions
 import (
 	"strings"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 func NewOwnersAllowlist(owners []string) *OwnersAllowlist {

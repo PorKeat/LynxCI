@@ -19,7 +19,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types"
 )
 
 func TestNodeSelectorAllowFromStep(t *testing.T) {
@@ -31,7 +31,7 @@ func TestNodeSelectorAllowFromStep(t *testing.T) {
 
 	// When disabled (default), a step-provided node selector must be ignored.
 	pod, err := mkPod(step, &config{
-		Namespace: "woodpecker",
+		Namespace: "lynx-ci",
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		NodeSelector: map[string]string{"attacker-target": "sensitive-node"},
 	}, taskUUID)
@@ -40,7 +40,7 @@ func TestNodeSelectorAllowFromStep(t *testing.T) {
 
 	// When explicitly enabled by the admin, the step value is honored.
 	pod, err = mkPod(step, &config{
-		Namespace:                    "woodpecker",
+		Namespace:                    "lynx-ci",
 		PodNodeSelectorAllowFromStep: true,
 	}, "wp-01he8bebctabr3kgk0qj36d2me-0", "linux/amd64", BackendOptions{
 		NodeSelector: map[string]string{"attacker-target": "sensitive-node"},

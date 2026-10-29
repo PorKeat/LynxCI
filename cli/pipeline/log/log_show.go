@@ -23,8 +23,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var logShowCmd = &cli.Command{
@@ -69,7 +69,7 @@ func logShow(ctx context.Context, c *cli.Command) error {
 	return stepLog(client, repoID, number, step)
 }
 
-func pipelineLog(client woodpecker.Client, repoID, number int64) error {
+func pipelineLog(client lynxci.Client, repoID, number int64) error {
 	pipeline, err := client.Pipeline(repoID, number)
 	if err != nil {
 		return err
@@ -95,7 +95,7 @@ func pipelineLog(client woodpecker.Client, repoID, number int64) error {
 	return nil
 }
 
-func stepLog(client woodpecker.Client, repoID, number, step int64) error {
+func stepLog(client lynxci.Client, repoID, number, step int64) error {
 	logs, err := client.StepLogEntries(repoID, number, step)
 	if err != nil {
 		return err

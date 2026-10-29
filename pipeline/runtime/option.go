@@ -17,8 +17,8 @@ package runtime
 import (
 	"context"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/logging"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/tracing"
+	"github.com/PorKeat/LynxCI/pipeline/logging"
+	"github.com/PorKeat/LynxCI/pipeline/tracing"
 )
 
 // Option configures a Runtime.

@@ -20,8 +20,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/internal"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 var userAddCmd = &cli.Command{
@@ -39,7 +39,7 @@ func userAdd(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	user, err := client.UserPost(&woodpecker.User{Login: login})
+	user, err := client.UserPost(&lynxci.User{Login: login})
 	if err != nil {
 		return err
 	}

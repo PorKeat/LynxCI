@@ -22,8 +22,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"xorm.io/xorm"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func TestWrapGet(t *testing.T) {

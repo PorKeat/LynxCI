@@ -1,5 +1,5 @@
-# Woodpecker CLI
+# LynxCI CLI
 
-Command line client for the Woodpecker continuous integration server.
+Command line client for the LynxCI continuous integration server.
 
-Please see the official documentation at <https://woodpecker-ci.org/docs/cli>
+Please see the official documentation at <https://lynx-ci.org/docs/cli>

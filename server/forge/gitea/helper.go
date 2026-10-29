@@ -25,11 +25,11 @@ import (
 
 	"code.gitea.io/sdk/gitea"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/server/model"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
-// toRepo converts a Gitea repository to a Woodpecker repository.
+// toRepo converts a Gitea repository to a LynxCI repository.
 func toRepo(from *gitea.Repository) *model.Repo {
 	name := strings.Split(from.FullName, "/")[1]
 	avatar := expandAvatar(
@@ -52,7 +52,7 @@ func toRepo(from *gitea.Repository) *model.Repo {
 	}
 }
 
-// toPerm converts a Gitea permission to a Woodpecker permission.
+// toPerm converts a Gitea permission to a LynxCI permission.
 func toPerm(from *gitea.Permission) *model.Perm {
 	if from == nil {
 		return &model.Perm{}
@@ -64,7 +64,7 @@ func toPerm(from *gitea.Permission) *model.Perm {
 	}
 }
 
-// toTeam converts a Gitea team to a Woodpecker team.
+// toTeam converts a Gitea team to a LynxCI team.
 func toTeam(from *gitea.Organization, link string) *model.Team {
 	return &model.Team{
 		Login:  from.Name,

@@ -20,7 +20,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
+	"github.com/PorKeat/LynxCI/cli/internal"
 )
 
 var repoChownCmd = &cli.Command{

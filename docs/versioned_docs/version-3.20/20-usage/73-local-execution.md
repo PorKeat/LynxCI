@@ -1,10 +1,10 @@
 # Local pipeline execution
 
-`woodpecker-cli exec` runs workflow files from your local checkout. Use it to test pipeline changes before pushing them, to debug a workflow without waiting for a server run, or to replay a server pipeline with downloaded metadata.
+`lynx-ci-cli exec` runs workflow files from your local checkout. Use it to test pipeline changes before pushing them, to debug a workflow without waiting for a server run, or to replay a server pipeline with downloaded metadata.
 
 ## Requirements
 
-- Install `woodpecker-cli` from the [distribution packages](../30-administration/05-installation/30-packages.md) or a release archive.
+- Install `lynx-ci-cli` from the [distribution packages](../30-administration/05-installation/30-packages.md) or a release archive.
 - Run the command from the repository checkout, or pass `--repo-path` to point at it.
 - Make sure the backend you want to use is available locally. The Docker backend needs access to a Docker daemon. The local backend runs commands directly on your host and does not reproduce the container image environment.
 
@@ -13,20 +13,20 @@
 Create or edit a workflow file, then run it directly:
 
 ```shell
-woodpecker-cli exec .woodpecker/my-first-workflow.yaml
+lynx-ci-cli exec .lynx-ci/my-first-workflow.yaml
 ```
 
 You can also run every `.yaml` and `.yml` file in a workflow directory:
 
 ```shell
-woodpecker-cli exec .woodpecker/
+lynx-ci-cli exec .lynx-ci/
 ```
 
-By default, Woodpecker auto-detects a backend. Select one explicitly when you want the local run to match a specific agent backend:
+By default, LynxCI auto-detects a backend. Select one explicitly when you want the local run to match a specific agent backend:
 
 ```shell
-woodpecker-cli exec --backend-engine docker .woodpecker/my-first-workflow.yaml
-woodpecker-cli exec --backend-engine local .woodpecker/my-first-workflow.yaml
+lynx-ci-cli exec --backend-engine docker .lynx-ci/my-first-workflow.yaml
+lynx-ci-cli exec --backend-engine local .lynx-ci/my-first-workflow.yaml
 ```
 
 ## Pass metadata
@@ -34,21 +34,21 @@ woodpecker-cli exec --backend-engine local .woodpecker/my-first-workflow.yaml
 Metadata values are set automatically, but you can override them to test conditions such as branches, pull requests, tags, and events:
 
 ```shell
-woodpecker-cli exec \
+lynx-ci-cli exec \
   --pipeline-event push \
   --commit-branch main \
   --commit-sha "$(git rev-parse HEAD)" \
   --repo octocat/hello-world \
-  .woodpecker/my-first-workflow.yaml
+  .lynx-ci/my-first-workflow.yaml
 ```
 
-If you downloaded pipeline metadata from the Woodpecker UI, pass it with `--metadata-file` and adjust individual values with other flags when needed:
+If you downloaded pipeline metadata from the LynxCI UI, pass it with `--metadata-file` and adjust individual values with other flags when needed:
 
 ```shell
-woodpecker-cli exec \
+lynx-ci-cli exec \
   --metadata-file pipeline-metadata.json \
   --pipeline-event pull_request \
-  .woodpecker/my-first-workflow.yaml
+  .lynx-ci/my-first-workflow.yaml
 ```
 
 :::warning
@@ -60,30 +60,30 @@ The metadata file is not a stable, portable API: its format is only guaranteed f
 Use `--env` for regular environment variables:
 
 ```shell
-woodpecker-cli exec \
+lynx-ci-cli exec \
   --env GOFLAGS=-mod=readonly \
-  .woodpecker/test.yaml
+  .lynx-ci/test.yaml
 ```
 
 Secrets are not downloaded from the server. Pass the values needed for local debugging explicitly:
 
 ```shell
-woodpecker-cli exec \
+lynx-ci-cli exec \
   --secrets deploy_token="$DEPLOY_TOKEN" \
-  .woodpecker/deploy.yaml
+  .lynx-ci/deploy.yaml
 ```
 
 For multiple secrets, keep them in a local YAML file that is ignored by Git:
 
-```yaml title=".woodpecker/local-secrets.yaml"
+```yaml title=".lynx-ci/local-secrets.yaml"
 deploy_token: ghp_example
 registry_password: example-password
 ```
 
 ```shell
-woodpecker-cli exec \
-  --secrets-file .woodpecker/local-secrets.yaml \
-  .woodpecker/deploy.yaml
+lynx-ci-cli exec \
+  --secrets-file .lynx-ci/local-secrets.yaml \
+  .lynx-ci/deploy.yaml
 ```
 
 ## More options

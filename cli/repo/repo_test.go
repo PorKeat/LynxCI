@@ -23,8 +23,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 func TestRepoOutput(t *testing.T) {
@@ -66,7 +66,7 @@ func TestRepoOutput(t *testing.T) {
 		},
 	}
 
-	repos := []*woodpecker.Repo{
+	repos := []*lynxci.Repo{
 		{
 			Name:       "repo1",
 			FullName:   "org/repo1",
@@ -75,7 +75,7 @@ func TestRepoOutput(t *testing.T) {
 			Visibility: "public",
 			IsActive:   true,
 			AllowPull:  true,
-			Trusted: woodpecker.TrustedConfiguration{
+			Trusted: lynxci.TrustedConfiguration{
 				Network: true,
 			},
 		},

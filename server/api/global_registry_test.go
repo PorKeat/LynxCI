@@ -26,11 +26,11 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	manager_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/mocks"
-	registry_service_mocks "go.woodpecker-ci.org/woodpecker/v3/server/services/registry/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/store/types"
+	"github.com/PorKeat/LynxCI/server"
+	"github.com/PorKeat/LynxCI/server/model"
+	manager_mocks "github.com/PorKeat/LynxCI/server/services/mocks"
+	registry_service_mocks "github.com/PorKeat/LynxCI/server/services/registry/mocks"
+	"github.com/PorKeat/LynxCI/server/store/types"
 )
 
 func newGlobalRegistryCtx(t *testing.T, method string, body any) (*gin.Context, *httptest.ResponseRecorder) {

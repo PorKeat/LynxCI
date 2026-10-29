@@ -26,6 +26,6 @@ type NewVersion struct {
 }
 
 const (
-	woodpeckerVersionURL = "https://woodpecker-ci.org/version.json"
-	githubBinaryURL      = "https://github.com/woodpecker-ci/woodpecker/releases/download/v%s/woodpecker-cli_%s_%s.tar.gz"
+	lynxciVersionURL = "https://lynx-ci.org/version.json"
+	githubBinaryURL      = "https://github.com/PorKeat/LynxCI/releases/download/v%s/lynx-ci-cli_%s_%s.tar.gz"
 )

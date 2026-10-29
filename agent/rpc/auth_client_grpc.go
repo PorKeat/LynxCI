@@ -20,13 +20,13 @@ import (
 
 	"google.golang.org/grpc"
 
-	"go.woodpecker-ci.org/woodpecker/v3/rpc/proto"
+	"github.com/PorKeat/LynxCI/rpc/proto"
 )
 
 const authClientTimeout = time.Second * 5
 
 type AuthClient struct {
-	client     proto.WoodpeckerAuthClient
+	client     proto.LynxCIAuthClient
 	conn       *grpc.ClientConn
 	agentToken string
 	agentID    int64
@@ -34,7 +34,7 @@ type AuthClient struct {
 
 func NewAuthGrpcClient(conn *grpc.ClientConn, agentToken string, agentID int64) *AuthClient {
 	client := new(AuthClient)
-	client.client = proto.NewWoodpeckerAuthClient(conn)
+	client.client = proto.NewLynxCIAuthClient(conn)
 	client.conn = conn
 	client.agentToken = agentToken
 	client.agentID = agentID

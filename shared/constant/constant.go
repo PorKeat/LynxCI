@@ -16,21 +16,21 @@ package constant
 
 import "time"
 
-// DefaultConfigOrder represent the priority in which woodpecker searches for a pipeline config by default
+// DefaultConfigOrder represent the priority in which lynx-ci searches for a pipeline config by default
 // folders are indicated by supplying a trailing slash.
 var DefaultConfigOrder = []string{
-	".woodpecker/",
-	".woodpecker.yaml",
-	".woodpecker.yml",
+	".lynx-ci/",
+	".lynx-ci.yaml",
+	".lynx-ci.yml",
 }
 
 const (
-	// DefaultClonePlugin can be changed by 'WOODPECKER_DEFAULT_CLONE_PLUGIN' at runtime.
+	// DefaultClonePlugin can be changed by 'LYNXCI_DEFAULT_CLONE_PLUGIN' at runtime.
 	// renovate: datasource=docker depName=woodpeckerci/plugin-git
 	DefaultClonePlugin = "docker.io/woodpeckerci/plugin-git:2.11.0"
 )
 
-// TrustedClonePlugins can be changed by 'WOODPECKER_PLUGINS_TRUSTED_CLONE' at runtime.
+// TrustedClonePlugins can be changed by 'LYNXCI_PLUGINS_TRUSTED_CLONE' at runtime.
 var TrustedClonePlugins = []string{
 	DefaultClonePlugin,
 	"docker.io/woodpeckerci/plugin-git",

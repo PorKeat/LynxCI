@@ -19,10 +19,10 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/builder"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/builder"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/server/forge/mocks"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func TestGetWorkflowMetadata(t *testing.T) {
@@ -42,9 +42,9 @@ func TestGetWorkflowMetadata(t *testing.T) {
 	}{
 		{
 			name:             "Test with empty info",
-			expectedMetadata: metadata.Metadata{Sys: metadata.System{Name: "woodpecker"}},
+			expectedMetadata: metadata.Metadata{Sys: metadata.System{Name: "lynx-ci"}},
 			expectedEnviron: map[string]string{
-				"CI":                        "woodpecker",
+				"CI":                        "lynx-ci",
 				"CI_PIPELINE_CREATED":       "0",
 				"CI_PIPELINE_FILES":         "[]",
 				"CI_PIPELINE_NUMBER":        "0",
@@ -66,7 +66,7 @@ func TestGetWorkflowMetadata(t *testing.T) {
 				"CI_REPO_TRUSTED_VOLUMES":   "false",
 				"CI_STEP_NUMBER":            "0",
 				"CI_STEP_URL":               "/repos/0/pipeline/0",
-				"CI_SYSTEM_NAME":            "woodpecker",
+				"CI_SYSTEM_NAME":            "lynx-ci",
 				"CI_WORKFLOW_NUMBER":        "0",
 			},
 		},
@@ -80,7 +80,7 @@ func TestGetWorkflowMetadata(t *testing.T) {
 			sysURL:   "https://example.com",
 			expectedMetadata: metadata.Metadata{
 				Forge: metadata.Forge{Type: "gitea", URL: "https://gitea.com"},
-				Sys:   metadata.System{Name: "woodpecker", Host: "example.com", URL: "https://example.com"},
+				Sys:   metadata.System{Name: "lynx-ci", Host: "example.com", URL: "https://example.com"},
 				Repo:  metadata.Repo{Owner: "testUser", Name: "testRepo", ForgeURL: "https://gitea.com/testUser/testRepo", CloneURL: "https://gitea.com/testUser/testRepo.git", CloneSSHURL: "git@gitea.com:testUser/testRepo.git", Branch: "main", Private: true},
 				Curr: metadata.Pipeline{
 					Number: 3,
@@ -90,7 +90,7 @@ func TestGetWorkflowMetadata(t *testing.T) {
 				Workflow: metadata.Workflow{Name: "hello"},
 			},
 			expectedEnviron: map[string]string{
-				"CI":                        "woodpecker",
+				"CI":                        "lynx-ci",
 				"CI_FORGE_TYPE":             "gitea",
 				"CI_FORGE_URL":              "https://gitea.com",
 				"CI_COMMIT_TIMESTAMP":       "1722617519",
@@ -122,7 +122,7 @@ func TestGetWorkflowMetadata(t *testing.T) {
 				"CI_STEP_NUMBER":            "0",
 				"CI_STEP_URL":               "https://example.com/repos/0/pipeline/3",
 				"CI_SYSTEM_HOST":            "example.com",
-				"CI_SYSTEM_NAME":            "woodpecker",
+				"CI_SYSTEM_NAME":            "lynx-ci",
 				"CI_SYSTEM_URL":             "https://example.com",
 				"CI_WORKFLOW_NAME":          "hello",
 				"CI_WORKFLOW_NUMBER":        "0",
@@ -131,13 +131,13 @@ func TestGetWorkflowMetadata(t *testing.T) {
 		{
 			name:     "Test with Pipeline RerunCount",
 			pipeline: &model.Pipeline{Number: 3, Parent: 2, RerunCount: 1},
-			expectedMetadata: metadata.Metadata{Sys: metadata.System{Name: "woodpecker"}, Curr: metadata.Pipeline{
+			expectedMetadata: metadata.Metadata{Sys: metadata.System{Name: "lynx-ci"}, Curr: metadata.Pipeline{
 				Number:     3,
 				Parent:     2,
 				RerunCount: 1,
 			}},
 			expectedEnviron: map[string]string{
-				"CI":                        "woodpecker",
+				"CI":                        "lynx-ci",
 				"CI_PIPELINE_CREATED":       "0",
 				"CI_PIPELINE_FILES":         "[]",
 				"CI_PIPELINE_NUMBER":        "3",
@@ -160,7 +160,7 @@ func TestGetWorkflowMetadata(t *testing.T) {
 				"CI_REPO_TRUSTED_VOLUMES":   "false",
 				"CI_STEP_NUMBER":            "0",
 				"CI_STEP_URL":               "/repos/0/pipeline/3",
-				"CI_SYSTEM_NAME":            "woodpecker",
+				"CI_SYSTEM_NAME":            "lynx-ci",
 				"CI_WORKFLOW_NUMBER":        "0",
 			},
 		},

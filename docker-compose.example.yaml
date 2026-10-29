@@ -1,35 +1,35 @@
 version: '3'
 
 services:
-  woodpecker-server:
-    image: woodpeckerci/woodpecker-server:v3
+  lynx-ci-server:
+    image: lynxci/lynx-ci-server:v3
     ports:
       - 8000:8000
     networks:
-      - woodpecker
+      - lynx-ci
     volumes:
-      - /var/lib/woodpecker:/var/lib/woodpecker/
+      - /var/lib/lynx-ci:/var/lib/lynx-ci/
     environment:
-      - WOODPECKER_OPEN=true
-      - WOODPECKER_ADMIN=laszlocph
-      - WOODPECKER_HOST=${WOODPECKER_HOST}
-      - WOODPECKER_GITHUB=true
-      - WOODPECKER_GITHUB_CLIENT=${WOODPECKER_GITHUB_CLIENT}
-      - WOODPECKER_GITHUB_SECRET=${WOODPECKER_GITHUB_SECRET}
-      - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
-  woodpecker-agent:
+      - LYNXCI_OPEN=true
+      - LYNXCI_ADMIN=laszlocph
+      - LYNXCI_HOST=${LYNXCI_HOST}
+      - LYNXCI_GITHUB=true
+      - LYNXCI_GITHUB_CLIENT=${LYNXCI_GITHUB_CLIENT}
+      - LYNXCI_GITHUB_SECRET=${LYNXCI_GITHUB_SECRET}
+      - LYNXCI_AGENT_SECRET=${LYNXCI_AGENT_SECRET}
+  lynx-ci-agent:
     depends_on:
-      woodpecker-server:
+      lynx-ci-server:
         condition: service_healthy
-    image: woodpeckerci/woodpecker-agent:v3
+    image: lynxci/lynx-ci-agent:v3
     networks:
-      - woodpecker
+      - lynx-ci
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - WOODPECKER_SERVER=woodpecker-server:9000
-      - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
-      - WOODPECKER_MAX_WORKFLOWS=2
+      - LYNXCI_SERVER=lynx-ci-server:9000
+      - LYNXCI_AGENT_SECRET=${LYNXCI_AGENT_SECRET}
+      - LYNXCI_MAX_WORKFLOWS=2
 
 networks:
-  woodpecker:
+  lynx-ci:

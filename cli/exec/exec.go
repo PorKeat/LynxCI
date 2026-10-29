@@ -29,30 +29,30 @@ import (
 	"github.com/urfave/cli/v3"
 	"go.uber.org/multierr"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/lint"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/docker"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/local"
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/builder"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/compiler"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/logging"
-	pipeline_runtime "go.woodpecker-ci.org/woodpecker/v3/pipeline/runtime"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/shared"
-	pipeline_utils "go.woodpecker-ci.org/woodpecker/v3/pipeline/utils"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/constant"
-	"go.woodpecker-ci.org/woodpecker/v3/shared/utils"
+	"github.com/PorKeat/LynxCI/cli/common"
+	"github.com/PorKeat/LynxCI/cli/lint"
+	"github.com/PorKeat/LynxCI/pipeline"
+	"github.com/PorKeat/LynxCI/pipeline/backend"
+	"github.com/PorKeat/LynxCI/pipeline/backend/docker"
+	"github.com/PorKeat/LynxCI/pipeline/backend/kubernetes"
+	"github.com/PorKeat/LynxCI/pipeline/backend/local"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/builder"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/compiler"
+	"github.com/PorKeat/LynxCI/pipeline/logging"
+	pipeline_runtime "github.com/PorKeat/LynxCI/pipeline/runtime"
+	"github.com/PorKeat/LynxCI/pipeline/shared"
+	pipeline_utils "github.com/PorKeat/LynxCI/pipeline/utils"
+	"github.com/PorKeat/LynxCI/shared/constant"
+	"github.com/PorKeat/LynxCI/shared/utils"
 )
 
 // Command exports the exec command.
 var Command = &cli.Command{
 	Name:      "exec",
 	Usage:     "execute a local pipeline",
-	ArgsUsage: "[path/to/.woodpecker.yaml]",
+	ArgsUsage: "[path/to/.lynx-ci.yaml]",
 	Action:    run,
 	Flags:     slices.Concat(flags, docker.Flags, kubernetes.Flags, local.Flags),
 }
@@ -105,7 +105,7 @@ func repoRootFromFile(file string) string {
 	root := filepath.Dir(file)
 
 	// first we check if file lives inside multi workflow setup
-	if filepath.Base(root) == ".woodpecker" {
+	if filepath.Base(root) == ".lynx-ci" {
 		log.Info().Msg("auto detected workflow in multi workflow setup, parent directory is used as workspace")
 		root = filepath.Dir(root)
 	}

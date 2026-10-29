@@ -27,12 +27,12 @@ const (
 )
 
 func TestGenerateContainerConf(t *testing.T) {
-	gotEnv, gotEntry, err := GenerateContainerConf([]string{"echo hello world"}, "windows", "/woodpecker/some")
+	gotEnv, gotEntry, err := GenerateContainerConf([]string{"echo hello world"}, "windows", "/lynx-ci/some")
 	require.NoError(t, err)
 	assert.Equal(t, windowsScriptBase64, gotEnv["CI_SCRIPT"])
 	assert.Equal(t, "powershell.exe", gotEnv["SHELL"])
 	assert.Equal(t, []string{"powershell", "-noprofile", "-noninteractive", "-command", "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($Env:CI_SCRIPT)) | iex"}, gotEntry)
-	gotEnv, gotEntry, err = GenerateContainerConf([]string{"echo hello world"}, "linux", "/woodpecker/some")
+	gotEnv, gotEntry, err = GenerateContainerConf([]string{"echo hello world"}, "linux", "/lynx-ci/some")
 	require.NoError(t, err)
 	assert.Equal(t, posixScriptBase64, gotEnv["CI_SCRIPT"])
 	assert.Equal(t, "/bin/sh", gotEnv["SHELL"])

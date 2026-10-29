@@ -23,11 +23,11 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/output"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/repo/cron"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/repo/registry"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/repo/secret"
-	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
+	"github.com/PorKeat/LynxCI/cli/output"
+	"github.com/PorKeat/LynxCI/cli/repo/cron"
+	"github.com/PorKeat/LynxCI/cli/repo/registry"
+	"github.com/PorKeat/LynxCI/cli/repo/secret"
+	"github.com/PorKeat/LynxCI/lynxci-go/lynxci"
 )
 
 // Command exports the repository command.
@@ -49,7 +49,7 @@ var Command = &cli.Command{
 	},
 }
 
-func repoOutput(c *cli.Command, repos []*woodpecker.Repo, fd ...io.Writer) error {
+func repoOutput(c *cli.Command, repos []*lynxci.Repo, fd ...io.Writer) error {
 	outFmt, outOpt := output.ParseOutputOptions(c.String("output"))
 	noHeader := c.Bool("output-no-headers")
 
@@ -101,21 +101,21 @@ func repoOutput(c *cli.Command, repos []*woodpecker.Repo, fd ...io.Writer) error
 
 		// Add custom field mapping for nested Trusted fields
 		table.AddFieldFn("TrustedNetwork", func(obj any) string {
-			repo, ok := obj.(*woodpecker.Repo)
+			repo, ok := obj.(*lynxci.Repo)
 			if !ok {
 				return ""
 			}
 			return output.YesNo(repo.Trusted.Network)
 		})
 		table.AddFieldFn("TrustedSecurity", func(obj any) string {
-			repo, ok := obj.(*woodpecker.Repo)
+			repo, ok := obj.(*lynxci.Repo)
 			if !ok {
 				return ""
 			}
 			return output.YesNo(repo.Trusted.Security)
 		})
 		table.AddFieldFn("TrustedVolume", func(obj any) string {
-			repo, ok := obj.(*woodpecker.Repo)
+			repo, ok := obj.(*lynxci.Repo)
 			if !ok {
 				return ""
 			}

@@ -22,8 +22,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"go.woodpecker-ci.org/woodpecker/v3/cli/internal/config"
-	"go.woodpecker-ci.org/woodpecker/v3/cli/update"
+	"github.com/PorKeat/LynxCI/cli/internal/config"
+	"github.com/PorKeat/LynxCI/cli/update"
 )
 
 var (
@@ -58,7 +58,7 @@ func Before(ctx context.Context, c *cli.Command) (context.Context, error) {
 		}
 
 		if newVersion != nil {
-			log.Warn().Msgf("new version of woodpecker-cli is available: %s, update with: %s update", newVersion.Version, c.Root().Name)
+			log.Warn().Msgf("new version of lynx-ci-cli is available: %s, update with: %s update", newVersion.Version, c.Root().Name)
 		} else {
 			log.Debug().Msgf("no update required")
 		}

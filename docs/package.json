@@ -1,12 +1,12 @@
 {
-  "name": "woodpecker",
+  "name": "lynx-ci",
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "start": "cd ../ && make generate-docs && cd docs && docusaurus start",
-    "build": "pnpm build:woodpecker-plugins && docusaurus build",
-    "build:woodpecker-plugins": "cd plugins/woodpecker-plugins && pnpm i && pnpm build",
+    "build": "pnpm build:lynx-ci-plugins && docusaurus build",
+    "build:lynx-ci-plugins": "cd plugins/lynx-ci-plugins && pnpm i && pnpm build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

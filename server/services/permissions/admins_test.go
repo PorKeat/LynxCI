@@ -20,16 +20,16 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func TestAdmins(t *testing.T) {
-	a := NewAdmins([]string{"woodpecker-ci"})
-	assert.True(t, a.IsAdmin(&model.User{Login: "woodpecker-ci"}))
-	assert.False(t, a.IsAdmin(&model.User{Login: "not-woodpecker-ci"}))
+	a := NewAdmins([]string{"lynx-ci"})
+	assert.True(t, a.IsAdmin(&model.User{Login: "lynx-ci"}))
+	assert.False(t, a.IsAdmin(&model.User{Login: "not-lynx-ci"}))
 	empty := NewAdmins([]string{})
-	assert.False(t, empty.IsAdmin(&model.User{Login: "woodpecker-ci"}))
-	assert.False(t, empty.IsAdmin(&model.User{Login: "not-woodpecker-ci"}))
+	assert.False(t, empty.IsAdmin(&model.User{Login: "lynx-ci"}))
+	assert.False(t, empty.IsAdmin(&model.User{Login: "not-lynx-ci"}))
 }
 
 func TestAdminsRevoke(t *testing.T) {

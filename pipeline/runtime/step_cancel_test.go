@@ -29,9 +29,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types/mocks"
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/backend/types/mocks"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
 )
 
 // transportCancelErr mimics what a backend using an HTTP client returns when

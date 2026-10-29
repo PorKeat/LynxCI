@@ -22,7 +22,7 @@ import (
 	gitlab "gitlab.com/gitlab-org/api/client-go/v3"
 	"golang.org/x/oauth2"
 
-	"go.woodpecker-ci.org/woodpecker/v3/shared/httputil"
+	"github.com/PorKeat/LynxCI/shared/httputil"
 )
 
 const (

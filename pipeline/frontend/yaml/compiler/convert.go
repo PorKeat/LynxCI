@@ -23,16 +23,16 @@ import (
 
 	"github.com/oklog/ulid/v2"
 
-	backend_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/metadata"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/compiler/settings"
-	yaml_types "go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/types"
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/yaml/utils"
+	backend_types "github.com/PorKeat/LynxCI/pipeline/backend/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/metadata"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/compiler/settings"
+	yaml_types "github.com/PorKeat/LynxCI/pipeline/frontend/yaml/types"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/yaml/utils"
 )
 
 const (
 	// The pluginWorkspaceBase should not be changed, only if you are sure what you do.
-	pluginWorkspaceBase = "/woodpecker"
+	pluginWorkspaceBase = "/lynx-ci"
 	// DefaultWorkspaceBase is set if not altered by the user.
 	DefaultWorkspaceBase = pluginWorkspaceBase
 )

@@ -28,9 +28,9 @@ func testDriverConfig() (driver, config string) {
 	driver = "sqlite3"
 	config = ":memory:"
 
-	if os.Getenv("WOODPECKER_DATABASE_DRIVER") != "" {
-		driver = os.Getenv("WOODPECKER_DATABASE_DRIVER")
-		config = os.Getenv("WOODPECKER_DATABASE_DATASOURCE")
+	if os.Getenv("LYNXCI_DATABASE_DRIVER") != "" {
+		driver = os.Getenv("LYNXCI_DATABASE_DRIVER")
+		config = os.Getenv("LYNXCI_DATABASE_DATASOURCE")
 	}
 	return driver, config
 }

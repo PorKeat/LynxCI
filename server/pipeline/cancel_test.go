@@ -20,11 +20,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server"
-	forge_mocks "go.woodpecker-ci.org/woodpecker/v3/server/forge/mocks"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
-	scheduler_mocks "go.woodpecker-ci.org/woodpecker/v3/server/scheduler/mocks"
-	store_mocks "go.woodpecker-ci.org/woodpecker/v3/server/store/mocks"
+	"github.com/PorKeat/LynxCI/server"
+	forge_mocks "github.com/PorKeat/LynxCI/server/forge/mocks"
+	"github.com/PorKeat/LynxCI/server/model"
+	scheduler_mocks "github.com/PorKeat/LynxCI/server/scheduler/mocks"
+	store_mocks "github.com/PorKeat/LynxCI/server/store/mocks"
 )
 
 // Evicting a running workflow signals its agent, which then reports the

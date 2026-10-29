@@ -28,11 +28,11 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"go.woodpecker-ci.org/woodpecker/v3/version"
+	"github.com/PorKeat/LynxCI/version"
 )
 
 func CheckForUpdate(ctx context.Context, force bool) (*NewVersion, error) {
-	return checkForUpdate(ctx, woodpeckerVersionURL, force)
+	return checkForUpdate(ctx, lynxciVersionURL, force)
 }
 
 func checkForUpdate(ctx context.Context, versionURL string, force bool) (*NewVersion, error) {
@@ -106,7 +106,7 @@ func downloadNewVersion(ctx context.Context, downloadURL string) (string, error)
 		return "", errors.New("failed to download the new version")
 	}
 
-	file, err := os.CreateTemp("", "woodpecker-cli-*.tar.gz")
+	file, err := os.CreateTemp("", "lynx-ci-cli-*.tar.gz")
 	if err != nil {
 		return "", err
 	}
@@ -131,7 +131,7 @@ func extractNewVersion(tarFilePath string) (string, error) {
 
 	defer tarFile.Close()
 
-	tmpDir, err := os.MkdirTemp("", "woodpecker-cli-*")
+	tmpDir, err := os.MkdirTemp("", "lynx-ci-cli-*")
 	if err != nil {
 		return "", err
 	}
@@ -148,5 +148,5 @@ func extractNewVersion(tarFilePath string) (string, error) {
 
 	log.Debug().Msgf("new version extracted to %s", tmpDir)
 
-	return path.Join(tmpDir, "woodpecker-cli"), nil
+	return path.Join(tmpDir, "lynx-ci-cli"), nil
 }

@@ -30,7 +30,7 @@ func TestContextManagement(t *testing.T) {
 	// Override xdg directories for testing
 	t.Setenv("HOME", tmpDir)
 	xdg.Reload()
-	contextsFile, err := xdg.ConfigFile("woodpecker/contexts.json")
+	contextsFile, err := xdg.ConfigFile("lynx-ci/contexts.json")
 	_ = os.Remove(contextsFile)
 	require.NoError(t, err)
 

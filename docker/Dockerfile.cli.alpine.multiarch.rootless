@@ -9,17 +9,17 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 
 FROM docker.io/alpine:3.24
 
-WORKDIR /woodpecker
+WORKDIR /lynx-ci
 
 RUN apk add -U --no-cache ca-certificates tzdata && \
-  adduser -u 1000 -g 1000 -D woodpecker
+  adduser -u 1000 -g 1000 -D lynx-ci
 
 ENV GODEBUG=netdns=go
-ENV WOODPECKER_DISABLE_UPDATE_CHECK=true
+ENV LYNXCI_DISABLE_UPDATE_CHECK=true
 
-COPY --from=build /src/dist/woodpecker-cli /bin/
+COPY --from=build /src/dist/lynx-ci-cli /bin/
 
-USER woodpecker
+USER lynx-ci
 
-HEALTHCHECK CMD ["/bin/woodpecker-cli", "ping"]
-ENTRYPOINT ["/bin/woodpecker-cli"]
+HEALTHCHECK CMD ["/bin/lynx-ci-cli", "ping"]
+ENTRYPOINT ["/bin/lynx-ci-cli"]

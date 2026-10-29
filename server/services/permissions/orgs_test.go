@@ -19,42 +19,42 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 func TestOrgs(t *testing.T) {
-	o := NewOrgs([]string{"woodpecker-ci"})
+	o := NewOrgs([]string{"lynx-ci"})
 	assert.True(t, o.IsConfigured)
-	assert.True(t, o.IsMember([]*model.Team{{Login: "woodpecker-ci"}}))
-	assert.False(t, o.IsMember([]*model.Team{{Login: "not-woodpecker-ci"}}))
+	assert.True(t, o.IsMember([]*model.Team{{Login: "lynx-ci"}}))
+	assert.False(t, o.IsMember([]*model.Team{{Login: "not-lynx-ci"}}))
 	empty := NewOrgs([]string{})
 	assert.False(t, empty.IsConfigured)
-	assert.False(t, empty.IsMember([]*model.Team{{Login: "woodpecker-ci"}}))
-	assert.False(t, empty.IsMember([]*model.Team{{Login: "not-woodpecker-ci"}}))
+	assert.False(t, empty.IsMember([]*model.Team{{Login: "lynx-ci"}}))
+	assert.False(t, empty.IsMember([]*model.Team{{Login: "not-lynx-ci"}}))
 }
 
 func TestOrgsRejectsSameNamedGroup(t *testing.T) {
-	org := NewOrgs([]string{"woodpecker"})
+	org := NewOrgs([]string{"lynx-ci"})
 
 	// the real top-level group
-	assert.True(t, org.IsMember([]*model.Team{{Login: "woodpecker"}}))
+	assert.True(t, org.IsMember([]*model.Team{{Login: "lynx-ci"}}))
 
-	// anyone can create a group named "woodpecker" below their own namespace,
-	// membership there must never satisfy an allowed org of "woodpecker"
-	assert.False(t, org.IsMember([]*model.Team{{Login: "eve/woodpecker"}}))
-	assert.False(t, org.IsMember([]*model.Team{{Login: "eve/sub/woodpecker"}}))
+	// anyone can create a group named "lynx-ci" below their own namespace,
+	// membership there must never satisfy an allowed org of "lynx-ci"
+	assert.False(t, org.IsMember([]*model.Team{{Login: "eve/lynx-ci"}}))
+	assert.False(t, org.IsMember([]*model.Team{{Login: "eve/sub/lynx-ci"}}))
 
 	// subgroups are not matched either, only exact membership counts
-	assert.False(t, org.IsMember([]*model.Team{{Login: "woodpecker/infra"}}))
+	assert.False(t, org.IsMember([]*model.Team{{Login: "lynx-ci/infra"}}))
 }
 
 func TestOrgsWith(t *testing.T) {
-	global := NewOrgs([]string{"woodpecker-ci"})
+	global := NewOrgs([]string{"lynx-ci"})
 	merged := global.With([]string{"my-group"})
 
 	// both the global and the added orgs are allowed
 	assert.True(t, merged.IsConfigured)
-	assert.True(t, merged.IsMember([]*model.Team{{Login: "woodpecker-ci"}}))
+	assert.True(t, merged.IsMember([]*model.Team{{Login: "lynx-ci"}}))
 	assert.True(t, merged.IsMember([]*model.Team{{Login: "my-group"}}))
 	assert.False(t, merged.IsMember([]*model.Team{{Login: "other-group"}}))
 
@@ -65,15 +65,15 @@ func TestOrgsWith(t *testing.T) {
 	fromEmpty := NewOrgs(nil).With([]string{"my-group"})
 	assert.True(t, fromEmpty.IsConfigured)
 	assert.True(t, fromEmpty.IsMember([]*model.Team{{Login: "my-group"}}))
-	assert.False(t, fromEmpty.IsMember([]*model.Team{{Login: "woodpecker-ci"}}))
+	assert.False(t, fromEmpty.IsMember([]*model.Team{{Login: "lynx-ci"}}))
 }
 
 func TestOrgsIgnoresCase(t *testing.T) {
-	org := NewOrgs([]string{"Woodpecker-CI"})
+	org := NewOrgs([]string{"LynxCI"})
 
 	// the configured name and the one reported by the forge may differ in case
-	assert.True(t, org.IsMember([]*model.Team{{Login: "woodpecker-ci"}}))
-	assert.True(t, org.IsMember([]*model.Team{{Login: "WOODPECKER-CI"}}))
+	assert.True(t, org.IsMember([]*model.Team{{Login: "lynx-ci"}}))
+	assert.True(t, org.IsMember([]*model.Team{{Login: "LYNXCI"}}))
 
 	// this also holds for a GitLab full path
 	group := NewOrgs([]string{"my-group/My-Subgroup"})

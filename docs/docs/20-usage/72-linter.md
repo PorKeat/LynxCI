@@ -1,6 +1,6 @@
 # Linter
 
-Woodpecker automatically lints your workflow files for errors, deprecations and bad habits. Errors and warnings are shown in the UI for any pipelines.
+LynxCI automatically lints your workflow files for errors, deprecations and bad habits. Errors and warnings are shown in the UI for any pipelines.
 
 ![errors and warnings in UI](./linter-warnings-errors.png)
 
@@ -9,12 +9,12 @@ Woodpecker automatically lints your workflow files for errors, deprecations and 
 You can run the linter also manually from the CLI:
 
 ```shell
-woodpecker-cli lint <workflow files>
+lynx-ci-cli lint <workflow files>
 ```
 
 ## Bad habit warnings
 
-Woodpecker warns you if your configuration contains some bad habits.
+LynxCI warns you if your configuration contains some bad habits.
 
 ### Event filter for all steps
 

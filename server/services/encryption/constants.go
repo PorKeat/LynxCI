@@ -91,7 +91,7 @@ const (
 
 // AES.
 const (
-	keyIDDomainSeparation = "woodpecker-encryption-key-id/v1"
+	keyIDDomainSeparation = "lynx-ci-encryption-key-id/v1"
 
 	// Error wrapping templates.
 	errTemplateAesFailedLoadingCipher   = "failed loading encryption cipher: %w"

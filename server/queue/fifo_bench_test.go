@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"testing"
 
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 // BenchmarkFilterWaiting measures steady-state filtering, including its own

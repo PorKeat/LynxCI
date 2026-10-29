@@ -20,9 +20,9 @@ import (
 	"maps"
 	"time"
 
-	"go.woodpecker-ci.org/woodpecker/v3/pipeline/frontend/builder"
-	"go.woodpecker-ci.org/woodpecker/v3/rpc"
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/pipeline/frontend/builder"
+	"github.com/PorKeat/LynxCI/rpc"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 // pipelineTasks builds the queue tasks for a pipeline's workflow items.

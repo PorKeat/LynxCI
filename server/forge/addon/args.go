@@ -15,7 +15,7 @@
 package addon
 
 import (
-	"go.woodpecker-ci.org/woodpecker/v3/server/model"
+	"github.com/PorKeat/LynxCI/server/model"
 )
 
 type argumentsRepo struct {

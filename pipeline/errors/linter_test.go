@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/multierr"
 
-	pipeline_errors "go.woodpecker-ci.org/woodpecker/v3/pipeline/errors"
+	pipeline_errors "github.com/PorKeat/LynxCI/pipeline/errors"
 )
 
 func TestGetPipelineErrors(t *testing.T) {
