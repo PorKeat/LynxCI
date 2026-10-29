@@ -123,7 +123,7 @@
           <Button
             :is-loading="isSaving"
             type="submit"
-            color="green"
+            color="primary"
             :text="isEditingUser ? $t('admin.settings.users.save') : $t('admin.settings.users.add')"
           />
         </div>

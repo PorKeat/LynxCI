@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/PorKeat/LynxCI/">
-    <img alt="LynxCI" src="docs/static/img/logo.svg" width="220"/>
+    <img alt="LynxCI" src="docs/static/img/logo.png" width="220"/>
   </a>
 </p>
 <br/>

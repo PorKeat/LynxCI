@@ -1,7 +1,7 @@
 <template>
   <div class="m-auto flex flex-col gap-4">
     <div class="text-wp-text-100 text-center">
-      <LynxCILogo preserveAspectRatio="xMinYMin slice" class="m-auto mb-8 w-32" />
+      <img :src="logo" class="m-auto mb-8 w-32 drop-shadow-[0_16px_40px_rgba(246,96,8,0.25)]" alt="LynxCI" />
       <template v-if="state === 'confirm'">
         <h1 class="text-4xl font-bold">{{ $t('login_to_cli') }}</h1>
         <p class="text-2xl">{{ $t('login_to_cli_description') }}</p>
@@ -21,7 +21,7 @@
     </div>
 
     <div v-if="state === 'confirm'" class="flex justify-center gap-4">
-      <Button :text="$t('login_to_cli')" color="green" @click="sendToken(false)" />
+      <Button :text="$t('login_to_cli')" color="primary" @click="sendToken(false)" />
       <Button :text="$t('abort')" color="red" @click="abortLogin" />
     </div>
   </div>
@@ -32,7 +32,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
-import LynxCILogo from '~/assets/logo.svg?component';
+import logo from '~/assets/logo.png';
 import Button from '~/components/atomic/Button.vue';
 import useApiClient from '~/compositions/useApiClient';
 

@@ -2,10 +2,12 @@
   <component
     :is="to === undefined ? 'button' : httpLink ? 'a' : 'router-link'"
     v-bind="btnAttrs"
-    class="border-wp-control-neutral-300 relative flex shrink-0 cursor-pointer items-center overflow-hidden rounded-md border px-2 py-1 whitespace-nowrap transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50"
+    class="border-wp-control-neutral-300 relative flex shrink-0 cursor-pointer items-center overflow-hidden rounded-lg border px-2 py-1 whitespace-nowrap transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50"
     :class="{
       'border-wp-control-neutral-300 bg-wp-control-neutral-100 text-wp-text-100 hover:bg-wp-control-neutral-200':
         color === 'gray',
+      'border-int-wp-primary-600/70 from-int-wp-primary-400 via-int-wp-primary-500 to-int-wp-primary-600 text-wp-primary-text-100 bg-linear-to-br shadow-[0_8px_20px_-10px_rgba(246,96,8,0.9)] hover:-translate-y-px hover:shadow-[0_10px_24px_-10px_rgba(246,96,8,1)] hover:brightness-110 active:translate-y-0':
+        color === 'primary',
       'border-wp-control-ok-300 bg-wp-control-ok-100 hover:bg-wp-control-ok-200 text-white': color === 'green',
       'border-wp-control-info-300 bg-wp-control-info-100 hover:bg-wp-control-info-200 text-white': color === 'blue',
       'border-wp-error-300 bg-wp-error-200 hover:bg-wp-error-300 text-white': color === 'red',
@@ -23,6 +25,7 @@
         class="absolute top-0 right-0 bottom-0 left-0 flex items-center justify-center"
         :class="{
           'bg-wp-control-neutral-200': color === 'gray',
+          'bg-int-wp-primary-600/80': color === 'primary',
           'bg-wp-control-ok-200': color === 'green',
           'bg-wp-control-info-200': color === 'blue',
           'bg-wp-error-200': color === 'red',
@@ -47,7 +50,7 @@ const props = withDefaults(
     title?: string;
     disabled?: boolean;
     to?: RouteLocationRaw;
-    color?: 'blue' | 'green' | 'red' | 'gray';
+    color?: 'blue' | 'green' | 'red' | 'gray' | 'primary';
     startIcon?: IconNames;
     endIcon?: IconNames;
     isLoading?: boolean;

@@ -1,10 +1,8 @@
 <template>
-  <nav
-    class="text-neutral-content bg-wp-primary-200 text-wp-primary-text-100 dark:bg-wp-primary-300 flex border-b border-black/20 p-4 font-bold"
-  >
+  <nav class="wp-navbar flex p-4 font-bold text-white">
     <div class="flex items-center space-x-2">
       <router-link :to="{ name: 'home' }" class="-my-2 flex flex-col px-2">
-        <LynxCILogo class="h-8 w-8" />
+        <img :src="logoMark" class="h-8 w-8 drop-shadow-[0_4px_14px_rgba(246,96,8,0.45)]" alt="LynxCI" />
         <span class="text-xs" :title="version?.current">{{ version?.currentShort }}</span>
       </router-link>
       <router-link v-if="user" :to="{ name: 'repos' }" class="navbar-clickable navbar-link">
@@ -37,7 +35,8 @@
         v-else
         :text="$t('login')"
         :to="{ name: 'login' }"
-        class="navbar-link !text-wp-primary-text-100 bg-wp-primary-200 dark:bg-wp-primary-300 !border-transparent"
+        color="primary"
+        class="navbar-link !border-transparent"
         @click="saveRedirect"
       />
     </div>
@@ -47,7 +46,7 @@
 <script lang="ts" setup>
 import { useRoute } from 'vue-router';
 
-import LynxCILogo from '~/assets/logo.svg?component';
+import logoMark from '~/assets/logo-mark.png';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';

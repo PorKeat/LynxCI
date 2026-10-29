@@ -1,7 +1,7 @@
 <template>
   <Settings :title="$t('info')">
     <div class="flex flex-col items-center gap-4">
-      <LynxCILogo class="fill-wp-text-200 h-32 w-32" />
+      <img :src="logo" class="h-32 w-32 drop-shadow-[0_16px_40px_rgba(246,96,8,0.25)]" alt="LynxCI" />
 
       <i18n-t keypath="running_version" tag="p" class="text-center text-xl">
         <span class="font-bold">{{ version?.current }}</span>
@@ -31,7 +31,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import LynxCILogo from '~/assets/logo.svg?component';
+import logo from '~/assets/logo.png';
 import Error from '~/components/atomic/Error.vue';
 import Settings from '~/components/layout/Settings.vue';
 import { useVersion } from '~/compositions/useVersion';

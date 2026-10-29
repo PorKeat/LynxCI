@@ -51,7 +51,7 @@ const config = {
       title: 'LynxCI',
       logo: {
         alt: 'LynxCI Logo',
-        src: 'img/logo.svg',
+        src: 'img/logo-mark.png',
       },
       items: [
         {
@@ -311,7 +311,7 @@ const config = {
         // Theme Options for modifying how redoc renders them
         theme: {
           // Change with your site colors
-          primaryColor: '#4caf50',
+          primaryColor: '#f66008',
         },
       },
     ],

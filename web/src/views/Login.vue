@@ -14,10 +14,14 @@
     </Error>
 
     <div
-      class="min-h-sm border-wp-background-400 dark:border-wp-background-100 bg-wp-background-100 dark:bg-wp-background-200 flex w-full flex-col overflow-hidden border md:m-8 md:w-3xl md:flex-row md:rounded-md"
+      class="min-h-sm border-wp-background-400 dark:border-wp-background-100 bg-wp-background-100 dark:bg-wp-background-200 flex w-full flex-col overflow-hidden border shadow-2xl md:m-8 md:w-3xl md:flex-row md:rounded-2xl"
     >
-      <div class="bg-wp-primary-200 dark:bg-wp-primary-300 flex min-h-48 items-center justify-center md:w-3/5">
-        <LynxCILogo preserveAspectRatio="xMinYMin slice" class="h-32 w-32 md:h-48 md:w-48" />
+      <div class="wp-login-hero flex min-h-48 items-center justify-center md:w-3/5">
+        <img
+          :src="logo"
+          class="h-32 w-32 object-contain drop-shadow-[0_24px_60px_rgba(246,96,8,0.4)] md:h-48 md:w-48"
+          alt="LynxCI"
+        />
       </div>
       <div class="flex min-h-48 flex-col items-center justify-center gap-4 p-4 text-center md:w-2/5">
         <h1 class="text-wp-text-100 text-xl">{{ $t('login_to_lynx-ci_with') }}</h1>
@@ -52,7 +56,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
-import LynxCILogo from '~/assets/logo.svg?component';
+import logo from '~/assets/logo.png';
 import Button from '~/components/atomic/Button.vue';
 import Error from '~/components/atomic/Error.vue';
 import Icon from '~/components/atomic/Icon.vue';

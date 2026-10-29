@@ -1,34 +1,23 @@
 <template>
-  <LynxCIIcon class="lynx-ci h-15" />
+  <img :src="icon" class="lynx-ci h-15" alt="" />
 </template>
 
 <script lang="ts" setup>
-import LynxCIIcon from '~/assets/lynx-ci.svg?component';
+import icon from '~/assets/logo-mark.png';
 </script>
 
 <style scoped>
-@reference '~/tailwind.css';
-
-@keyframes peck {
-  0% {
-    transform: rotate(5deg) translateX(5%);
-  }
-  10% {
-    transform: rotate(-5deg) translateX(-15%);
-  }
-  20% {
-    transform: rotate(5deg) translateX(5%);
-  }
-  30% {
-    transform: rotate(-5deg) translateX(-15%);
-  }
+@keyframes bob {
+  0%,
   100% {
-    transform: rotate(5deg) translateX(5%);
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-2deg);
   }
 }
 
-.lynx-ci :deep(path) {
-  animation: peck 1s ease infinite;
-  @apply fill-wp-text-100;
+.lynx-ci {
+  animation: bob 1.2s ease-in-out infinite;
 }
 </style>
