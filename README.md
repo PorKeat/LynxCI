@@ -1,79 +1,105 @@
 # LynxCI
 
 <p align="center">
-  <a href="https://github.com/PorKeat/LynxCI/">
-    <img alt="LynxCI" src="docs/static/img/logo.png" width="220"/>
+  <a href="https://github.com/PorKeat/LynxCI">
+    <img alt="LynxCI" src="docs/static/img/logo.png" width="180" />
   </a>
 </p>
-<br/>
+
 <p align="center">
-  <a href="https://ci.lynx-ci.org/repos/3780" title="Pipeline Status">
-    <img src="https://ci.lynx-ci.org/api/badges/3780/status.svg" alt="Pipeline Status">
-  </a>
-  <a href="https://codecov.io/gh/PorKeat/LynxCI">
-    <img src="https://codecov.io/gh/PorKeat/LynxCI/branch/main/graph/badge.svg" alt="Code coverage">
-  </a>
-  <a href="https://translate.lynx-ci.org/engage/lynx-ci/">
-    <img src="https://translate.lynx-ci.org/widgets/lynx-ci/-/ui/svg-badge.svg" alt="Translation status" />
-  </a>
-  <a href="https://matrix.to/#/#lynx-ci:matrix.org" title="Join the Matrix space at https://matrix.to/#/#lynx-ci:matrix.org">
-    <img src="https://img.shields.io/matrix/lynx-ci:matrix.org?label=matrix" alt="Matrix space">
-  </a>
-  <a href="https://pkg.go.dev/github.com/PorKeat/LynxCI" title="go reference">
-    <img src="https://pkg.go.dev/badge/github.com/PorKeat/LynxCI" alt="go reference">
-  </a>
-  <a href="https://github.com/PorKeat/LynxCI/releases/latest" title="GitHub release">
-    <img src="https://img.shields.io/github/v/release/PorKeat/LynxCI?sort=semver" alt="GitHub release">
-  </a>
-  <a href="https://hub.docker.com/r/lynxci/lynx-ci-server" title="Docker pulls">
-    <img src="https://img.shields.io/docker/pulls/lynxci/lynx-ci-server" alt="Docker pulls">
-  </a>
-  <a href="https://opensource.org/licenses/Apache-2.0" title="License: Apache-2.0">
-    <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache-2.0">
-  </a>
-  <a href="https://bestpractices.coreinfrastructure.org/projects/5309">
-    <img src="https://bestpractices.coreinfrastructure.org/projects/5309/badge" alt="OpenSSF best practices">
-  </a>
-  <a href="https://results.pre-commit.ci/repo/github/179344069" title="pre-commit.ci">
-    <img src="https://results.pre-commit.ci/badge/github/PorKeat/LynxCI/main.svg" alt="pre-commit.ci">
-  </a>
+  A fast, self-hosted CI/CD engine with a workspace built for humans.
 </p>
-<br/>
 
-LynxCI is a simple, yet powerful CI/CD engine with great extensibility.
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" /></a>
+  <img alt="Go 1.27" src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" />
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white" />
+  <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js&logoColor=white" />
+</p>
 
-![lynx-ci](docs/lynx-ci.png)
+<p align="center">
+  <img src="docs/lynx-ci.png" alt="LynxCI repository dashboard in light mode" width="100%" />
+</p>
 
-## Installation & Resources
+LynxCI is a self-hosted continuous integration and delivery server for building, testing, and deploying software on your own infrastructure. It is a fork of [Woodpecker CI](https://woodpecker-ci.org) with a reworked workspace UI and the same Apache-2.0 licensing model.
 
-LynxCI can be installed in various ways (see the [Installation Instructions](https://lynx-ci.org/docs/administration/general)) and runs with SQLite as database by default.
-It requires around 100 MB of RAM (Server) and 30 MB (Agent) at runtime in idle mode.
+## Highlights
 
-## Support
+- **Workspace-first interface**: a repository switcher with pinned and recent repos, a command palette, and a responsive mobile drawer.
+- **Repository cockpit**: build health, success rate, recent run status, and pipeline history at a glance.
+- **Pipeline views**: list, execution flow, and timeline views for every run.
+- **Live logs**: resizable log panel with search, auto-scroll, and jump-to-error.
+- **Admin control center**: queue, agent fleet, users, organizations, repositories, and forge integrations.
+- **Themes**: light and dark mode plus compact density and focus mode.
+- **Multiple forges**: GitHub, GitLab, Gitea, Forgejo, Bitbucket, and Bitbucket Data Center.
+- **Self-hosted by default**: a server and agent architecture with SQLite as the default database and Docker-based pipeline execution.
 
-You can support the project by becoming a backer on [Open Collective](https://opencollective.com/lynx-ci#category-CONTRIBUTE) or via [GitHub Sponsors](https://github.com/sponsors/lynx-ci).
+## Supported forges
 
-<a href="https://opencollective.com/lynx-ci" target="_blank"><img src="https://opencollective.com/lynx-ci/backers.svg?width=890" alt="Open Collective backers"></a>
+LynxCI can connect to:
 
-## Documentation
+- GitHub
+- GitLab
+- Gitea
+- Forgejo
+- Bitbucket
+- Bitbucket Data Center
 
-Our documentation can be found at <https://lynx-ci.org/docs/intro>.
+An administrator configures forge connections in **Admin Settings → Forges**. Repositories can then be enabled from **Add repository**.
 
-## Translation
+## Quick start
 
-We have a self-hosted [Weblate](https://weblate.org/en/) instance at [translate.lynx-ci.org](https://translate.lynx-ci.org).
+The [installation guide](https://lynx-ci.org/docs/administration/general) covers binary and container deployments. LynxCI runs as a server plus one or more agents and serves the web UI on port `8000` by default.
 
-An overview of the current translation state is available at <https://translate.lynx-ci.org/projects/lynx-ci/#languages>.
+From source:
 
-## Plugins
+```bash
+git clone https://github.com/PorKeat/LynxCI.git
+cd LynxCI
+make build
+```
 
-LynxCI can be extended via plugins.
-The [plugin overview website](https://lynx-ci.org/plugins) helps browsing available plugins.
-It combines both plugins by the LynxCI core team and community-maintained ones.
+`make build` builds the Vue frontend and the server, agent, and CLI into `dist/`. Configure the server and agent following the [administration documentation](https://lynx-ci.org/docs/administration/general), then start them:
+
+```bash
+./dist/lynx-ci-server
+./dist/lynx-ci-agent
+```
+
+## Development
+
+Requirements:
+
+- Go 1.27+
+- Node.js 24+ with pnpm 12+ (`corepack enable`)
+- Docker for running pipeline containers
+
+Useful commands:
+
+```bash
+make build                    # frontend, server, agent, and CLI
+go test ./...                 # Go tests
+cd web && pnpm test --run     # frontend tests
+```
+
+The documentation site lives in [`docs/`](docs/) and is built with Docusaurus.
+
+## Project layout
+
+| Path      | Purpose                                             |
+| --------- | --------------------------------------------------- |
+| `cmd/`    | Server, agent, and CLI entrypoints                  |
+| `server/` | API, pipeline engine, forge integrations, and store |
+| `agent/`  | Pipeline execution runtime                          |
+| `web/`    | Vue 3 + Vite web interface                          |
+| `docs/`   | Docusaurus documentation                            |
+
+## Contributing
+
+Issues and pull requests are welcome at [github.com/PorKeat/LynxCI](https://github.com/PorKeat/LynxCI). Please keep upstream attribution notices intact when modifying the project.
 
 ## License
 
-LynxCI is Apache 2.0 licensed.
-The source files have a header indicating which license they are under and what copyrights apply.
+LynxCI code is licensed under the [Apache License 2.0](LICENSE). Documentation in [`docs/`](docs/) is licensed under [CC BY-SA 4.0](docs/LICENSE).
 
-Everything in `docs/` is licensed under the Creative Commons Attribution-ShareAlike 4.0 International Public License.
+LynxCI is an independent fork of [Woodpecker CI](https://github.com/woodpecker-ci/woodpecker), which began as a fork of Drone 0.8. Upstream copyright notices are retained in [NOTICE](NOTICE). LynxCI is not affiliated with or endorsed by Woodpecker CI, Drone.IO, or their maintainers.

@@ -1,0 +1,11 @@
+LynxCI
+Copyright 2026 LynxCI Contributors
+
+This product includes software developed by Drone.IO Inc. (Copyright 2018)
+and the Woodpecker Authors (Copyright 2020).
+
+LynxCI is an independent fork of Woodpecker CI. It is not affiliated with or
+endorsed by Woodpecker CI, Drone.IO, or their maintainers.
+
+LynxCI is licensed under the Apache License, Version 2.0. See LICENSE for the
+full license text.

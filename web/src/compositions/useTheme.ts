@@ -19,7 +19,7 @@ function updateTheme() {
     document.documentElement.classList.remove('dark');
     document.documentElement.classList.add('light');
     document.documentElement.setAttribute('data-theme', 'light');
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#f66008'); // brand orange
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#fdf8f3'); // light navbar surface (wp-background-200)
   }
 }
 

@@ -1,9 +1,9 @@
 <template>
-  <nav class="wp-navbar flex h-14 items-center gap-3 px-3 text-white sm:px-4">
+  <nav class="wp-navbar text-wp-text-100 flex h-14 items-center gap-3 px-3 sm:px-4 dark:text-white">
     <button
       v-if="!focusMode"
       type="button"
-      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+      class="border-wp-background-400/60 bg-wp-background-100/70 text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors lg:hidden dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
       :title="$t('workspace.open_menu')"
       :aria-label="$t('workspace.open_menu')"
       aria-controls="workspace-sidebar"
@@ -15,33 +15,35 @@
 
     <router-link
       :to="{ name: 'home' }"
-      class="flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors hover:bg-white/5"
+      class="hover:bg-wp-control-neutral-100/70 flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors dark:hover:bg-white/5"
     >
       <img :src="logo" class="h-11 w-auto drop-shadow-[0_4px_14px_rgba(246,96,8,0.45)]" alt="LynxCI" />
       <span class="hidden items-center gap-2 sm:flex">
-        <span class="text-sm font-semibold tracking-tight text-white">{{ brandName }}</span>
+        <span class="text-wp-text-100 text-sm font-semibold tracking-tight dark:text-white">{{ brandName }}</span>
         <span
           v-if="version?.currentShort"
           :title="version?.current"
-          class="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-white/50"
+          class="border-wp-background-400/60 bg-wp-background-100/70 text-wp-text-alt-100 rounded-full border px-1.5 py-0.5 text-[10px] font-medium dark:border-white/10 dark:bg-white/5 dark:text-white/50"
         >
           {{ version.currentShort }}
         </span>
       </span>
     </router-link>
 
-    <span class="hidden h-5 w-px bg-white/10 sm:block" />
+    <span class="bg-wp-background-400/60 hidden h-5 w-px sm:block dark:bg-white/10" />
 
     <button
       type="button"
-      class="hidden h-9 max-w-lg min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-left text-xs text-white/50 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white/80 md:flex"
+      class="border-wp-background-400/60 bg-wp-background-100/70 text-wp-text-alt-100 hover:border-int-wp-primary-400/40 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 hidden h-9 max-w-lg min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 text-left text-xs transition-colors md:flex dark:border-white/10 dark:bg-white/5 dark:text-white/50 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white/80"
       :title="$t('command_palette.trigger')"
       :aria-label="$t('command_palette.trigger')"
       @click="openPalette"
     >
       <Icon name="search" class="h-4 w-4 shrink-0" />
       <span class="min-w-0 flex-1 truncate">{{ $t('command_palette.trigger') }}</span>
-      <kbd class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-white/40">
+      <kbd
+        class="border-wp-background-400/60 bg-wp-background-100/70 text-wp-text-alt-100 rounded border px-1.5 py-0.5 text-[10px] dark:border-white/10 dark:bg-white/5 dark:text-white/40"
+      >
         {{ shortcut }}
       </kbd>
     </button>
@@ -49,7 +51,7 @@
     <div class="ml-auto flex min-w-0 items-center gap-2">
       <button
         type="button"
-        class="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white md:hidden"
+        class="text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex h-8 w-8 items-center justify-center rounded-lg transition-colors md:hidden dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
         :title="$t('command_palette.trigger')"
         :aria-label="$t('command_palette.trigger')"
         @click="openPalette"
@@ -60,20 +62,22 @@
       <router-link
         v-if="user"
         :to="{ name: 'user' }"
-        class="flex items-center gap-2 rounded-lg px-1.5 py-1 transition-colors hover:bg-white/5"
+        class="hover:bg-wp-control-neutral-100/70 flex items-center gap-2 rounded-lg px-1.5 py-1 transition-colors dark:hover:bg-white/5"
         :title="$t('user.settings.settings')"
       >
-        <span class="hidden max-w-32 truncate text-xs font-medium text-white/80 md:block">{{ user.login }}</span>
+        <span class="text-wp-text-100 hidden max-w-32 truncate text-xs font-medium md:block dark:text-white/80">
+          {{ user.login }}
+        </span>
         <img
           v-if="user.avatar_url && !avatarFailed"
-          class="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-white/15"
+          class="ring-wp-background-400/60 h-8 w-8 shrink-0 rounded-full object-cover ring-1 dark:ring-white/15"
           :src="user.avatar_url"
           alt=""
           @error="avatarFailed = true"
         />
         <span
           v-else
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white/80"
+          class="bg-wp-control-neutral-200/70 text-wp-text-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold dark:bg-white/10 dark:text-white/80"
         >
           {{ user?.login?.charAt(0).toUpperCase() }}
         </span>
