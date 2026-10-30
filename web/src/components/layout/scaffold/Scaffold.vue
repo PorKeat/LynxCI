@@ -1,6 +1,7 @@
 <template>
   <Header
     :go-back="goBack"
+    :hide-back-on-large="hideBackOnLarge"
     :enable-tabs="enableTabs"
     :search="search"
     :full-width="fullWidthHeader"
@@ -26,6 +27,7 @@ import Header from './Header.vue';
 const props = defineProps<{
   // Header
   goBack?: () => void;
+  hideBackOnLarge?: boolean;
   search?: string;
   fullWidthHeader?: boolean;
 

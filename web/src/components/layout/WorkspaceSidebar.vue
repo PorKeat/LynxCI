@@ -3,127 +3,161 @@
     class="border-wp-background-400/60 bg-wp-background-100/75 dark:bg-wp-background-300/75 hidden w-64 shrink-0 flex-col border-r backdrop-blur-xl lg:flex dark:border-white/5"
   >
     <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
-      <button
-        type="button"
-        class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
-        @click="openPalette"
-      >
-        <template v-if="currentRepo">
-          <img
-            v-if="currentRepo.avatar_url"
-            :src="currentRepo.avatar_url"
-            alt=""
-            class="h-8 w-8 shrink-0 rounded-lg object-cover"
-          />
-          <span
-            v-else
-            class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
-          >
-            {{ initial(currentRepo.name) }}
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="text-wp-text-alt-100 block truncate text-[10px]">{{ currentRepo.owner }}</span>
-            <span class="text-wp-text-100 block truncate text-sm font-semibold">{{ currentRepo.name }}</span>
-          </span>
-        </template>
-        <template v-else>
+      <template v-if="settingsContext">
+        <button
+          type="button"
+          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
+          :title="settingsContext.title"
+          @click="leaveSettings"
+        >
           <span
             class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
           >
-            <Icon name="repo" class="h-4 w-4" />
+            <Icon name="back" class="h-4 w-4" />
           </span>
           <span class="min-w-0 flex-1">
-            <span class="text-wp-text-alt-100 block text-[10px]">{{ $t('workspace.label') }}</span>
-            <span class="text-wp-text-100 block truncate text-sm font-semibold">
-              {{ $t('workspace.switch_repository') }}
-            </span>
-          </span>
-        </template>
-        <Icon name="chevron-down" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
-      </button>
-
-      <nav class="flex flex-col gap-1">
-        <router-link :to="{ name: 'repos' }" class="sidebar-link" :class="{ 'sidebar-link-active': isReposActive }">
-          <Icon name="list-group" class="h-4 w-4 shrink-0" />
-          <span class="min-w-0 flex-1 truncate">{{ $t('repositories.title') }}</span>
-        </router-link>
-        <button type="button" class="sidebar-link" :class="{ 'sidebar-link-active': feedOpen }" @click="toggleFeed">
-          <Icon name="pulse" class="h-4 w-4 shrink-0" />
-          <span class="min-w-0 flex-1 truncate">{{ $t('pipeline_feed') }}</span>
-          <span
-            v-if="activePipelines.length > 0"
-            class="bg-int-wp-primary-400/15 text-int-wp-primary-400 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-          >
-            {{ activePipelines.length }}
+            <span class="text-wp-text-alt-100 block text-[10px]">{{ $t('back') }}</span>
+            <span class="text-wp-text-100 block truncate text-sm font-semibold">{{ settingsContext.title }}</span>
           </span>
         </button>
-        <div class="sidebar-section mt-2">{{ $t('settings') }}</div>
-        <router-link
-          v-if="user?.admin"
-          :to="{ name: 'admin-settings' }"
-          class="sidebar-link"
-          :class="{ 'sidebar-link-active': isAdminActive }"
-        >
-          <Icon name="settings" class="h-4 w-4 shrink-0" />
-          <span class="min-w-0 flex-1 truncate">{{ $t('admin.settings.settings') }}</span>
-        </router-link>
-        <router-link :to="{ name: 'user' }" class="sidebar-link" :class="{ 'sidebar-link-active': isUserActive }">
-          <Icon name="user" class="h-4 w-4 shrink-0" />
-          <span class="min-w-0 flex-1 truncate">{{ $t('user.settings.settings') }}</span>
-        </router-link>
-      </nav>
 
-      <div v-if="pinnedRepos.length > 0" class="flex flex-col gap-1">
-        <div class="sidebar-section">{{ $t('workspace.pinned') }}</div>
-        <div
-          v-for="repo in pinnedRepos"
-          :key="repo.id"
-          class="group hover:bg-wp-control-neutral-100/70 flex items-center gap-1 rounded-lg px-1 py-0.5 dark:hover:bg-white/5"
-        >
+        <nav class="flex flex-col gap-1">
           <router-link
-            :to="{ name: 'repo', params: { repoId: repo.id } }"
-            class="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1"
+            v-for="section in settingsContext.items"
+            :key="section.name"
+            :to="section.to"
+            class="sidebar-link"
+            :class="{ 'sidebar-link-active': isSettingsItemActive(section) }"
           >
-            <img v-if="repo.avatar_url" :src="repo.avatar_url" alt="" class="h-5 w-5 shrink-0 rounded object-cover" />
-            <Icon v-else name="repo" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
-            <span class="text-wp-text-100 truncate text-xs font-medium">{{ repo.name }}</span>
+            <Icon :name="section.icon" class="h-4 w-4 shrink-0" />
+            <span class="min-w-0 flex-1 truncate">{{ section.title }}</span>
           </router-link>
-          <button
-            type="button"
-            class="text-wp-text-alt-100 hover:text-int-wp-primary-400 flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
-            :title="$t('workspace.unpin_repository')"
-            @click="togglePin(repo.id)"
-          >
-            <Icon name="pin" class="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
+        </nav>
+      </template>
 
-      <div v-if="recentRepos.length > 0" class="flex flex-col gap-1">
-        <div class="sidebar-section">{{ $t('workspace.recent') }}</div>
-        <div
-          v-for="repo in recentRepos"
-          :key="repo.id"
-          class="group hover:bg-wp-control-neutral-100/70 flex items-center gap-1 rounded-lg px-1 py-0.5 dark:hover:bg-white/5"
+      <template v-else>
+        <button
+          type="button"
+          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
+          @click="openPalette"
         >
-          <router-link
-            :to="{ name: 'repo', params: { repoId: repo.id } }"
-            class="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1"
-          >
-            <img v-if="repo.avatar_url" :src="repo.avatar_url" alt="" class="h-5 w-5 shrink-0 rounded object-cover" />
-            <Icon v-else name="repo" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
-            <span class="text-wp-text-alt-100 truncate text-xs">{{ repo.name }}</span>
+          <template v-if="currentRepo">
+            <img
+              v-if="currentRepo.avatar_url"
+              :src="currentRepo.avatar_url"
+              alt=""
+              class="h-8 w-8 shrink-0 rounded-lg object-cover"
+            />
+            <span
+              v-else
+              class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
+            >
+              {{ initial(currentRepo.name) }}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="text-wp-text-alt-100 block truncate text-[10px]">{{ currentRepo.owner }}</span>
+              <span class="text-wp-text-100 block truncate text-sm font-semibold">{{ currentRepo.name }}</span>
+            </span>
+          </template>
+          <template v-else>
+            <span
+              class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+            >
+              <Icon name="repo" class="h-4 w-4" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="text-wp-text-alt-100 block text-[10px]">{{ $t('workspace.label') }}</span>
+              <span class="text-wp-text-100 block truncate text-sm font-semibold">
+                {{ $t('workspace.switch_repository') }}
+              </span>
+            </span>
+          </template>
+          <Icon name="chevron-down" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
+        </button>
+
+        <nav class="flex flex-col gap-1">
+          <router-link :to="{ name: 'repos' }" class="sidebar-link" :class="{ 'sidebar-link-active': isReposActive }">
+            <Icon name="list-group" class="h-4 w-4 shrink-0" />
+            <span class="min-w-0 flex-1 truncate">{{ $t('repositories.title') }}</span>
           </router-link>
-          <button
-            type="button"
-            class="text-wp-text-alt-100 hover:text-int-wp-primary-400 flex h-6 w-6 shrink-0 items-center justify-center rounded-md opacity-0 transition-opacity group-hover:opacity-100"
-            :title="$t('workspace.pin_repository')"
-            @click="togglePin(repo.id)"
-          >
-            <Icon name="pin" class="h-3.5 w-3.5" />
+          <button type="button" class="sidebar-link" :class="{ 'sidebar-link-active': feedOpen }" @click="toggleFeed">
+            <Icon name="pulse" class="h-4 w-4 shrink-0" />
+            <span class="min-w-0 flex-1 truncate">{{ $t('pipeline_feed') }}</span>
+            <span
+              v-if="activePipelines.length > 0"
+              class="bg-int-wp-primary-400/15 text-int-wp-primary-400 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+            >
+              {{ activePipelines.length }}
+            </span>
           </button>
+          <div class="sidebar-section mt-2">{{ $t('settings') }}</div>
+          <router-link
+            v-if="user?.admin"
+            :to="{ name: 'admin-settings' }"
+            class="sidebar-link"
+            :class="{ 'sidebar-link-active': isAdminActive }"
+          >
+            <Icon name="settings" class="h-4 w-4 shrink-0" />
+            <span class="min-w-0 flex-1 truncate">{{ $t('admin.settings.settings') }}</span>
+          </router-link>
+          <router-link :to="{ name: 'user' }" class="sidebar-link" :class="{ 'sidebar-link-active': isUserActive }">
+            <Icon name="user" class="h-4 w-4 shrink-0" />
+            <span class="min-w-0 flex-1 truncate">{{ $t('user.settings.settings') }}</span>
+          </router-link>
+        </nav>
+
+        <div v-if="pinnedRepos.length > 0" class="flex flex-col gap-1">
+          <div class="sidebar-section">{{ $t('workspace.pinned') }}</div>
+          <div
+            v-for="repo in pinnedRepos"
+            :key="repo.id"
+            class="group hover:bg-wp-control-neutral-100/70 flex items-center gap-1 rounded-lg px-1 py-0.5 dark:hover:bg-white/5"
+          >
+            <router-link
+              :to="{ name: 'repo', params: { repoId: repo.id } }"
+              class="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1"
+            >
+              <img v-if="repo.avatar_url" :src="repo.avatar_url" alt="" class="h-5 w-5 shrink-0 rounded object-cover" />
+              <Icon v-else name="repo" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
+              <span class="text-wp-text-100 truncate text-xs font-medium">{{ repo.name }}</span>
+            </router-link>
+            <button
+              type="button"
+              class="text-wp-text-alt-100 hover:text-int-wp-primary-400 flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
+              :title="$t('workspace.unpin_repository')"
+              @click="togglePin(repo.id)"
+            >
+              <Icon name="pin" class="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
-      </div>
+
+        <div v-if="recentRepos.length > 0" class="flex flex-col gap-1">
+          <div class="sidebar-section">{{ $t('workspace.recent') }}</div>
+          <div
+            v-for="repo in recentRepos"
+            :key="repo.id"
+            class="group hover:bg-wp-control-neutral-100/70 flex items-center gap-1 rounded-lg px-1 py-0.5 dark:hover:bg-white/5"
+          >
+            <router-link
+              :to="{ name: 'repo', params: { repoId: repo.id } }"
+              class="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1"
+            >
+              <img v-if="repo.avatar_url" :src="repo.avatar_url" alt="" class="h-5 w-5 shrink-0 rounded object-cover" />
+              <Icon v-else name="repo" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
+              <span class="text-wp-text-alt-100 truncate text-xs">{{ repo.name }}</span>
+            </router-link>
+            <button
+              type="button"
+              class="text-wp-text-alt-100 hover:text-int-wp-primary-400 flex h-6 w-6 shrink-0 items-center justify-center rounded-md opacity-0 transition-opacity group-hover:opacity-100"
+              :title="$t('workspace.pin_repository')"
+              @click="togglePin(repo.id)"
+            >
+              <Icon name="pin" class="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </template>
     </div>
 
     <div class="border-wp-background-400/60 flex flex-col gap-1 border-t p-2 dark:border-white/5">
@@ -174,6 +208,8 @@ import { useRoute } from 'vue-router';
 import Icon from '~/components/atomic/Icon.vue';
 import useCommandPalette from '~/compositions/useCommandPalette';
 import useConfig from '~/compositions/useConfig';
+import useContextSidebar from '~/compositions/useContextSidebar';
+import type { ContextSidebarItem } from '~/compositions/useContextSidebar';
 import usePipelineFeed from '~/compositions/usePipelineFeed';
 import useUserConfig from '~/compositions/useUserConfig';
 import { useRepoStore } from '~/store/repos';
@@ -184,6 +220,7 @@ const pipelineFeed = usePipelineFeed();
 const { user, enableSwagger, rootPath } = useConfig();
 const { userConfig, setUserConfig } = useUserConfig();
 const { open: openPalette } = useCommandPalette();
+const { context: settingsContext } = useContextSidebar();
 const { activePipelines, isOpen: feedOpen, toggle: toggleFeed, load: loadFeed } = pipelineFeed;
 
 const pinnedIds = computed(() => userConfig.value.pinnedRepos ?? []);
@@ -208,6 +245,14 @@ const isAdminActive = computed(() => route.path.startsWith('/admin'));
 const isUserActive = computed(() => route.path.startsWith('/user'));
 const focusMode = computed(() => userConfig.value.focusMode);
 const density = computed(() => userConfig.value.density);
+
+function isSettingsItemActive(item: ContextSidebarItem) {
+  return (item.match ?? [item.name]).includes(String(route.name));
+}
+
+function leaveSettings() {
+  void settingsContext.value?.goBack();
+}
 
 function togglePin(repoId: number) {
   const ids = pinnedIds.value;

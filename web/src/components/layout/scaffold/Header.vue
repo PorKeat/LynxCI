@@ -17,6 +17,7 @@
               icon="back"
               :title="$t('back')"
               class="md:display-unset mr-2 hidden h-8 w-8 shrink-0 md:justify-between"
+              :class="{ 'lg:hidden!': hideBackOnLarge }"
               @click="goBack"
             />
             <h1
@@ -75,6 +76,7 @@ import Tabs from './Tabs.vue';
 
 const props = defineProps<{
   goBack?: () => void;
+  hideBackOnLarge?: boolean;
   enableTabs?: boolean;
   search?: string;
   fullWidth?: boolean;

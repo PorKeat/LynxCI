@@ -1,5 +1,5 @@
 <template>
-  <Scaffold :go-back="goBack">
+  <Scaffold :go-back="back" :hide-back-on-large="!focusMode">
     <template #title>
       <slot name="title">{{ title }}</slot>
     </template>
@@ -7,9 +7,10 @@
       <slot name="headerActions" />
     </template>
 
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-start">
+    <div class="flex flex-col gap-4">
       <nav
-        class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex shrink-0 gap-1 overflow-x-auto rounded-xl border p-1.5 backdrop-blur lg:sticky lg:top-24 lg:w-56 lg:flex-col dark:border-white/10"
+        class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex shrink-0 gap-1 overflow-x-auto rounded-xl border p-1.5 backdrop-blur dark:border-white/10"
+        :class="{ 'lg:hidden': !focusMode }"
         :aria-label="title"
       >
         <router-link
@@ -32,12 +33,15 @@
 </template>
 
 <script lang="ts" setup>
-import { useRoute } from 'vue-router';
+import { computed, onBeforeUnmount, watchEffect } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
 
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';
+import useContextSidebar from '~/compositions/useContextSidebar';
+import useUserConfig from '~/compositions/useUserConfig';
 
 export interface SettingsSection {
   name: string;
@@ -47,13 +51,37 @@ export interface SettingsSection {
   match?: string[];
 }
 
-defineProps<{
+const props = defineProps<{
   title: string;
   sections: SettingsSection[];
   goBack?: () => void;
 }>();
 
 const route = useRoute();
+const router = useRouter();
+const { userConfig } = useUserConfig();
+const { open, close } = useContextSidebar();
+const token = Symbol('settings-layout');
+
+const focusMode = computed(() => userConfig.value.focusMode);
+const back = computed<() => void>(() => {
+  if (props.goBack) {
+    return props.goBack;
+  }
+  return () => {
+    void router.push({ name: 'repos' });
+  };
+});
+
+watchEffect(() => {
+  open(token, {
+    title: props.title,
+    items: props.sections,
+    goBack: back.value,
+  });
+});
+
+onBeforeUnmount(() => close(token));
 
 function isActive(section: SettingsSection) {
   return (section.match ?? [section.name]).includes(String(route.name));
@@ -64,7 +92,7 @@ function isActive(section: SettingsSection) {
 @reference '~/tailwind.css';
 
 .settings-nav-item {
-  @apply text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors lg:w-full dark:hover:bg-white/5;
+  @apply text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors dark:hover:bg-white/5;
 }
 
 .settings-nav-item-active {
