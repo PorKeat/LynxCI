@@ -56,44 +56,7 @@
       </template>
 
       <template v-else>
-        <button
-          type="button"
-          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
-          @click="openRepositoryPalette"
-        >
-          <template v-if="currentRepo">
-            <img
-              v-if="currentRepo.avatar_url"
-              :src="currentRepo.avatar_url"
-              alt=""
-              class="h-8 w-8 shrink-0 rounded-lg object-cover"
-            />
-            <span
-              v-else
-              class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
-            >
-              {{ initial(currentRepo.name) }}
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="text-wp-text-alt-100 block truncate text-[10px]">{{ currentRepo.owner }}</span>
-              <span class="text-wp-text-100 block truncate text-sm font-semibold">{{ currentRepo.name }}</span>
-            </span>
-          </template>
-          <template v-else>
-            <span
-              class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-            >
-              <Icon name="repo" class="h-4 w-4" />
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="text-wp-text-alt-100 block text-[10px]">{{ $t('workspace.label') }}</span>
-              <span class="text-wp-text-100 block truncate text-sm font-semibold">
-                {{ $t('workspace.switch_repository') }}
-              </span>
-            </span>
-          </template>
-          <Icon name="chevron-down" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
-        </button>
+        <RepoSwitcher />
 
         <nav class="flex flex-col gap-1">
           <router-link :to="{ name: 'repos' }" class="sidebar-link" :class="{ 'sidebar-link-active': isReposActive }">
@@ -246,7 +209,7 @@ import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 import Icon from '~/components/atomic/Icon.vue';
-import useCommandPalette from '~/compositions/useCommandPalette';
+import RepoSwitcher from '~/components/layout/RepoSwitcher.vue';
 import useConfig from '~/compositions/useConfig';
 import useContextSidebar from '~/compositions/useContextSidebar';
 import type { ContextSidebarItem } from '~/compositions/useContextSidebar';
@@ -260,18 +223,12 @@ const repoStore = useRepoStore();
 const pipelineFeed = usePipelineFeed();
 const { user, enableSwagger, rootPath } = useConfig();
 const { userConfig, setUserConfig } = useUserConfig();
-const { open: openPalette } = useCommandPalette();
 const { context: settingsContext } = useContextSidebar();
 const { isOpen: mobileOpen, close: closeMobileSidebar } = useMobileSidebar();
 const { activePipelines, isOpen: feedOpen, toggle: toggleFeed, load: loadFeed } = pipelineFeed;
 const isDesktop = useMediaQuery('(min-width: 1024px)');
 
 const pinnedIds = computed(() => userConfig.value.pinnedRepos ?? []);
-const currentRepo = computed(() => {
-  const raw = route.params.repoId;
-  const id = Number.parseInt(Array.isArray(raw) ? raw[0] : (raw ?? ''), 10);
-  return Number.isFinite(id) ? repoStore.repos.get(id) : undefined;
-});
 const pinnedRepos = computed(() =>
   pinnedIds.value
     .map((id) => repoStore.repos.get(id))
@@ -297,11 +254,6 @@ function leaveSettings() {
   void settingsContext.value?.goBack();
 }
 
-function openRepositoryPalette() {
-  closeMobileSidebar();
-  openPalette();
-}
-
 function toggleFeedFromSidebar() {
   toggleFeed();
   closeMobileSidebar();
@@ -318,10 +270,6 @@ function toggleFocus() {
 
 function toggleDensity() {
   setUserConfig('density', density.value === 'compact' ? 'comfortable' : 'compact');
-}
-
-function initial(name?: string) {
-  return (name ?? '?').charAt(0).toUpperCase();
 }
 
 onMounted(async () => {
