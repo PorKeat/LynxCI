@@ -39,7 +39,7 @@
   --wp-state-neutral-100: var(--color-int-wp-state-neutral-100);
   --wp-state-ok-100: var(--color-int-wp-state-ok-100);
   --wp-state-info-100: var(--color-int-wp-state-info-100);
-  --wp-state-warn-100: var(--color-int-wp-state-warn-100);
+  --wp-state-warn-100: #b45309;
 
   --wp-hint-warn-100: var(--color-int-wp-hint-warn-100);
   --wp-hint-warn-200: var(--color-int-wp-hint-warn-200);

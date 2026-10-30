@@ -93,7 +93,7 @@
                   :href="licenseUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-int-wp-primary-400 hover:text-int-wp-primary-300 text-xs font-medium"
+                  class="text-wp-link-100 hover:text-wp-link-200 text-xs font-medium"
                 >
                   {{ $t('about.license_value') }}
                 </a>
@@ -106,7 +106,7 @@
                   :href="woodpeckerUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-int-wp-primary-400 hover:text-int-wp-primary-300 text-xs font-medium"
+                  class="text-wp-link-100 hover:text-wp-link-200 text-xs font-medium"
                 >
                   {{ $t('about.upstream_value') }}
                 </a>

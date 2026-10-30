@@ -19,7 +19,7 @@ function updateTheme() {
     document.documentElement.classList.remove('dark');
     document.documentElement.classList.add('light');
     document.documentElement.setAttribute('data-theme', 'light');
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#369943'); // internal-wp-primary-400
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#f66008'); // brand orange
   }
 }
 

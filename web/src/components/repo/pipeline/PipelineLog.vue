@@ -29,14 +29,14 @@
             <span class="truncate text-sm font-semibold">{{ step?.name ?? $t('repo.pipeline.log_title') }}</span>
             <span
               v-if="isRunning && streamState === 'live'"
-              class="border-wp-state-ok-100/30 bg-wp-state-ok-100/10 text-wp-state-ok-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+              class="border-int-wp-state-ok-dark-100/30 bg-int-wp-state-ok-dark-100/10 text-int-wp-state-ok-dark-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
             >
-              <span class="log-live-dot bg-wp-state-ok-100 h-1.5 w-1.5 rounded-full" />
+              <span class="log-live-dot bg-int-wp-state-ok-dark-100 h-1.5 w-1.5 rounded-full" />
               {{ $t('repo.pipeline.log_live') }}
             </span>
             <span
               v-else-if="streamState === 'reconnecting'"
-              class="border-wp-state-warn-100/30 bg-wp-state-warn-100/10 text-wp-state-warn-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+              class="border-int-wp-state-warn-100/30 bg-int-wp-state-warn-100/10 text-int-wp-state-warn-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
             >
               {{ $t('repo.pipeline.log_reconnecting') }}
             </span>
