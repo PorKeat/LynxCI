@@ -253,7 +253,7 @@ const filteredRepos = computed(() => searchedRepos.value ?? []);
 const enabledCount = computed(() => repos.value?.filter((repo) => repo.active).length ?? 0);
 
 const rowClass =
-  'border-wp-background-400/70! bg-wp-background-200/70! dark:border-white/10! dark:bg-wp-background-200/50! items-center rounded-xl! p-4! transition-colors';
+  'border-wp-background-400/70! bg-wp-background-200/60! dark:border-white/10! dark:bg-wp-background-200/50! items-center rounded-xl! p-4! backdrop-blur transition-colors';
 const clickableRowClass = `${rowClass} hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:hover:bg-wp-control-neutral-200/60!`;
 const warningRowClass =
   'border-wp-state-warn-100/30! bg-wp-state-warn-100/5! items-center rounded-xl! p-4! transition-colors';

@@ -1,7 +1,7 @@
 <template>
   <ListItem
     v-if="pipeline"
-    class="group border-wp-background-400/70! bg-wp-background-200/70! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/60! relative w-full overflow-hidden rounded-xl! p-0! transition-colors dark:border-white/10!"
+    class="group border-wp-background-400/70! bg-wp-background-200/60! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/70! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/70! relative w-full overflow-hidden rounded-xl! p-0! backdrop-blur transition-colors hover:shadow-[0_16px_36px_-26px_rgba(246,96,8,0.45)] dark:border-white/10!"
   >
     <div class="flex w-full min-w-0 items-center gap-3 px-4 py-3">
       <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1" :class="statusTone">
@@ -11,13 +11,23 @@
       <div class="min-w-0 flex-1">
         <div class="flex min-w-0 items-center gap-2">
           <span class="text-wp-text-alt-100 shrink-0 text-xs font-medium tabular-nums">{{ pipelineNumberLabel }}</span>
-          <img
-            v-if="pipeline.author_avatar && pipeline.event !== 'cron'"
-            class="hidden h-5 w-5 shrink-0 rounded-full object-cover sm:block"
-            :src="pipeline.author_avatar"
-            alt=""
-          />
-          <Icon v-else-if="pipeline.event === 'cron'" name="stopwatch" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
+          <template v-if="pipeline.event !== 'cron'">
+            <img
+              v-if="pipeline.author_avatar && !avatarFailed"
+              class="ring-wp-background-400/60 hidden h-5 w-5 shrink-0 rounded-full object-cover ring-1 sm:block dark:ring-white/10"
+              :src="pipeline.author_avatar"
+              alt=""
+              loading="lazy"
+              @error="avatarFailed = true"
+            />
+            <img
+              v-else
+              :src="logoMark"
+              class="hidden h-5 w-5 shrink-0 rounded-full object-cover sm:block"
+              alt="LynxCI"
+            />
+          </template>
+          <Icon v-else name="stopwatch" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
           <RenderMarkdown
             class="text-wp-text-100 min-w-0 truncate text-sm font-medium"
             :title="message"
@@ -62,9 +72,10 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, toRef } from 'vue';
+import { computed, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import logoMark from '~/assets/logo-mark.png';
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
 import ListItem from '~/components/atomic/ListItem.vue';
@@ -87,6 +98,14 @@ const pipeline = toRef(props, 'pipeline');
 const { since, duration, durationElapsed, message, shortMessage, prettyRef, created } = usePipeline(pipeline);
 const isRunning = computed(() => pipeline.value.status === 'running' || pipeline.value.status === 'started');
 const pipelineNumberLabel = computed(() => `#${pipeline.value.number}`);
+
+const avatarFailed = ref(false);
+watch(
+  () => pipeline.value.author_avatar,
+  () => {
+    avatarFailed.value = false;
+  },
+);
 
 const statusTone = computed(() => {
   switch (pipelineStatusColors[pipeline.value.status]) {

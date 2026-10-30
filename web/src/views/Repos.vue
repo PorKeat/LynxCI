@@ -30,7 +30,21 @@
       />
 
       <div class="relative flex flex-col gap-8">
-        <div v-if="repos.length > 0" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div v-if="loading" class="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-hidden="true">
+          <div
+            v-for="i in 3"
+            :key="i"
+            class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 animate-pulse rounded-xl border p-4 backdrop-blur dark:border-white/10"
+          >
+            <div class="flex items-center justify-between">
+              <span class="bg-wp-control-neutral-200/70 h-3 w-24 rounded-full dark:bg-white/10" />
+              <span class="bg-wp-control-neutral-200/70 h-2 w-2 rounded-full dark:bg-white/10" />
+            </div>
+            <div class="bg-wp-control-neutral-200/70 mt-3 h-7 w-12 rounded-full dark:bg-white/10" />
+          </div>
+        </div>
+
+        <div v-else-if="repos.length > 0" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div
             class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-4 backdrop-blur dark:border-white/10"
           >
@@ -69,8 +83,32 @@
         </div>
 
         <Transition name="fade" mode="out-in">
+          <div v-if="loading" class="grid grid-cols-1 gap-4 md:grid-cols-2" aria-hidden="true">
+            <div
+              v-for="i in 4"
+              :key="i"
+              class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 animate-pulse rounded-xl border p-4 backdrop-blur dark:border-white/10"
+            >
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="bg-wp-control-neutral-200/70 h-10 w-10 shrink-0 rounded-lg dark:bg-white/10" />
+                <div class="min-w-0 flex-1 space-y-2">
+                  <div class="bg-wp-control-neutral-200/70 h-4 w-2/3 rounded-full dark:bg-white/10" />
+                  <div class="bg-wp-control-neutral-200/70 h-3 w-1/3 rounded-full dark:bg-white/10" />
+                </div>
+                <span class="bg-wp-control-neutral-200/70 h-5 w-5 shrink-0 rounded-full dark:bg-white/10" />
+              </div>
+              <div
+                class="border-wp-background-400/60 mt-3 flex min-w-0 items-center gap-2 border-t pt-3 dark:border-white/5"
+              >
+                <span class="bg-wp-control-neutral-200/70 h-7 w-7 shrink-0 rounded-full dark:bg-white/10" />
+                <span class="bg-wp-control-neutral-200/70 h-3 flex-1 rounded-full dark:bg-white/10" />
+                <span class="bg-wp-control-neutral-200/70 h-3 w-12 shrink-0 rounded-full dark:bg-white/10" />
+              </div>
+            </div>
+          </div>
+
           <div
-            v-if="repos.length === 0 && search === ''"
+            v-else-if="repos.length === 0 && search === ''"
             class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 relative overflow-hidden rounded-2xl border p-8 text-center backdrop-blur md:p-14 dark:border-white/10"
           >
             <div
@@ -238,6 +276,7 @@ const attentionPipelines = computed(
 const reposLastAccess = computed(() => sortReposByLastAccess(repos.value || []).slice(0, 4));
 
 const search = ref('');
+const loading = ref(repos.value.length === 0);
 const { searchedRepos } = useRepoSearch(repos, search);
 const reposLastActivity = computed(() => sortReposByLastActivity(searchedRepos.value || []));
 
@@ -247,8 +286,13 @@ const { doSubmit: refreshRepositories, isLoading: isRefreshing } = useAsyncActio
 });
 
 onMounted(async () => {
-  const [forgeList] = await Promise.all([apiClient.getForges(), repoStore.loadRepos()]);
-  forges.value = forgeList ?? [];
+  loading.value = repos.value.length === 0;
+  try {
+    const [forgeList] = await Promise.all([apiClient.getForges(), repoStore.loadRepos()]);
+    forges.value = forgeList ?? [];
+  } finally {
+    loading.value = false;
+  }
 });
 
 const { t } = useI18n();

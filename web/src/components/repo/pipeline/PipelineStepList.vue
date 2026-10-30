@@ -1,12 +1,20 @@
 <template>
   <div class="text-wp-text-100 flex w-full flex-col gap-2 pb-2 md:w-3/12 md:max-w-md md:min-w-xs">
     <div
-      class="border-wp-background-400 dark:border-wp-background-100 bg-wp-background-200 flex shrink-0 flex-wrap justify-between gap-1 rounded-md border p-4"
+      class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex shrink-0 flex-wrap justify-between gap-1 rounded-xl border p-4 backdrop-blur dark:border-white/10"
     >
       <div class="flex shrink-0 items-center space-x-1">
         <div class="flex items-center">
           <Icon v-if="pipeline.event === 'cron'" name="stopwatch" />
-          <img v-else class="w-6 rounded-md" :src="pipeline.author_avatar" />
+          <img
+            v-else-if="pipeline.author_avatar && !avatarFailed"
+            class="h-6 w-6 rounded-md object-cover"
+            :src="pipeline.author_avatar"
+            alt=""
+            loading="lazy"
+            @error="avatarFailed = true"
+          />
+          <img v-else :src="logoMark" class="h-6 w-6 rounded-md object-cover" alt="LynxCI" />
         </div>
         <span>{{ pipeline.author }}</span>
       </div>
@@ -65,7 +73,7 @@
         <div
           v-for="workflow in pipeline.workflows"
           :key="workflow.id"
-          class="border-wp-background-400 dark:border-wp-background-100 bg-wp-background-200 rounded-md border p-2"
+          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-2 dark:border-white/10"
         >
           <div class="flex flex-col gap-2">
             <div v-if="workflow.environ" class="flex flex-wrap justify-end gap-x-1 gap-y-2 pt-1 pr-1 text-xs">
@@ -126,6 +134,7 @@
 <script lang="ts" setup>
 import { computed, nextTick, ref, toRef, useTemplateRef, watch } from 'vue';
 
+import logoMark from '~/assets/logo-mark.png';
 import Badge from '~/components/atomic/Badge.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import Panel from '~/components/layout/Panel.vue';
@@ -147,6 +156,14 @@ defineEmits<{
 const pipeline = toRef(props, 'pipeline');
 const selectedStepId = toRef(props, 'selectedStepId');
 const { prettyRef } = usePipeline(pipeline);
+
+const avatarFailed = ref(false);
+watch(
+  () => pipeline.value.author_avatar,
+  () => {
+    avatarFailed.value = false;
+  },
+);
 
 const workflowsCollapsed = ref<Record<PipelineStep['id'], boolean>>(
   pipeline.value.workflows && pipeline.value.workflows.length > 1

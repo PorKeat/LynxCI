@@ -2,7 +2,7 @@
   <router-link
     v-if="repo"
     :to="{ name: 'repo', params: { repoId: repo.id } }"
-    class="group border-wp-background-400/70 bg-wp-background-200/70 hover:border-int-wp-primary-400/50 hover:bg-wp-control-neutral-100/80 dark:bg-wp-background-200/60 dark:hover:bg-wp-control-neutral-200/80 relative flex cursor-pointer flex-col gap-3 overflow-hidden rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(246,96,8,0.55)] dark:border-white/10"
+    class="group border-wp-background-400/70 bg-wp-background-200/60 hover:border-int-wp-primary-400/40 hover:bg-wp-control-neutral-100/70 dark:bg-wp-background-200/50 dark:hover:bg-wp-control-neutral-200/70 relative flex cursor-pointer flex-col gap-3 overflow-hidden rounded-xl border p-4 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(246,96,8,0.55)] dark:border-white/10"
   >
     <div
       class="via-int-wp-primary-400/60 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"
