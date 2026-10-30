@@ -7,39 +7,10 @@
         <div
           class="bg-int-wp-primary-400/10 pointer-events-none absolute -top-20 left-1/3 h-48 w-72 rounded-full blur-3xl"
         />
-        <div class="relative flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
-          <div class="min-w-0 flex-1">
-            <div
-              class="text-wp-text-alt-100 flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase"
-            >
-              <Icon name="pulse" class="text-int-wp-primary-400 h-3.5 w-3.5" />
-              {{ $t('repo.cockpit.health') }}
-            </div>
-            <div class="mt-3 flex flex-wrap items-end gap-x-3 gap-y-1">
-              <span class="text-wp-text-100 text-4xl font-semibold tracking-tight tabular-nums">
-                {{ successRate === null ? $t('repo.cockpit.no_data') : `${successRate}%` }}
-              </span>
-              <div class="pb-1">
-                <div class="text-wp-text-100 text-xs font-medium">{{ $t('repo.cockpit.success_rate') }}</div>
-                <div class="text-wp-text-alt-100 mt-0.5 text-[11px]">
-                  {{ $t('repo.cockpit.success_rate_desc', { count: finishedRuns.length }) }}
-                </div>
-              </div>
-            </div>
-            <div
-              class="bg-wp-control-neutral-200/60 mt-4 h-1.5 w-full max-w-sm overflow-hidden rounded-full dark:bg-white/10"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              :aria-valuenow="successRate ?? 0"
-              :aria-label="$t('repo.cockpit.success_rate')"
-            >
-              <div
-                class="h-full rounded-full transition-[width] duration-500"
-                :class="successBarClass"
-                :style="{ width: `${successRate ?? 0}%` }"
-              />
-            </div>
+        <div class="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="text-wp-text-alt-100 flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase">
+            <Icon name="pulse" class="text-int-wp-primary-400 h-3.5 w-3.5" />
+            {{ $t('repo.cockpit.health') }}
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -57,6 +28,32 @@
               :text="$t('repo.cockpit.view_logs')"
               :to="lastPipelineRoute"
             />
+          </div>
+        </div>
+
+        <div class="relative mt-4 flex items-center gap-4 sm:gap-5">
+          <RepoHealthGauge
+            :rate="successRate"
+            :label="$t('repo.cockpit.success_rate')"
+            class="h-24 w-24 shrink-0 sm:h-28 sm:w-28"
+          />
+          <div class="min-w-0">
+            <div class="text-wp-text-100 text-sm font-medium">{{ $t('repo.cockpit.success_rate') }}</div>
+            <div class="text-wp-text-alt-100 mt-0.5 text-[11px]">
+              {{ $t('repo.cockpit.success_rate_desc', { count: finishedRuns.length }) }}
+            </div>
+            <div v-if="successRate !== null" class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]">
+              <span class="flex items-center gap-1.5">
+                <span class="bg-wp-state-ok-100 h-2 w-2 rounded-full" />
+                <span class="text-wp-text-100 font-medium">{{ passedRuns }}</span>
+                <span class="text-wp-text-alt-100">{{ $t('repo.cockpit.passed') }}</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="bg-wp-control-neutral-300/60 h-2 w-2 rounded-full dark:bg-white/15" />
+                <span class="text-wp-text-100 font-medium">{{ notPassedRuns }}</span>
+                <span class="text-wp-text-alt-100">{{ $t('repo.cockpit.not_passed') }}</span>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -118,6 +115,7 @@ import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
 import PipelineList from '~/components/repo/pipeline/PipelineList.vue';
+import RepoHealthGauge from '~/components/repo/RepoHealthGauge.vue';
 import RepoSparkline from '~/components/repo/RepoSparkline.vue';
 import { useDate } from '~/compositions/useDate';
 import { requiredInject } from '~/compositions/useInjectProvide';
@@ -142,25 +140,13 @@ const { since } = usePipeline(lastPipeline);
 
 const finishedStatuses = new Set<PipelineStatus>(['success', 'failure', 'error', 'killed', 'canceled', 'declined']);
 const finishedRuns = computed(() => runs.value.filter((pipeline) => finishedStatuses.has(pipeline.status)));
+const passedRuns = computed(() => finishedRuns.value.filter((pipeline) => pipeline.status === 'success').length);
+const notPassedRuns = computed(() => finishedRuns.value.length - passedRuns.value);
 const successRate = computed(() => {
   if (finishedRuns.value.length === 0) {
     return null;
   }
-  const successes = finishedRuns.value.filter((pipeline) => pipeline.status === 'success').length;
-  return Math.round((successes / finishedRuns.value.length) * 100);
-});
-
-const successBarClass = computed(() => {
-  if (successRate.value === null) {
-    return 'bg-wp-control-neutral-200/70';
-  }
-  if (successRate.value >= 80) {
-    return 'bg-wp-state-ok-100';
-  }
-  if (successRate.value >= 50) {
-    return 'bg-wp-state-warn-100';
-  }
-  return 'bg-wp-error-100';
+  return Math.round((passedRuns.value / finishedRuns.value.length) * 100);
 });
 
 const averageDuration = computed(() => {

@@ -189,6 +189,8 @@
       "health": "Build health",
       "success_rate": "success rate",
       "success_rate_desc": "{count} completed pipeline runs",
+      "passed": "passed",
+      "not_passed": "not passed",
       "average_duration": "Average duration",
       "total_runs": "Pipeline runs",
       "last_result": "Last result",
