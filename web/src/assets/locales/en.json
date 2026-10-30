@@ -250,6 +250,26 @@
     },
     "pipeline": {
       "tasks": "Tasks",
+      "steps_title": "Steps",
+      "workflows_title": "Workflows",
+      "step_count": "{count} steps",
+      "view_mode": {
+        "list": "List",
+        "flow": "Flow"
+      },
+      "flow": {
+        "start": "Start",
+        "done": "Done",
+        "empty": "There are no steps to visualize yet.",
+        "hint": "Select a step to open its logs."
+      },
+      "step_types": {
+        "clone": "Clone",
+        "commands": "Commands",
+        "plugin": "Plugin",
+        "service": "Service",
+        "cache": "Cache"
+      },
       "config": "Config",
       "files": "Changed files",
       "no_pipelines": "No pipelines have been started yet.",
@@ -263,6 +283,8 @@
       "no_logs": "No logs",
       "pipeline": "Pipeline #{pipelineId}",
       "log_title": "Step Logs",
+      "log_live": "Live",
+      "log_reconnecting": "Reconnecting…",
       "log_delete_confirm": "Do you really want to delete the step logs?",
       "log_delete_error": "An error occurred when deleting the step logs",
       "actions": {

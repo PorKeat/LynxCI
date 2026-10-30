@@ -1,110 +1,67 @@
 <template>
-  <div class="text-wp-text-100 flex w-full flex-col gap-2 pb-2 md:w-3/12 md:max-w-md md:min-w-xs">
+  <div class="text-wp-text-100 flex min-h-0 w-full grow flex-col gap-2 pb-2">
     <div
-      class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex shrink-0 flex-wrap justify-between gap-1 rounded-xl border p-4 backdrop-blur dark:border-white/10"
+      v-if="workflows.length > 0"
+      class="text-wp-text-alt-100 flex items-center justify-between gap-2 px-1 text-[11px] font-semibold tracking-wider uppercase"
     >
-      <div class="flex shrink-0 items-center space-x-1">
-        <div class="flex items-center">
-          <Icon v-if="pipeline.event === 'cron'" name="stopwatch" />
-          <img
-            v-else-if="pipeline.author_avatar && !avatarFailed"
-            class="h-6 w-6 rounded-md object-cover"
-            :src="pipeline.author_avatar"
-            alt=""
-            loading="lazy"
-            @error="avatarFailed = true"
-          />
-          <img v-else :src="logoMark" class="h-6 w-6 rounded-md object-cover" alt="LynxCI" />
-        </div>
-        <span>{{ pipeline.author }}</span>
-      </div>
-      <a
-        v-if="
-          // eslint-disable vue/html-indent
-          pipeline.event === 'pull_request' ||
-          pipeline.event === 'pull_request_closed' ||
-          pipeline.event === 'pull_request_metadata'
-          // eslint-enable vue/html-indent
-        "
-        class="text-wp-link-100 hover:text-wp-link-200 flex min-w-0 items-center space-x-1"
-        :href="pipeline.forge_url"
-      >
-        <Icon name="pull-request" />
-        <span class="truncate">{{ prettyRef }}</span>
-      </a>
-      <router-link
-        v-else-if="pipeline.event === 'push' || pipeline.event === 'manual' || pipeline.event === 'deployment'"
-        class="text-wp-link-100 hover:text-wp-link-200 flex min-w-0 items-center space-x-1"
-        :to="{ name: 'repo-branch', params: { branch: prettyRef } }"
-      >
-        <Icon v-if="pipeline.event === 'manual'" name="manual-pipeline" />
-        <Icon v-else-if="pipeline.event === 'push'" name="branch" />
-        <Icon v-else-if="pipeline.event === 'deployment'" name="deployment" />
-        <span class="truncate">{{ prettyRef }}</span>
-      </router-link>
-      <div v-else class="flex min-w-0 items-center space-x-1">
-        <Icon v-if="pipeline.event === 'tag' || pipeline.event === 'release'" name="tag" />
-
-        <span class="truncate">{{ prettyRef }}</span>
-      </div>
-      <div class="flex shrink-0 items-center">
-        <template v-if="pipeline.event === 'pull_request'">
-          <Icon name="commit" />
-          <span>{{ pipeline.commit.slice(0, 10) }}</span>
-        </template>
-        <a
-          v-else
-          class="text-wp-link-100 hover:text-wp-link-200 flex items-center"
-          :href="pipeline.forge_url"
-          target="_blank"
-        >
-          <Icon name="commit" />
-          <span>{{ pipeline.commit.slice(0, 10) }}</span>
-        </a>
-      </div>
+      <span>{{ singleWorkflow ? $t('repo.pipeline.steps_title') : $t('repo.pipeline.workflows_title') }}</span>
+      <span>{{ $t('repo.pipeline.step_count', { count: totalSteps }) }}</span>
     </div>
 
-    <Panel v-if="pipeline.workflows === undefined || pipeline.workflows.length === 0">
-      <span>{{ $t('repo.pipeline.no_pipeline_steps') }}</span>
-    </Panel>
+    <div
+      v-if="workflows.length === 0"
+      class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-4 text-sm backdrop-blur dark:border-white/10"
+    >
+      {{ $t('repo.pipeline.no_pipeline_steps') }}
+    </div>
 
     <div class="relative min-h-0 w-full grow">
-      <div class="absolute top-0 right-0 left-0 flex h-full flex-col gap-y-2 md:overflow-y-auto">
+      <div class="flex flex-col gap-y-2 md:absolute md:top-0 md:right-0 md:left-0 md:h-full md:overflow-y-auto">
         <div
-          v-for="workflow in pipeline.workflows"
+          v-for="workflow in workflows"
           :key="workflow.id"
-          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-2 dark:border-white/10"
+          class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex flex-col gap-1 rounded-xl border p-2 backdrop-blur dark:border-white/10"
         >
-          <div class="flex flex-col gap-2">
-            <div v-if="workflow.environ" class="flex flex-wrap justify-end gap-x-1 gap-y-2 pt-1 pr-1 text-xs">
-              <div v-for="(value, key) in workflow.environ" :key="key">
-                <Badge :label="key" :value="value" />
-              </div>
+          <div v-if="workflow.environ" class="flex flex-wrap justify-end gap-x-1 gap-y-2 px-1 pt-1 text-xs">
+            <div v-for="(value, key) in workflow.environ" :key="key">
+              <Badge :label="key" :value="value" />
             </div>
-            <button
-              v-if="!singleWorkflow"
-              type="button"
-              :title="workflow.name"
-              class="hover:bg-wp-control-neutral-200 flex cursor-pointer items-center gap-2 rounded-md px-1 py-2"
-              @click="workflowsCollapsed[workflow.id] = !workflowsCollapsed[workflow.id]"
-            >
-              <Icon
-                name="chevron-right"
-                class="h-6 min-w-6 transition-transform duration-150"
-                :class="{ 'rotate-90 transform': !workflowsCollapsed[workflow.id] }"
-              />
-              <PipelineStatusIcon :status="workflow.state" class="h-4! w-4!" />
-              <span class="truncate">{{ workflow.name }}</span>
+          </div>
+
+          <button
+            v-if="!singleWorkflow"
+            type="button"
+            :title="workflow.name"
+            class="hover:bg-wp-control-neutral-100 flex w-full cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1.5 text-left transition-colors dark:hover:bg-white/5"
+            @click="workflowsCollapsed[workflow.id] = !workflowsCollapsed[workflow.id]"
+          >
+            <Icon
+              name="chevron-right"
+              class="text-wp-text-alt-100 h-4 w-4 shrink-0 transition-transform duration-150"
+              :class="{ 'rotate-90 transform': !workflowsCollapsed[workflow.id] }"
+            />
+            <PipelineStatusIcon :status="workflow.state" class="h-4! w-4!" />
+            <span class="truncate text-sm font-medium">{{ workflow.name }}</span>
+            <span class="text-wp-text-alt-100 ml-auto flex items-center gap-2 text-[11px] tabular-nums">
+              <span>{{ workflowProgress(workflow) }}</span>
               <PipelineStepDuration
                 v-if="workflow.started !== workflow.finished"
                 :workflow="workflow"
-                class="pr-2px mr-1"
+                class="text-wp-text-alt-100 ml-0! text-xs!"
               />
-            </button>
+            </span>
+          </button>
+          <div v-else class="flex items-center gap-2 px-1.5 py-1">
+            <PipelineStatusIcon :status="workflow.state" class="h-4! w-4!" />
+            <span class="text-wp-text-alt-100 truncate text-xs font-medium">{{ workflow.name }}</span>
+            <span class="text-wp-text-alt-100 ml-auto text-[11px] tabular-nums">
+              {{ workflowProgress(workflow) }}
+            </span>
           </div>
+
           <div
             class="transition-height overflow-hidden duration-150"
-            :class="{ 'max-h-0': workflowsCollapsed[workflow.id], 'ml-[1.6rem]': !singleWorkflow }"
+            :class="{ 'max-h-0': workflowsCollapsed[workflow.id], 'ml-0': singleWorkflow, 'ml-5': !singleWorkflow }"
           >
             <button
               v-for="step in workflow.children"
@@ -113,16 +70,25 @@
               :data-step-id="step.pid"
               type="button"
               :title="step.name"
-              class="hover:bg-wp-control-neutral-200 flex w-full cursor-pointer items-center gap-2 rounded-md border-2 border-transparent p-2"
-              :class="{
-                'bg-wp-control-neutral-200': selectedStepId && selectedStepId === step.pid,
-                'mt-1': !singleWorkflow || step.pid !== workflow.children?.[0]?.pid,
-              }"
+              class="group/step flex w-full cursor-pointer items-center gap-2 rounded-lg border border-transparent p-2 text-left transition-colors"
+              :class="
+                selectedStepId === step.pid
+                  ? 'bg-int-wp-primary-400/10 ring-int-wp-primary-400/25 ring-1'
+                  : 'hover:bg-wp-control-neutral-100 dark:hover:bg-white/5'
+              "
               @click="$emit('update:selectedStepId', step.pid)"
             >
-              <PipelineStatusIcon :service="step.type === StepType.Service" :status="step.state" class="h-4! w-4!" />
-              <span class="truncate">{{ step.name }}</span>
-              <PipelineStepDuration :step="step" />
+              <PipelineStatusIcon
+                :service="step.type === StepType.Service"
+                :status="step.state"
+                class="h-4! w-4! shrink-0"
+              />
+              <span class="text-wp-text-100 min-w-0 flex-1 truncate text-sm">{{ step.name }}</span>
+              <span
+                v-if="step.state === 'running'"
+                class="bg-int-wp-primary-400 h-1.5 w-1.5 shrink-0 animate-pulse rounded-full"
+              />
+              <PipelineStepDuration :step="step" class="text-wp-text-alt-100 text-xs!" />
             </button>
           </div>
         </div>
@@ -134,15 +100,12 @@
 <script lang="ts" setup>
 import { computed, nextTick, ref, toRef, useTemplateRef, watch } from 'vue';
 
-import logoMark from '~/assets/logo-mark.png';
 import Badge from '~/components/atomic/Badge.vue';
 import Icon from '~/components/atomic/Icon.vue';
-import Panel from '~/components/layout/Panel.vue';
 import PipelineStatusIcon from '~/components/repo/pipeline/PipelineStatusIcon.vue';
 import PipelineStepDuration from '~/components/repo/pipeline/PipelineStepDuration.vue';
-import usePipeline from '~/compositions/usePipeline';
 import { StepType } from '~/lib/api/types';
-import type { Pipeline, PipelineStep } from '~/lib/api/types';
+import type { Pipeline, PipelineStatus, PipelineStep, PipelineWorkflow } from '~/lib/api/types';
 
 const props = defineProps<{
   pipeline: Pipeline;
@@ -155,19 +118,23 @@ defineEmits<{
 
 const pipeline = toRef(props, 'pipeline');
 const selectedStepId = toRef(props, 'selectedStepId');
-const { prettyRef } = usePipeline(pipeline);
-
-const avatarFailed = ref(false);
-watch(
-  () => pipeline.value.author_avatar,
-  () => {
-    avatarFailed.value = false;
-  },
+const workflows = computed(() => pipeline.value.workflows ?? []);
+const singleWorkflow = computed(() => workflows.value.length === 1);
+const totalSteps = computed(() =>
+  workflows.value.reduce((count, workflow) => count + (workflow.children?.length ?? 0), 0),
 );
 
+const finishedStates: Set<PipelineStatus> = new Set(['success', 'skipped', 'canceled', 'failure', 'error', 'killed']);
+
+function workflowProgress(workflow: PipelineWorkflow): string {
+  const steps = workflow.children ?? [];
+  const finished = steps.filter((step) => finishedStates.has(step.state)).length;
+  return `${finished}/${steps.length}`;
+}
+
 const workflowsCollapsed = ref<Record<PipelineStep['id'], boolean>>(
-  pipeline.value.workflows && pipeline.value.workflows.length > 1
-    ? (pipeline.value.workflows || []).reduce(
+  workflows.value.length > 1
+    ? workflows.value.reduce(
         (collapsed, workflow) => ({
           ...collapsed,
           [workflow.id]:
@@ -178,8 +145,6 @@ const workflowsCollapsed = ref<Record<PipelineStep['id'], boolean>>(
       )
     : {},
 );
-
-const singleWorkflow = computed(() => pipeline.value.workflows && pipeline.value.workflows.length === 1);
 
 const steps = useTemplateRef('steps');
 watch(selectedStepId, async (newSelectedStepId, oldSelectedStepId) => {

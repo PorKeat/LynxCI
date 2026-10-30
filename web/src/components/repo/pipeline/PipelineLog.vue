@@ -15,12 +15,36 @@
       @mouseleave="showActions = false"
     >
       <div
-        class="bg-wp-code-100 fixed top-0 left-0 flex w-full flex-row items-center px-4 py-2 md:relative md:top-auto md:left-auto"
+        class="bg-wp-code-100/95 fixed top-0 left-0 z-10 flex w-full flex-row items-center gap-2 px-4 py-2 backdrop-blur md:relative md:top-auto md:left-auto"
       >
-        <span class="text-wp-code-text-100 text-base font-bold">
-          <span class="md:display-unset hidden">{{ $t('repo.pipeline.log_title') }}</span>
-          <span class="md:hidden">{{ step?.name }}</span>
+        <span
+          class="bg-wp-background-100/10 text-wp-code-text-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+        >
+          <PipelineStatusIcon v-if="step" :status="step.state" class="[&_svg]:h-4 [&_svg]:w-4" />
+          <Icon v-else name="console" class="h-4 w-4" />
         </span>
+
+        <div class="min-w-0">
+          <div class="text-wp-code-text-100 flex min-w-0 items-center gap-2">
+            <span class="truncate text-sm font-semibold">{{ step?.name ?? $t('repo.pipeline.log_title') }}</span>
+            <span
+              v-if="isRunning && streamState === 'live'"
+              class="border-wp-state-ok-100/30 bg-wp-state-ok-100/10 text-wp-state-ok-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+            >
+              <span class="log-live-dot bg-wp-state-ok-100 h-1.5 w-1.5 rounded-full" />
+              {{ $t('repo.pipeline.log_live') }}
+            </span>
+            <span
+              v-else-if="streamState === 'reconnecting'"
+              class="border-wp-state-warn-100/30 bg-wp-state-warn-100/10 text-wp-state-warn-100 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+            >
+              {{ $t('repo.pipeline.log_reconnecting') }}
+            </span>
+          </div>
+          <div class="text-wp-code-text-alt-100 truncate text-[11px]">
+            {{ stepTypeLabel || $t('repo.pipeline.log_title') }}
+          </div>
+        </div>
 
         <div class="ml-auto flex flex-row items-center gap-x-2">
           <IconButton
@@ -80,14 +104,14 @@
           <div
             v-if="group.isActualCommand && group.command"
             class="sticky -top-4 z-10 col-span-3 grid cursor-pointer grid-cols-subgrid rounded-sm font-mono shadow-xs"
-            :class="[isSelected(group.command) ? 'bg-blue-900 dark:bg-blue-800' : 'bg-wp-code-100']"
+            :class="[group.command.number === selectedLineNumber ? 'bg-blue-900 dark:bg-blue-800' : 'bg-wp-code-100']"
             @click="toggleGroup(group.id)"
           >
             <a
               :id="`L${group.command.number}`"
               :href="`#L${group.command.number}`"
               class="text-wp-code-text-alt-100 pr-6 pl-2 text-right whitespace-nowrap select-none"
-              :class="{ underline: isSelected(group.command) }"
+              :class="{ underline: group.command.number === selectedLineNumber }"
               @click.stop
             >
               {{ group.command.number }}
@@ -113,7 +137,13 @@
           </div>
 
           <template v-if="!collapsedCommands.has(group.id)">
-            <div v-for="line in group.lines" :key="line.index" class="contents font-mono">
+            <!-- eslint-disable vue/valid-v-memo -->
+            <div
+              v-for="line in group.lines"
+              :key="line.index"
+              v-memo="[line, selectedLineNumber]"
+              class="log-row font-mono"
+            >
               <a
                 :id="`L${line.number}`"
                 :href="`#L${line.number}`"
@@ -121,8 +151,8 @@
                 :class="{
                   'bg-red-600/40 dark:bg-red-500/40': line.type === 'error',
                   'bg-yellow-600/40 dark:bg-yellow-500/40': line.type === 'warning',
-                  'bg-blue-600/30 dark:bg-blue-500/40': isSelected(line),
-                  underline: isSelected(line),
+                  'bg-blue-600/30 dark:bg-blue-500/40': line.number === selectedLineNumber,
+                  underline: line.number === selectedLineNumber,
                 }"
               >
                 {{ line.number }}
@@ -133,7 +163,7 @@
                 :class="{
                   'bg-red-600/40 dark:bg-red-500/40': line.type === 'error',
                   'bg-yellow-600/40 dark:bg-yellow-500/40': line.type === 'warning',
-                  'bg-blue-600/30 dark:bg-blue-500/40': isSelected(line),
+                  'bg-blue-600/30 dark:bg-blue-500/40': line.number === selectedLineNumber,
                 }"
                 v-html="line.text"
               />
@@ -143,12 +173,13 @@
                 :class="{
                   'bg-red-600/40 dark:bg-red-500/40': line.type === 'error',
                   'bg-yellow-600/40 dark:bg-yellow-500/40': line.type === 'warning',
-                  'bg-blue-600/30 dark:bg-blue-500/40': isSelected(line),
+                  'bg-blue-600/30 dark:bg-blue-500/40': line.number === selectedLineNumber,
                 }"
               >
                 {{ formatTime(line.time) }}
               </span>
             </div>
+            <!-- eslint-enable vue/valid-v-memo -->
           </template>
         </div>
       </div>
@@ -157,7 +188,10 @@
         <span v-if="step?.state === 'canceled'">{{ $t('repo.pipeline.actions.canceled') }}</span>
         <span v-else-if="step?.state === 'skipped'">{{ $t('repo.pipeline.actions.skipped') }}</span>
         <span v-else-if="!step?.started">{{ $t('repo.pipeline.step_not_started') }}</span>
-        <div v-else-if="!loadedLogs">{{ $t('repo.pipeline.loading') }}</div>
+        <div v-else-if="!loadedLogs" class="flex items-center gap-2">
+          <Icon name="spinner" class="h-5 w-5 animate-spin" />
+          {{ $t('repo.pipeline.loading') }}
+        </div>
         <div v-else-if="log?.length === 0">{{ $t('repo.pipeline.no_logs') }}</div>
       </div>
 
@@ -191,6 +225,7 @@ import useConfig from '~/compositions/useConfig';
 import { requiredInject } from '~/compositions/useInjectProvide';
 import useNotifications from '~/compositions/useNotifications';
 import useUserConfig from '~/compositions/useUserConfig';
+import { StepType } from '~/lib/api/types';
 import type { Pipeline, PipelineStep, PipelineWorkflow } from '~/lib/api/types';
 import { debounce } from '~/lib/utils';
 
@@ -256,6 +291,23 @@ const logBuffer = ref<LogLine[]>([]);
 
 const maxLineCount = config.maxPipelineLogLineCount; // TODO(2653): implement lazy-loading support
 const hasPushPermission = computed(() => repoPermissions?.value?.push);
+const streamState = ref<'live' | 'reconnecting'>('live');
+const isRunning = computed(() => step.value?.state === 'running' || step.value?.state === 'pending');
+const selectedLineNumber = computed(() => {
+  if (!route.hash.startsWith('#L')) {
+    return -1;
+  }
+  const value = Number.parseInt(route.hash.substring(2), 10);
+  return Number.isNaN(value) ? -1 : value;
+});
+const typeLabels: Record<string, string> = {
+  [StepType.Clone]: i18n.t('repo.pipeline.step_types.clone'),
+  [StepType.Commands]: i18n.t('repo.pipeline.step_types.commands'),
+  [StepType.Plugin]: i18n.t('repo.pipeline.step_types.plugin'),
+  [StepType.Service]: i18n.t('repo.pipeline.step_types.service'),
+  [StepType.Cache]: i18n.t('repo.pipeline.step_types.cache'),
+};
+const stepTypeLabel = computed(() => (step.value?.type ? (typeLabels[step.value.type] ?? '') : ''));
 
 const collapsedCommands = ref(new Set<number>());
 
@@ -310,10 +362,6 @@ function isScrolledToBottom(): boolean {
   }
   // we use 5 as threshold
   return consoleElement.value.scrollHeight - consoleElement.value.scrollTop - consoleElement.value.clientHeight < 5;
-}
-
-function isSelected(line: LogLine): boolean {
-  return route.hash === `#L${line.number}`;
 }
 
 function formatTime(time?: number): string {
@@ -373,37 +421,45 @@ function scrollDown() {
 }
 
 const flushLogs = debounce((scroll: boolean) => {
-  let buffer = logBuffer.value.slice(-maxLineCount);
+  const incoming = logBuffer.value;
   logBuffer.value = [];
 
-  if (buffer.length === 0) {
-    if (!log.value) {
-      log.value = [];
-    }
+  if (!log.value) {
+    log.value = [];
+  }
+
+  if (incoming.length === 0) {
     return;
   }
 
-  // append old logs lines
-  if (buffer.length < maxLineCount && log.value) {
-    buffer = [...log.value.slice(-(maxLineCount - buffer.length)), ...buffer];
+  const existing = log.value;
+  const seen = new Set(existing.map((line) => line.index));
+  const fresh = incoming.filter((line) => !seen.has(line.index));
+
+  if (fresh.length === 0) {
+    return;
   }
 
-  // deduplicate repeating times
-  buffer = buffer.reduce(
-    (acc, line) => ({
-      lastTime: line.time ?? 0,
-      lines: [
-        ...acc.lines,
-        {
-          ...line,
-          time: acc.lastTime === line.time ? undefined : line.time,
-        },
-      ],
-    }),
-    { lastTime: -1, lines: [] as LogLine[] },
-  ).lines;
+  let lastTime = -1;
+  for (let index = existing.length - 1; index >= 0; index -= 1) {
+    const previous = existing[index];
+    if (previous && previous.time !== undefined) {
+      lastTime = previous.time;
+      break;
+    }
+  }
 
-  log.value = buffer;
+  const normalized = fresh.map((line) => {
+    const time = line.time === lastTime ? undefined : line.time;
+    lastTime = line.time ?? lastTime;
+    return time === line.time ? line : { ...line, time };
+  });
+
+  let next = [...existing, ...normalized];
+  if (next.length > maxLineCount) {
+    next = next.slice(-maxLineCount);
+  }
+  log.value = next;
 
   if (route.hash.length > 0) {
     nextTick(() => document.getElementById(route.hash.substring(1))?.scrollIntoView());
@@ -412,33 +468,81 @@ const flushLogs = debounce((scroll: boolean) => {
   }
 }, 500);
 
-async function loadLogs() {
-  if (loadedStepSlug.value === stepSlug.value) {
+async function fetchLogs(expectedSlug = stepSlug.value) {
+  if (!repo?.value || !pipeline.value || !step.value) {
     return;
   }
 
+  const logs = await apiClient.getLogs(repo.value.id, pipeline.value.number, step.value.id);
+  if (expectedSlug !== stepSlug.value) {
+    return;
+  }
+
+  logs?.forEach((line) => writeLog({ index: line.line, text: line.data, time: line.time }));
+  flushLogs(false);
+}
+
+function openLogStream() {
+  if (!repo?.value || !pipeline.value || !step.value) {
+    return;
+  }
+
+  stream.value?.close();
+  streamState.value = 'live';
+  let opened = false;
+  const events = apiClient.streamLogs(repo.value.id, pipeline.value.number, step.value.id, (line) => {
+    writeLog({ index: line.line, text: line.data, time: line.time });
+    flushLogs(true);
+  });
+  stream.value = events;
+
+  events.addEventListener('open', () => {
+    if (opened) {
+      // EventSource reconnects on its own; pull anything missed while offline.
+      void fetchLogs();
+    }
+    opened = true;
+    streamState.value = 'live';
+  });
+  events.addEventListener('error', () => {
+    streamState.value = 'reconnecting';
+  });
+}
+
+async function loadLogs(force = false) {
+  if (!force && loadedStepSlug.value === stepSlug.value) {
+    return;
+  }
+
+  const slug = stepSlug.value;
   log.value = undefined;
   logBuffer.value = [];
   ansiUp.value = new AnsiUp();
   ansiUp.value.use_classes = true;
-
   stream.value?.close();
+  stream.value = undefined;
+  streamState.value = 'live';
 
   if (!hasLogs.value || !step.value) {
     return;
   }
 
-  if (step.value.state !== 'running' && step.value.state !== 'pending') {
-    loadedStepSlug.value = stepSlug.value;
-    const logs = await apiClient.getLogs(repo.value.id, pipeline.value.number, step.value.id);
-    logs?.forEach((line) => writeLog({ index: line.line, text: line.data, time: line.time }));
-    flushLogs(false);
-  } else {
-    loadedStepSlug.value = stepSlug.value;
-    stream.value = apiClient.streamLogs(repo.value.id, pipeline.value.number, step.value.id, (line) => {
-      writeLog({ index: line.line, text: line.data, time: line.time });
-      flushLogs(true);
-    });
+  loadedStepSlug.value = slug;
+
+  try {
+    await fetchLogs(slug);
+  } catch {
+    if (slug === stepSlug.value) {
+      log.value = [];
+    }
+  }
+
+  if (slug !== stepSlug.value) {
+    return;
+  }
+
+  if (isRunning.value) {
+    openLogStream();
   }
 }
 
@@ -504,7 +608,7 @@ watch(step, async (newStep, oldStep) => {
     }
 
     if (oldStep?.state !== newStep?.state) {
-      await loadLogs();
+      await loadLogs(true);
     }
   }
 });
@@ -544,3 +648,42 @@ watch(
   { immediate: true },
 );
 </script>
+
+<style scoped>
+.log-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: min-content minmax(0, 1fr) min-content;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1.5rem;
+}
+
+@supports (grid-template-columns: subgrid) {
+  .log-row {
+    grid-template-columns: subgrid;
+  }
+}
+
+.log-live-dot {
+  animation: log-live 1.6s ease-in-out infinite;
+}
+
+@keyframes log-live {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-live-dot {
+    animation: none;
+  }
+}
+</style>

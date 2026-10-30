@@ -1,11 +1,108 @@
 <template>
-  <Container full-width class="md:min-h-xs flex grow-0 flex-col md:grow md:px-4">
+  <Container full-width class="md:min-h-xs flex grow-0 flex-col gap-4 md:grow md:px-4">
+    <div
+      class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 flex flex-col gap-3 rounded-2xl border p-3 backdrop-blur sm:p-4 dark:border-white/10"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="border-wp-background-400/70 bg-wp-background-100/70 dark:bg-wp-background-200/60 inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium dark:border-white/10"
+        >
+          <span class="h-1.5 w-1.5 rounded-full" :class="statusDotClass" />
+          {{ statusLabel }}
+        </span>
+        <span class="text-wp-text-100 text-sm font-semibold">
+          {{ $t('repo.pipeline.pipeline', { pipelineId: pipeline!.number }) }}
+        </span>
+
+        <div
+          v-if="pipeline!.status !== 'blocked'"
+          class="border-wp-background-400/70 bg-wp-background-100/60 dark:bg-wp-background-200/60 ml-auto flex w-full items-center gap-1 rounded-xl border p-1 sm:w-auto dark:border-white/10"
+        >
+          <button
+            type="button"
+            class="view-tab"
+            :class="{ 'view-tab-active': viewMode === 'list' }"
+            :aria-pressed="viewMode === 'list'"
+            @click="viewMode = 'list'"
+          >
+            <Icon name="list" class="h-4 w-4" />
+            <span>{{ $t('repo.pipeline.view_mode.list') }}</span>
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            :class="{ 'view-tab-active': viewMode === 'graph' }"
+            :aria-pressed="viewMode === 'graph'"
+            @click="viewMode = 'graph'"
+          >
+            <Icon name="agent" class="h-4 w-4" />
+            <span>{{ $t('repo.pipeline.view_mode.flow') }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-wp-text-alt-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <span class="inline-flex min-w-0 items-center gap-1">
+          <Icon name="branch" class="h-3.5 w-3.5 shrink-0" />
+          <span class="text-wp-text-100 truncate font-medium">{{ prettyRef }}</span>
+        </span>
+        <a
+          :href="pipeline!.forge_url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-wp-text-100 inline-flex items-center gap-1 transition-colors"
+        >
+          <Icon name="commit" class="h-3.5 w-3.5 shrink-0" />
+          <span class="font-mono">{{ pipeline!.commit.slice(0, 10) }}</span>
+        </a>
+        <span class="inline-flex min-w-0 items-center gap-1.5">
+          <img
+            v-if="pipeline!.author_avatar && !avatarFailed"
+            :src="pipeline!.author_avatar"
+            alt=""
+            class="ring-wp-background-400/60 h-5 w-5 shrink-0 rounded-full object-cover ring-1 dark:ring-white/10"
+            loading="lazy"
+            @error="avatarFailed = true"
+          />
+          <img v-else :src="logoMark" alt="LynxCI" class="h-5 w-5 shrink-0 rounded-full object-cover" />
+          <span class="text-wp-text-100 truncate">{{ pipeline!.author }}</span>
+        </span>
+        <span
+          :title="
+            durationElapsed && durationElapsed > 0
+              ? $t('repo.pipeline.duration', { duration: durationAsNumber(durationElapsed) })
+              : ''
+          "
+          class="inline-flex items-center gap-1"
+        >
+          <Icon name="duration" class="h-3.5 w-3.5 shrink-0" />
+          <span>{{ duration }}</span>
+        </span>
+        <span :title="$t('repo.pipeline.created', { created: created ?? '' })" class="inline-flex items-center gap-1">
+          <Icon name="since" class="h-3.5 w-3.5 shrink-0" />
+          <span>{{ since }}</span>
+        </span>
+      </div>
+    </div>
+
     <div class="flex min-h-0 w-full grow flex-wrap-reverse md:flex-nowrap md:gap-4">
-      <PipelineStepList
-        v-model:selected-step-id="selectedStepId"
-        :class="{ 'hidden md:flex': pipeline!.status === 'blocked' }"
-        :pipeline="pipeline!"
-      />
+      <div
+        class="flex min-h-0 w-full flex-col pb-2"
+        :class="viewMode === 'graph' ? 'md:w-8/12' : 'md:w-3/12 md:max-w-md md:min-w-xs'"
+      >
+        <PipelineStepList
+          v-if="viewMode === 'list'"
+          v-model:selected-step-id="selectedStepId"
+          :class="{ 'hidden md:flex': pipeline!.status === 'blocked' }"
+          :pipeline="pipeline!"
+        />
+        <PipelineGraph
+          v-else
+          v-model:selected-step-id="selectedStepId"
+          :class="{ 'hidden md:flex': pipeline!.status === 'blocked' }"
+          :pipeline="pipeline!"
+        />
+      </div>
 
       <div class="relative flex grow basis-full items-start justify-center md:basis-auto">
         <div v-if="showErrorPanel" class="mb-4 w-full md:mb-auto">
@@ -57,22 +154,28 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, toRef } from 'vue';
+import { useStorage } from '@vueuse/core';
+import { computed, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
+import logoMark from '~/assets/logo-mark.png';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import Container from '~/components/layout/Container.vue';
 import Panel from '~/components/layout/Panel.vue';
+import PipelineGraph from '~/components/repo/pipeline/PipelineGraph.vue';
+import { pipelineStatusColors } from '~/components/repo/pipeline/pipeline-status';
 import PipelineLog from '~/components/repo/pipeline/PipelineLog.vue';
 import PipelineStepList from '~/components/repo/pipeline/PipelineStepList.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
+import { useDate } from '~/compositions/useDate';
 import { requiredInject } from '~/compositions/useInjectProvide';
 import useNotifications from '~/compositions/useNotifications';
+import usePipeline from '~/compositions/usePipeline';
 import { useWPTitle } from '~/compositions/useWPTitle';
-import type { PipelineStep } from '~/lib/api/types';
+import type { PipelineStatus, PipelineStep } from '~/lib/api/types';
 import { anyStepStarted, pipelineHasErrorsToShow, pipelineHasNonWarningErrors } from '~/lib/pipeline';
 
 const props = defineProps<{
@@ -142,6 +245,47 @@ const selectedStepId = computed({
   },
 });
 
+const viewMode = useStorage<'list' | 'graph'>('lynx-ci:pipeline-view', 'list');
+const avatarFailed = ref(false);
+watch(
+  () => pipeline.value?.author_avatar,
+  () => {
+    avatarFailed.value = false;
+  },
+);
+
+const { prettyRef, duration, since, created, durationElapsed } = usePipeline(pipeline);
+const { durationAsNumber } = useDate();
+
+const statusLabels: Record<PipelineStatus, string> = {
+  blocked: i18n.t('repo.pipeline.status.blocked'),
+  declined: i18n.t('repo.pipeline.status.declined'),
+  error: i18n.t('repo.pipeline.status.error'),
+  failure: i18n.t('repo.pipeline.status.failure'),
+  killed: i18n.t('repo.pipeline.status.killed'),
+  pending: i18n.t('repo.pipeline.status.pending'),
+  running: i18n.t('repo.pipeline.status.running'),
+  skipped: i18n.t('repo.pipeline.status.skipped'),
+  canceled: i18n.t('repo.pipeline.status.canceled'),
+  started: i18n.t('repo.pipeline.status.started'),
+  success: i18n.t('repo.pipeline.status.success'),
+};
+const statusLabel = computed(() => statusLabels[pipeline.value.status]);
+const statusDotClass = computed(() => {
+  switch (pipelineStatusColors[pipeline.value.status]) {
+    case 'red':
+      return 'bg-wp-error-100';
+    case 'green':
+      return 'bg-wp-state-ok-100';
+    case 'blue':
+      return 'bg-wp-state-info-100';
+    case 'orange':
+      return 'bg-wp-state-warn-100';
+    default:
+      return 'bg-wp-state-neutral-100';
+  }
+});
+
 const { doSubmit: approvePipeline, isLoading: isApprovingPipeline } = useAsyncAction(async () => {
   await apiClient.approvePipeline(repo.value.id, `${pipeline.value.number}`);
   notifications.notify({ title: i18n.t('repo.pipeline.protected.approve_success'), type: 'success' });
@@ -160,3 +304,15 @@ useWPTitle(
   ]),
 );
 </script>
+
+<style scoped>
+@reference '~/tailwind.css';
+
+.view-tab {
+  @apply text-wp-text-alt-100 hover:text-wp-text-100 inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors sm:flex-none;
+}
+
+.view-tab-active {
+  @apply bg-int-wp-primary-400 text-white shadow-[0_6px_18px_-10px_rgba(246,96,8,0.9)] hover:text-white;
+}
+</style>

@@ -14,7 +14,7 @@ const closeStream = vi.fn();
 let streamLine: ((line: ApiLog) => void) | undefined;
 const streamLogs = vi.fn((_repo: number, _pipeline: number, _step: number, onLine: (line: ApiLog) => void) => {
   streamLine = onLine;
-  return { close: closeStream };
+  return { close: closeStream, addEventListener: vi.fn() };
 });
 
 vi.mock('vue-router', () => ({
@@ -350,8 +350,8 @@ describe('pipelineLog', () => {
     it('preserves a running group collapse state when output and a new group stream in', async () => {
       useUserConfig().setUserConfig('collapseLogGroupsByDefault', true);
       const wrapper = await loadLog([], true);
+      expect(getLogs).toHaveBeenCalledWith(1, 1, 7);
       expect(streamLogs).toHaveBeenCalledWith(1, 1, 7, expect.any(Function));
-      expect(getLogs).not.toHaveBeenCalled();
       expect(streamLine).toBeDefined();
       for (const line of apiLogs(['Preparing', '▶  Build', 'first output'])) {
         streamLine?.(line);
