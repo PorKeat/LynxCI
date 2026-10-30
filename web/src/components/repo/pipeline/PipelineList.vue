@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-4">
+  <div class="space-y-3">
     <PipelineItem
       v-for="pipeline in pipelines"
       :key="pipeline.id"

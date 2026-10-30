@@ -1,19 +1,23 @@
 <template>
   <Scaffold v-if="repo && repoPermissions && route.meta.repoHeader" enable-tabs>
     <template #title>
-      <span class="flex">
-        <router-link :to="{ name: 'org', params: { orgId: repo.org_id } }" class="hover:underline">{{
-          repo.owner
-          /* eslint-disable-next-line @intlify/vue-i18n/no-raw-text */
-        }}</router-link>
-        &nbsp;/
-        {{ repo.name }}
+      <span class="flex min-w-0 items-center gap-1.5">
+        <router-link
+          :to="{ name: 'org', params: { orgId: repo.org_id } }"
+          class="text-wp-text-alt-100 hover:text-wp-text-100 truncate text-base font-normal transition-colors"
+          >{{ repo.owner }}</router-link>
+        <span class="text-wp-text-alt-100/60">{{ ownerSeparator }}</span>
+        <span class="text-wp-text-100 truncate text-base font-semibold">{{ repo.name }}</span>
       </span>
     </template>
     <template #headerActions>
-      <a v-if="badgeUrl" :href="badgeUrl" target="_blank">
-        <img :src="badgeUrl" />
-      </a>
+      <span
+        v-if="lastPipeline"
+        class="border-wp-background-400/70 bg-wp-background-200/60 text-wp-text-100 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium dark:border-white/10 dark:bg-white/5"
+      >
+        <span class="h-1.5 w-1.5 rounded-full" :class="statusDotClass" />
+        {{ lastPipelineStatusLabel }}
+      </span>
       <IconButton :href="repo.forge_url" :title="$t('repo.open_in_forge')" :icon="forgeIcon" class="forge h-8 w-8" />
       <IconButton
         v-if="repoPermissions.admin"
@@ -67,6 +71,7 @@ import type { IconNames } from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
 import Warning from '~/components/atomic/Warning.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';
+import { pipelineStatusColors } from '~/components/repo/pipeline/pipeline-status';
 import Tab from '~/components/layout/scaffold/Tab.vue';
 import useApiClient from '~/compositions/useApiClient';
 import useAuthentication from '~/compositions/useAuthentication';
@@ -75,7 +80,7 @@ import { useForgeStore } from '~/compositions/useForgeStore';
 import { provide } from '~/compositions/useInjectProvide';
 import useNotifications from '~/compositions/useNotifications';
 import useRepos from '~/compositions/useRepos';
-import type { Forge, Repo, RepoPermissions } from '~/lib/api/types';
+import type { Forge, PipelineStatus, Repo, RepoPermissions } from '~/lib/api/types';
 import { usePipelineStore } from '~/store/pipelines';
 import { useRepoStore } from '~/store/repos';
 
@@ -100,6 +105,36 @@ const { updateLastAccess } = useRepos();
 const repo = repoStore.getRepo(repositoryId);
 const repoPermissions = ref<RepoPermissions>();
 const pipelines = pipelineStore.getRepoPipelines(repositoryId);
+const lastPipeline = computed(() => pipelines.value?.[0]);
+const ownerSeparator = '/';
+const statusLabels: Record<PipelineStatus, string> = {
+  blocked: i18n.t('repo.pipeline.status.blocked'),
+  declined: i18n.t('repo.pipeline.status.declined'),
+  error: i18n.t('repo.pipeline.status.error'),
+  failure: i18n.t('repo.pipeline.status.failure'),
+  killed: i18n.t('repo.pipeline.status.killed'),
+  pending: i18n.t('repo.pipeline.status.pending'),
+  running: i18n.t('repo.pipeline.status.running'),
+  skipped: i18n.t('repo.pipeline.status.skipped'),
+  canceled: i18n.t('repo.pipeline.status.canceled'),
+  started: i18n.t('repo.pipeline.status.started'),
+  success: i18n.t('repo.pipeline.status.success'),
+};
+const lastPipelineStatusLabel = computed(() => (lastPipeline.value ? statusLabels[lastPipeline.value.status] : ''));
+const statusDotClass = computed(() => {
+  switch (pipelineStatusColors[lastPipeline.value?.status ?? 'skipped']) {
+    case 'red':
+      return 'bg-wp-error-100';
+    case 'green':
+      return 'bg-wp-state-ok-100';
+    case 'blue':
+      return 'bg-wp-state-info-100';
+    case 'orange':
+      return 'bg-wp-state-warn-100';
+    default:
+      return 'bg-wp-state-neutral-100';
+  }
+});
 provide('repo', repo as Ref<Repo>); // can't be undefined because of v-if in template
 provide('repo-permissions', repoPermissions as Ref<RepoPermissions>); // can't be undefined because of v-if in template
 provide('pipelines', pipelines);
@@ -149,6 +184,4 @@ const permSyncFailed = computed(() => {
   }
   return repoPermissions.value.synced + config.permSyncInterval < Date.now() / 1000;
 });
-
-const badgeUrl = computed(() => repo.value && `${config.rootPath}/api/badges/${repo.value.id}/status.svg`);
 </script>

@@ -1,80 +1,60 @@
 <template>
   <ListItem
     v-if="pipeline"
-    class="border-wp-background-400/70! bg-wp-background-200/70! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/60! relative w-full overflow-hidden rounded-xl! p-0! transition-colors dark:border-white/10!"
+    class="group border-wp-background-400/70! bg-wp-background-200/70! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/60! relative w-full overflow-hidden rounded-xl! p-0! transition-colors dark:border-white/10!"
   >
-    <div class="flex w-11 items-center">
-      <div
-        class="h-full w-3"
-        :class="{
-          'bg-wp-state-warn-100': pipeline.status === 'pending',
-          'bg-wp-error-100': pipelineStatusColors[pipeline.status] === 'red',
-          'bg-wp-state-neutral-100': pipelineStatusColors[pipeline.status] === 'gray',
-          'bg-wp-state-ok-100': pipelineStatusColors[pipeline.status] === 'green',
-          'bg-wp-state-info-100': pipelineStatusColors[pipeline.status] === 'blue',
-        }"
-      />
-      <div class="flex h-full w-6 flex-wrap items-center justify-between">
-        <PipelineStatusIcon class="mx-2 md:mx-3" :status="pipeline.status" />
-      </div>
-    </div>
+    <div class="flex w-full min-w-0 items-center gap-3 px-4 py-3" :class="{ 'pb-14!': isRunning }">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1" :class="statusTone">
+        <PipelineStatusIcon :status="pipeline.status" />
+      </span>
 
-    <div class="flex min-w-0 grow flex-wrap px-4 py-2 md:flex-nowrap" :class="{ 'pb-14!': isRunning }">
-      <div class="hidden shrink-0 items-center md:flex">
-        <Icon v-if="pipeline.event === 'cron'" name="stopwatch" class="text-wp-text-100" />
-        <img v-else class="w-6 rounded-md" :src="pipeline.author_avatar" />
-      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="text-wp-text-alt-100 shrink-0 text-xs font-medium tabular-nums">{{ pipelineNumberLabel }}</span>
+          <img
+            v-if="pipeline.author_avatar && pipeline.event !== 'cron'"
+            class="hidden h-5 w-5 shrink-0 rounded-full object-cover sm:block"
+            :src="pipeline.author_avatar"
+            alt=""
+          />
+          <Icon v-else-if="pipeline.event === 'cron'" name="stopwatch" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
+          <RenderMarkdown
+            class="text-wp-text-100 min-w-0 truncate text-sm font-medium"
+            :title="message"
+            :content="shortMessage"
+            inline
+          />
+        </div>
 
-      <div class="flex w-full min-w-0 items-center md:mx-4 md:w-auto">
-        <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-        <span class="md:display-unset text-wp-text-alt-100 hidden">#{{ pipeline.number }}</span>
-        <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-        <span class="md:display-unset text-wp-text-alt-100 mx-2 hidden">-</span>
-        <RenderMarkdown
-          class="text-wp-text-100 overflow-hidden text-ellipsis whitespace-nowrap underline md:no-underline"
-          :title="message"
-          :content="shortMessage"
-          inline
-        />
-      </div>
-
-      <div
-        class="text-wp-text-100 grid w-full shrink-0 grid-flow-col grid-cols-2 grid-rows-2 gap-x-4 gap-y-2 py-2 md:ml-auto md:w-96"
-      >
-        <div class="flex min-w-0 items-center space-x-2">
-          <span :title="pipelineEventTitle">
-            <Icon v-if="pipeline.event === 'pull_request'" name="pull-request" />
-            <Icon v-else-if="pipeline.event === 'pull_request_closed'" name="pull-request-closed" />
-            <Icon v-else-if="pipeline.event === 'pull_request_metadata'" name="pull-request-metadata" />
-            <Icon v-else-if="pipeline.event === 'deployment'" name="deployment" />
-            <Icon v-else-if="pipeline.event === 'tag' || pipeline.event === 'release'" name="tag" />
-            <Icon v-else-if="pipeline.event === 'cron'" name="branch" />
-            <Icon v-else-if="pipeline.event === 'manual'" name="manual-pipeline" />
-            <Icon v-else name="branch" />
+        <div class="text-wp-text-alt-100 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <span class="inline-flex min-w-0 items-center gap-1" :title="pipelineEventTitle">
+            <Icon :name="eventIcon" class="h-3.5 w-3.5 shrink-0" />
+            <span class="max-w-48 truncate">{{ prettyRef }}</span>
           </span>
-          <span class="truncate">{{ prettyRef }}</span>
-        </div>
-
-        <div class="flex min-w-0 items-center space-x-2">
-          <Icon name="commit" />
-          <span class="truncate">{{ pipeline.commit.slice(0, 10) }}</span>
-        </div>
-
-        <div
-          class="flex min-w-0 items-center space-x-2"
-          :title="
-            durationElapsed > 0 ? $t('repo.pipeline.duration', { duration: durationAsNumber(durationElapsed) }) : ''
-          "
-        >
-          <Icon name="duration" />
-          <span class="truncate">{{ duration }}</span>
-        </div>
-
-        <div class="flex min-w-0 items-center space-x-2" :title="$t('repo.pipeline.created', { created })">
-          <Icon name="since" />
-          <span class="truncate">{{ since }}</span>
+          <span class="inline-flex items-center gap-1">
+            <Icon name="commit" class="h-3.5 w-3.5" />
+            <span>{{ pipeline.commit.slice(0, 10) }}</span>
+          </span>
+          <span
+            class="inline-flex items-center gap-1"
+            :title="
+              durationElapsed > 0 ? $t('repo.pipeline.duration', { duration: durationAsNumber(durationElapsed) }) : ''
+            "
+          >
+            <Icon name="duration" class="h-3.5 w-3.5" />
+            <span>{{ duration }}</span>
+          </span>
+          <span class="inline-flex items-center gap-1" :title="$t('repo.pipeline.created', { created })">
+            <Icon name="since" class="h-3.5 w-3.5" />
+            <span>{{ since }}</span>
+          </span>
         </div>
       </div>
+
+      <Icon
+        name="chevron-right"
+        class="text-wp-text-alt-100 hidden h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 sm:block"
+      />
     </div>
 
     <LynxWalk v-if="isRunning" />
@@ -86,6 +66,7 @@ import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import Icon from '~/components/atomic/Icon.vue';
+import type { IconNames } from '~/components/atomic/Icon.vue';
 import ListItem from '~/components/atomic/ListItem.vue';
 import RenderMarkdown from '~/components/atomic/RenderMarkdown.vue';
 import { pipelineStatusColors } from '~/components/repo/pipeline/pipeline-status';
@@ -103,8 +84,46 @@ const { t } = useI18n();
 const { durationAsNumber } = useDate();
 
 const pipeline = toRef(props, 'pipeline');
-const isRunning = computed(() => pipeline.value.status === 'running' || pipeline.value.status === 'started');
 const { since, duration, durationElapsed, message, shortMessage, prettyRef, created } = usePipeline(pipeline);
+const isRunning = computed(() => pipeline.value.status === 'running' || pipeline.value.status === 'started');
+const pipelineNumberLabel = computed(() => `#${pipeline.value.number}`);
+
+const statusTone = computed(() => {
+  switch (pipelineStatusColors[pipeline.value.status]) {
+    case 'red':
+      return 'bg-wp-error-100/10 ring-wp-error-100/20';
+    case 'green':
+      return 'bg-wp-state-ok-100/10 ring-wp-state-ok-100/20';
+    case 'blue':
+      return 'bg-wp-state-info-100/10 ring-wp-state-info-100/20';
+    case 'orange':
+      return 'bg-wp-state-warn-100/10 ring-wp-state-warn-100/20';
+    default:
+      return 'bg-wp-state-neutral-100/10 ring-wp-state-neutral-100/20';
+  }
+});
+
+const eventIcon = computed<IconNames>(() => {
+  switch (pipeline.value.event) {
+    case 'pull_request':
+      return 'pull-request';
+    case 'pull_request_closed':
+      return 'pull-request-closed';
+    case 'pull_request_metadata':
+      return 'pull-request-metadata';
+    case 'deployment':
+      return 'deployment';
+    case 'tag':
+    case 'release':
+      return 'tag';
+    case 'cron':
+      return 'branch';
+    case 'manual':
+      return 'manual-pipeline';
+    default:
+      return 'branch';
+  }
+});
 
 const pipelineEventTitle = computed(() => {
   switch (pipeline.value.event) {
