@@ -97,6 +97,12 @@
     "branches": "Branches",
     "pull_requests": "Pull requests",
     "add": "Add repository",
+    "add_desc": "Choose a repository from your forge to enable it in LynxCI.",
+    "add_empty": {
+      "title": "No repositories found",
+      "desc": "Make sure your forge is configured and the repository exists."
+    },
+    "add_no_match": "No repositories match “{query}”",
     "user_none": "This organization/user has no projects yet",
     "not_allowed": "You are not allowed to access this repository",
     "perm_sync_failed": "Your permissions for this repository could not be synced with the forge. Your access is temporarily degraded to read-only.",
@@ -104,6 +110,7 @@
       "enable": "Enable",
       "enabled": "Already enabled",
       "disabled": "Disabled",
+      "summary": "{enabled} of {total} repositories enabled",
       "success": "Repository enabled",
       "new_forge_repo": "new repo on forge",
       "stale_wp_repo": "outdated LynxCI repo",
