@@ -13,6 +13,7 @@
   <SvgIcon v-else-if="name === 'back'" :path="mdiArrowLeft" size="1.3rem" />
   <SvgIcon v-else-if="name === 'github'" :path="mdiGithub" size="1.3rem" />
   <SvgIcon v-else-if="name === 'repo'" :path="mdiGit" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'search'" :path="mdiMagnify" size="1.3rem" />
   <SvgIcon v-else-if="name === 'settings'" :path="mdiCog" size="1.3rem" />
   <SvgIcon v-else-if="name === 'settings-outline'" :path="mdiCogOutline" size="1.3rem" />
   <SvgIcon v-else-if="name === 'trash'" :path="mdiTrashCanOutline" size="1.3rem" />
@@ -149,6 +150,7 @@ import {
   mdiInformationSlabCircleOutline,
   mdiLockOpenOutline,
   mdiLockOutline,
+  mdiMagnify,
   mdiMinusCircle,
   mdiPackageVariant,
   mdiPause,
@@ -196,6 +198,7 @@ export type IconNames =
   | 'back'
   | 'github'
   | 'repo'
+  | 'search'
   | 'settings'
   | 'settings-outline'
   | 'trash'
@@ -249,6 +252,7 @@ export type IconNames =
   | 'agent'
   | 'info'
   | 'repo'
+  | 'search'
   | 'user'
   | 'org'
   | 'cron'

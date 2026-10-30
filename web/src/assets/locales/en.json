@@ -5,6 +5,24 @@
   "repos": "Repos",
   "repositories": {
     "title": "Repositories",
+    "empty": {
+      "title": "No repositories yet",
+      "desc": "Add a repository from your forge to start building, testing, and deploying with LynxCI.",
+      "hint": "Works with GitHub, GitLab, Gitea, Forgejo, and Bitbucket."
+    },
+    "stats": {
+      "repositories": "Repositories",
+      "active": "Active pipelines",
+      "attention": "Needs attention"
+    },
+    "refresh": "Refresh",
+    "search": {
+      "no_results": "No repositories match “{query}”",
+      "desc": "Try a different search or clear the filter.",
+      "clear": "Clear search",
+      "results": "Search results",
+      "results_desc": "Repositories matching “{query}”"
+    },
     "all": {
       "title": "All repositories",
       "desc": "Repositories sorted by last pipeline creation"
@@ -78,7 +96,6 @@
     "branches": "Branches",
     "pull_requests": "Pull requests",
     "add": "Add repository",
-    "refresh": "Refresh repository list",
     "user_none": "This organization/user has no projects yet",
     "not_allowed": "You are not allowed to access this repository",
     "perm_sync_failed": "Your permissions for this repository could not be synced with the forge. Your access is temporarily degraded to read-only.",
@@ -615,7 +632,6 @@
       "desc": "Pipelines created by the listed users never require approval."
     }
   },
-  "no_search_results": "No results found",
   "forges": "Forges",
   "forges_desc": "Configure forges hosting repositories LynxCI should run for.",
   "add_forge": "Add forge",

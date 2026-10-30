@@ -20,14 +20,22 @@
               <slot name="title" />
             </h1>
           </div>
-          <TextField
+          <div
             v-if="searchBoxPresent"
-            class="order-3 h-9 w-full grow md:order-none md:w-auto"
-            :aria-label="$t('search')"
-            :placeholder="$t('search')"
-            :model-value="search"
-            @update:model-value="(value: string) => $emit('update:search', value)"
-          />
+            class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 focus-within:border-int-wp-primary-400/70 relative order-3 h-9 w-full grow rounded-xl border backdrop-blur-sm transition-colors md:order-none dark:border-white/10 dark:bg-white/5"
+          >
+            <Icon
+              name="search"
+              class="text-wp-text-alt-100 pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2"
+            />
+            <TextField
+              class="h-9 w-full !rounded-xl !border-transparent !bg-transparent !pr-3 !pl-9 focus-visible:!border-transparent"
+              :aria-label="$t('search')"
+              :placeholder="$t('search')"
+              :model-value="search"
+              @update:model-value="(value: string) => $emit('update:search', value)"
+            />
+          </div>
           <div
             v-if="$slots.headerActions"
             class="flex flex-wrap items-center gap-x-2 gap-y-2 md:flex-nowrap md:justify-end"
@@ -53,6 +61,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
 import TextField from '~/components/form/TextField.vue';
 import Container from '~/components/layout/Container.vue';
