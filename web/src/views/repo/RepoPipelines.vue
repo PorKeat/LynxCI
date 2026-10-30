@@ -7,23 +7,39 @@
         <div
           class="bg-int-wp-primary-400/10 pointer-events-none absolute -top-20 left-1/3 h-48 w-72 rounded-full blur-3xl"
         />
-        <div class="relative flex flex-wrap items-start justify-between gap-4">
-          <div>
+        <div class="relative flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+          <div class="min-w-0 flex-1">
             <div
               class="text-wp-text-alt-100 flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase"
             >
               <Icon name="pulse" class="text-int-wp-primary-400 h-3.5 w-3.5" />
               {{ $t('repo.cockpit.health') }}
             </div>
-            <div class="mt-2 flex items-end gap-2">
+            <div class="mt-3 flex flex-wrap items-end gap-x-3 gap-y-1">
               <span class="text-wp-text-100 text-4xl font-semibold tracking-tight tabular-nums">
                 {{ successRate === null ? $t('repo.cockpit.no_data') : `${successRate}%` }}
               </span>
-              <span class="text-wp-text-alt-100 pb-1 text-xs">{{ $t('repo.cockpit.success_rate') }}</span>
+              <div class="pb-1">
+                <div class="text-wp-text-100 text-xs font-medium">{{ $t('repo.cockpit.success_rate') }}</div>
+                <div class="text-wp-text-alt-100 mt-0.5 text-[11px]">
+                  {{ $t('repo.cockpit.success_rate_desc', { count: finishedRuns.length }) }}
+                </div>
+              </div>
             </div>
-            <p class="text-wp-text-alt-100 mt-1 text-xs">
-              {{ $t('repo.cockpit.success_rate_desc', { count: finishedRuns.length }) }}
-            </p>
+            <div
+              class="bg-wp-control-neutral-200/60 mt-4 h-1.5 w-full max-w-sm overflow-hidden rounded-full dark:bg-white/10"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              :aria-valuenow="successRate ?? 0"
+              :aria-label="$t('repo.cockpit.success_rate')"
+            >
+              <div
+                class="h-full rounded-full transition-[width] duration-500"
+                :class="successBarClass"
+                :style="{ width: `${successRate ?? 0}%` }"
+              />
+            </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -44,12 +60,17 @@
           </div>
         </div>
 
-        <div class="relative mt-5 flex items-end gap-4">
-          <RepoSparkline :pipelines="runs" class="min-w-0 flex-1" />
-          <div class="text-wp-text-alt-100 shrink-0 text-right text-[11px]">
-            <div>{{ $t('repo.cockpit.last_run') }}</div>
-            <div class="text-wp-text-100 mt-0.5 font-medium">{{ since ?? $t('repo.cockpit.no_runs') }}</div>
+        <div class="border-wp-background-400/50 relative mt-5 flex flex-col gap-2 border-t pt-4 dark:border-white/5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-wp-text-alt-100 text-[10px] font-semibold tracking-wider uppercase">
+              {{ $t('repo.cockpit.recent_runs') }}
+            </span>
+            <span class="text-wp-text-alt-100 flex items-center gap-1.5 text-[11px]">
+              {{ $t('repo.cockpit.last_run') }}
+              <span class="text-wp-text-100 font-medium">{{ since ?? $t('repo.cockpit.no_runs') }}</span>
+            </span>
           </div>
+          <RepoSparkline :pipelines="runs" />
         </div>
       </div>
 
@@ -127,6 +148,19 @@ const successRate = computed(() => {
   }
   const successes = finishedRuns.value.filter((pipeline) => pipeline.status === 'success').length;
   return Math.round((successes / finishedRuns.value.length) * 100);
+});
+
+const successBarClass = computed(() => {
+  if (successRate.value === null) {
+    return 'bg-wp-control-neutral-200/70';
+  }
+  if (successRate.value >= 80) {
+    return 'bg-wp-state-ok-100';
+  }
+  if (successRate.value >= 50) {
+    return 'bg-wp-state-warn-100';
+  }
+  return 'bg-wp-error-100';
 });
 
 const averageDuration = computed(() => {

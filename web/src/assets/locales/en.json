@@ -197,6 +197,7 @@
       "no_runs": "No runs yet",
       "no_data": "—",
       "recent_results": "Recent pipeline results",
+      "recent_runs": "Recent runs",
       "pipeline_history": "Pipeline history",
       "pipeline_history_desc": "Every run for this repository, newest first.",
       "pipeline_count": "{count} runs"

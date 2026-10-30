@@ -1,20 +1,19 @@
 <template>
   <div
     v-if="runs.length > 0"
-    class="flex h-12 items-end gap-1"
+    class="flex h-7 items-stretch gap-1.5"
     role="img"
     :aria-label="$t('repo.cockpit.recent_results')"
   >
     <span
       v-for="run in runs"
       :key="run.id"
-      class="min-w-[3px] flex-1 rounded-full transition-opacity hover:opacity-70"
+      class="min-w-[3px] flex-1 rounded-md ring-1 ring-black/5 transition-[filter,opacity] hover:brightness-110 dark:ring-white/10"
       :class="barClass(run.status)"
-      :style="{ height: `${barHeight(run)}%` }"
       :title="`#${run.number} · ${statusLabel(run.status)}`"
     />
   </div>
-  <div v-else class="text-wp-text-alt-100 flex h-12 items-center text-xs">
+  <div v-else class="text-wp-text-alt-100 flex h-7 items-center text-xs">
     {{ $t('repo.cockpit.no_runs') }}
   </div>
 </template>
@@ -50,26 +49,12 @@ const runs = computed(() =>
   [...props.pipelines]
     .slice(0, 20)
     .reverse()
-    .map((pipeline) => {
-      const start = pipeline.started || pipeline.created || 0;
-      const end = pipeline.finished || pipeline.updated || Date.now() / 1000;
-      return {
-        id: pipeline.id,
-        number: pipeline.number,
-        status: pipeline.status,
-        duration: Math.max(0, end - start),
-      };
-    }),
+    .map((pipeline) => ({
+      id: pipeline.id,
+      number: pipeline.number,
+      status: pipeline.status,
+    })),
 );
-
-const maxDuration = computed(() => Math.max(...runs.value.map((run) => run.duration), 1));
-
-function barHeight(run: { duration: number }) {
-  if (run.duration === 0) {
-    return 30;
-  }
-  return Math.max(25, Math.round((run.duration / maxDuration.value) * 100));
-}
 
 function statusLabel(status: PipelineStatus) {
   return statusLabels[status];
