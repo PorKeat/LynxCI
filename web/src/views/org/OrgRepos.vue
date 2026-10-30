@@ -16,8 +16,16 @@
     <div class="flex flex-col gap-4">
       <RepoItem v-for="repo in reposLastActivity" :key="repo.id" :repo="repo" />
     </div>
-    <div v-if="(reposLastActivity || []).length <= 0" class="text-center">
-      <span class="text-wp-text-100 m-auto">{{ $t('repo.user_none') }}</span>
+    <div
+      v-if="(reposLastActivity || []).length <= 0"
+      class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 flex flex-col items-center gap-2 rounded-xl border p-8 text-center dark:border-white/10"
+    >
+      <span
+        class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-10 w-10 items-center justify-center rounded-xl border dark:border-white/10 dark:bg-white/5"
+      >
+        <Icon name="repo" class="h-5 w-5" />
+      </span>
+      <p class="text-wp-text-alt-100 text-sm">{{ $t('repo.user_none') }}</p>
     </div>
   </Scaffold>
 </template>
@@ -27,6 +35,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import IconButton from '~/components/atomic/IconButton.vue';
+import Icon from '~/components/atomic/Icon.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';
 import RepoItem from '~/components/repo/RepoItem.vue';
 import { requiredInject } from '~/compositions/useInjectProvide';

@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
@@ -19,6 +19,7 @@ import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
 import useNotifications from '~/compositions/useNotifications';
+import { useWPTitle } from '~/compositions/useWPTitle';
 import type { Forge } from '~/lib/api/types';
 
 const apiClient = useApiClient();
@@ -27,6 +28,8 @@ const { t } = useI18n();
 const router = useRouter();
 
 const forge = ref<Partial<Forge>>({});
+
+useWPTitle(computed(() => [t('forges'), t('admin.settings.settings')]));
 
 const { doSubmit: saveForge, isLoading: isSaving } = useAsyncAction(async () => {
   if (!forge.value) {

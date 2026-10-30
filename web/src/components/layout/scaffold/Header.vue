@@ -1,7 +1,10 @@
 <template>
-  <header class="text-wp-text-100" :class="{ 'md:px-4': fullWidth }">
+  <header
+    class="text-wp-text-100 border-wp-background-400/60 bg-wp-background-100/85 dark:bg-wp-background-300/85 sticky top-0 z-20 border-b backdrop-blur-xl dark:border-white/5"
+    :class="{ 'md:px-4': fullWidth }"
+  >
     <Container :full-width="fullWidth" class="relative py-0!">
-      <div class="border-wp-background-400 dark:border-wp-background-100 border-b">
+      <div>
         <div class="flex w-full flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-10">
           <div
             class="flex min-h-10 content-start items-center"
@@ -16,20 +19,22 @@
               class="md:display-unset mr-2 hidden h-8 w-8 shrink-0 md:justify-between"
               @click="goBack"
             />
-            <h1 class="text-wp-text-100 flex min-w-0 items-center gap-x-2 text-xl">
+            <h1
+              class="text-wp-text-100 flex min-w-0 items-center gap-x-2 text-lg font-semibold tracking-tight md:text-xl"
+            >
               <slot name="title" />
             </h1>
           </div>
           <div
             v-if="searchBoxPresent"
-            class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 focus-within:border-int-wp-primary-400/70 relative order-3 h-9 w-full grow rounded-xl border backdrop-blur-sm transition-colors md:order-none dark:border-white/10 dark:bg-white/5"
+            class="border-wp-background-400/70 bg-wp-background-100/70 focus-within:border-int-wp-primary-400/70 relative order-3 h-9 w-full grow rounded-lg border backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/5"
           >
             <Icon
               name="search"
               class="text-wp-text-alt-100 pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2"
             />
             <TextField
-              class="h-9 w-full !rounded-xl !border-transparent !bg-transparent !pr-3 !pl-9 focus-visible:!border-transparent"
+              class="h-9 w-full rounded-lg! border-transparent! bg-transparent! pr-3! pl-9! focus-visible:border-transparent!"
               :aria-label="$t('search')"
               :placeholder="$t('search')"
               :model-value="search"
@@ -47,7 +52,7 @@
           </div>
         </div>
 
-        <div v-if="enableTabs" class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:py-0">
+        <div v-if="enableTabs" class="flex flex-col gap-3 py-2 md:flex-row md:items-center md:justify-between md:py-0">
           <Tabs class="order-2 md:order-none" />
           <div v-if="$slots.headerActions" class="flex flex-wrap content-start md:justify-end">
             <slot name="tabActions" />

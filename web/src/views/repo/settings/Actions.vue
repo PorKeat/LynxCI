@@ -1,42 +1,72 @@
 <template>
   <Settings :title="$t('repo.settings.actions.actions')">
-    <div class="flex flex-wrap items-center">
-      <Button
-        class="my-1 mr-4"
-        color="blue"
-        start-icon="heal"
-        :is-loading="isRepairingRepo"
-        :text="$t('repo.settings.actions.repair.repair')"
-        @click="repairRepo"
-      />
+    <div class="grid gap-3 md:grid-cols-3">
+      <div
+        class="border-wp-background-400/70 bg-wp-background-100/50 flex flex-col gap-4 rounded-xl border p-4 dark:border-white/10 dark:bg-white/5"
+      >
+        <span
+          class="bg-wp-state-info-100/10 text-wp-state-info-100 flex h-10 w-10 items-center justify-center rounded-xl"
+        >
+          <Icon name="heal" class="h-5 w-5" />
+        </span>
+        <h2 class="text-wp-text-100 text-sm font-semibold">{{ $t('repo.settings.actions.repair.repair') }}</h2>
+        <Button
+          class="mt-auto w-full"
+          color="glass"
+          start-icon="heal"
+          :is-loading="isRepairingRepo"
+          :text="$t('repo.settings.actions.repair.repair')"
+          @click="repairRepo"
+        />
+      </div>
 
-      <Button
-        v-if="isActive"
-        color="blue"
-        class="my-1 mr-4"
-        start-icon="turn-off"
-        :is-loading="isDeactivatingRepo"
-        :text="$t('repo.settings.actions.disable.disable')"
-        @click="deactivateRepo"
-      />
-      <Button
-        v-else
-        class="my-1 mr-4"
-        color="blue"
-        start-icon="turn-off"
-        :is-loading="isActivatingRepo"
-        :text="$t('repo.settings.actions.enable.enable')"
-        @click="activateRepo"
-      />
+      <div
+        class="border-wp-background-400/70 bg-wp-background-100/50 flex flex-col gap-4 rounded-xl border p-4 dark:border-white/10 dark:bg-white/5"
+      >
+        <span
+          class="bg-wp-state-warn-100/10 text-wp-state-warn-100 flex h-10 w-10 items-center justify-center rounded-xl"
+        >
+          <Icon name="turn-off" class="h-5 w-5" />
+        </span>
+        <h2 class="text-wp-text-100 text-sm font-semibold">
+          {{ isActive ? $t('repo.settings.actions.disable.disable') : $t('repo.settings.actions.enable.enable') }}
+        </h2>
+        <Button
+          v-if="isActive"
+          class="mt-auto w-full"
+          color="glass"
+          start-icon="turn-off"
+          :is-loading="isDeactivatingRepo"
+          :text="$t('repo.settings.actions.disable.disable')"
+          @click="deactivateRepo"
+        />
+        <Button
+          v-else
+          class="mt-auto w-full"
+          color="glass"
+          start-icon="turn-off"
+          :is-loading="isActivatingRepo"
+          :text="$t('repo.settings.actions.enable.enable')"
+          @click="activateRepo"
+        />
+      </div>
 
-      <Button
-        class="my-1 mr-4"
-        color="red"
-        start-icon="trash"
-        :is-loading="isDeletingRepo"
-        :text="$t('repo.settings.actions.delete.delete')"
-        @click="deleteRepo"
-      />
+      <div
+        class="border-wp-error-100/20 bg-wp-error-100/5 dark:bg-wp-error-100/5 flex flex-col gap-4 rounded-xl border p-4"
+      >
+        <span class="bg-wp-error-100/10 text-wp-error-100 flex h-10 w-10 items-center justify-center rounded-xl">
+          <Icon name="trash" class="h-5 w-5" />
+        </span>
+        <h2 class="text-wp-text-100 text-sm font-semibold">{{ $t('repo.settings.actions.delete.delete') }}</h2>
+        <Button
+          class="mt-auto w-full"
+          color="red"
+          start-icon="trash"
+          :is-loading="isDeletingRepo"
+          :text="$t('repo.settings.actions.delete.delete')"
+          @click="deleteRepo"
+        />
+      </div>
     </div>
   </Settings>
 </template>
@@ -47,6 +77,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
 import Button from '~/components/atomic/Button.vue';
+import Icon from '~/components/atomic/Icon.vue';
 import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';

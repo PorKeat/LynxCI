@@ -1,17 +1,21 @@
 <template>
-  <div v-for="option in options" :key="option.value" class="mb-2 flex items-center">
+  <div v-for="option in options" :key="option.value" class="mb-3 flex items-start gap-3">
     <input
       :id="`radio-${id}-${option.value}`"
       type="radio"
-      class="radio border-wp-control-neutral-300 disabled:border-wp-control-neutral-200 disabled:bg-wp-control-neutral-100 dark:disabled:bg-wp-control-neutral-200 checked:border-wp-control-ok-200 checked:bg-wp-control-ok-200 focus-visible:border-wp-control-neutral-400 checked:focus-visible:border-wp-control-ok-300 relative h-5 w-5 shrink-0 cursor-pointer rounded-full border"
+      class="radio border-wp-control-neutral-300/80 bg-wp-background-100/70 checked:border-int-wp-primary-400 checked:bg-int-wp-primary-400 focus-visible:ring-int-wp-primary-400/30 relative mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:bg-white/5"
       :value="option.value"
       :checked="innerValue?.includes(option.value)"
       :disabled="disabled || false"
       @click="innerValue = option.value"
     />
-    <div class="ml-4 flex flex-col">
-      <label class="text-wp-text-100 cursor-pointer" :for="`radio-${id}-${option.value}`">{{ option.text }}</label>
-      <span v-if="option.description" class="text-wp-text-alt-100 text-sm">{{ option.description }}</span>
+    <div class="flex min-w-0 flex-col">
+      <label class="text-wp-text-100 cursor-pointer text-sm font-medium" :for="`radio-${id}-${option.value}`">{{
+        option.text
+      }}</label>
+      <span v-if="option.description" class="text-wp-text-alt-100 text-xs leading-relaxed">{{
+        option.description
+      }}</span>
     </div>
   </div>
 </template>
@@ -46,8 +50,8 @@ const id = (Math.random() + 1).toString(36).substring(7);
 @reference '~/tailwind.css';
 
 .radio {
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1.125rem;
+  height: 1.125rem;
   appearance: none;
   outline: 0;
   cursor: pointer;
@@ -60,8 +64,8 @@ const id = (Math.random() + 1).toString(36).substring(7);
   display: block;
   top: 50%;
   left: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 50%;
   background: white;
   transform: translate(-50%, -50%);

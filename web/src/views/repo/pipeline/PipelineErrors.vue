@@ -1,72 +1,66 @@
 <template>
   <Panel>
-    <div class="flex flex-col gap-y-4">
+    <div class="flex flex-col gap-5">
       <!--  Runtime errors first: hard parse errors prevent any workflow from
             running, so the two never compete, and next to parse warnings the
             runtime error is the actual failure cause.  -->
-      <div v-if="runtimeErrorWorkflows.length > 0" class="flex flex-col gap-y-4">
-        <span class="text-lg font-bold">{{ $t('repo.pipeline.runtime_errors') }}</span>
+      <section v-if="runtimeErrorWorkflows.length > 0" class="flex flex-col gap-3">
+        <h2 class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
+          {{ $t('repo.pipeline.runtime_errors') }}
+        </h2>
         <div
           v-for="workflow in runtimeErrorWorkflows"
           :key="workflow.id"
-          class="grid grid-cols-[minmax(10rem,auto)_3fr]"
+          class="border-wp-error-100/20 bg-wp-error-100/5 rounded-xl border p-3"
         >
-          <span class="flex items-start gap-x-2">
-            <Icon name="alert" class="text-wp-error-100 my-1 shrink-0" />
+          <div class="text-wp-error-100 flex items-center gap-2 text-sm font-medium">
+            <Icon name="alert" class="h-4 w-4 shrink-0" />
             <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-            <span class="my-1">
-              <code>{{ workflow.name }}</code>
-            </span>
-          </span>
-          <pre class="code-box break-words whitespace-pre-wrap">{{ workflow.error }}</pre>
-        </div>
-      </div>
-
-      <div v-if="pipeline!.errors && pipeline!.errors.length > 0" class="flex flex-col gap-y-4">
-        <span class="text-lg font-bold">{{ $t('repo.pipeline.parse_errors') }}</span>
-        <template v-for="(error, _index) in pipeline!.errors" :key="_index">
-          <div>
-            <div class="grid grid-cols-[minmax(10rem,auto)_3fr]">
-              <span class="flex items-center gap-x-2">
-                <Icon
-                  name="alert"
-                  class="my-1 shrink-0"
-                  :class="{
-                    'text-wp-state-warn-100': error.is_warning,
-                    'text-wp-error-100': !error.is_warning,
-                  }"
-                />
-                <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-                <span>
-                  <code>{{ error.type }}</code>
-                </span>
-              </span>
-              <span
-                v-if="isLinterError(error) || isDeprecationError(error) || isBadHabitError(error)"
-                class="flex items-center gap-x-2 whitespace-nowrap"
-              >
-                <span>
-                  <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-                  <span v-if="error.data?.file" class="font-bold">{{ error.data?.file }}: </span>
-                  <span>{{ error.data?.field }}</span>
-                </span>
-                <DocsLink
-                  v-if="isDeprecationError(error) || isBadHabitError(error)"
-                  :topic="error.data?.field || ''"
-                  :url="error.data?.docs || ''"
-                />
-              </span>
-              <span v-else />
-            </div>
-            <div class="col-start-2 grid grid-cols-[minmax(10rem,auto)_4fr]">
-              <span />
-              <span>
-                <RenderMarkdown :content="error.message" />
-              </span>
-            </div>
+            <code>{{ workflow.name }}</code>
           </div>
-        </template>
-      </div>
+          <pre class="code-box mt-2 break-words whitespace-pre-wrap">{{ workflow.error }}</pre>
+        </div>
+      </section>
+
+      <section v-if="pipeline!.errors && pipeline!.errors.length > 0" class="flex flex-col gap-3">
+        <h2 class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
+          {{ $t('repo.pipeline.parse_errors') }}
+        </h2>
+        <div
+          v-for="(error, _index) in pipeline!.errors"
+          :key="_index"
+          class="border-wp-background-400/60 bg-wp-background-100/40 rounded-xl border p-3 dark:border-white/10 dark:bg-white/5"
+        >
+          <div class="flex flex-wrap items-center gap-2 text-sm font-medium">
+            <Icon
+              name="alert"
+              class="h-4 w-4 shrink-0"
+              :class="{
+                'text-wp-state-warn-100': error.is_warning,
+                'text-wp-error-100': !error.is_warning,
+              }"
+            />
+            <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
+            <code>{{ error.type }}</code>
+            <span
+              v-if="isLinterError(error) || isDeprecationError(error) || isBadHabitError(error)"
+              class="text-wp-text-alt-100 flex items-center gap-2"
+            >
+              <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
+              <span v-if="error.data?.file" class="font-medium">{{ error.data?.file }}:</span>
+              <span>{{ error.data?.field }}</span>
+              <DocsLink
+                v-if="isDeprecationError(error) || isBadHabitError(error)"
+                :topic="error.data?.field || ''"
+                :url="error.data?.docs || ''"
+              />
+            </span>
+          </div>
+          <div class="text-wp-text-100 mt-2 text-sm">
+            <RenderMarkdown :content="error.message" />
+          </div>
+        </div>
+      </section>
     </div>
   </Panel>
 </template>

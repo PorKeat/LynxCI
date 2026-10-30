@@ -2,7 +2,7 @@
   <Popup :open="open" @close="$emit('close')">
     <Panel v-if="!loading" class="bg-wp-background-100 dark:bg-wp-background-300">
       <form @submit.prevent="triggerDeployPipeline">
-        <span class="text-wp-text-100 text-xl">{{
+        <span class="text-wp-text-100 mb-4 block text-lg font-semibold tracking-tight">{{
           $t('repo.deploy_pipeline.title', { pipelineId: pipelineNumber })
         }}</span>
         <InputField v-slot="{ id }" :label="$t('repo.deploy_pipeline.enter_target')">

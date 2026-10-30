@@ -1,5 +1,5 @@
 <template>
-  <Settings :title="$t('admin.settings.agents.agents')" :description>
+  <Settings :title="$t('admin.settings.agents.agents')" :description="description">
     <template #headerActions>
       <Button
         v-if="selectedAgent"

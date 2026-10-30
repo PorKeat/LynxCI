@@ -25,15 +25,13 @@
     <div class="flex flex-col">
       <AdminQueueStats :stats="queueInfo?.stats" />
 
-      <div v-if="tasks.length > 0" class="flex flex-col">
-        <p class="mt-6 mb-2 text-xl">{{ $t('admin.settings.queue.tasks') }}</p>
-        <ListItem
-          v-for="task in tasks"
-          :key="task.id"
-          class="bg-wp-background-200! dark:bg-wp-background-200! mb-2 flex-col items-center gap-4"
-        >
+      <div v-if="tasks.length > 0" class="mt-6 flex flex-col gap-3">
+        <p class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
+          {{ $t('admin.settings.queue.tasks') }}
+        </p>
+        <ListItem v-for="task in tasks" :key="task.id" class="flex-col items-stretch gap-3">
           <div
-            class="border-wp-background-400 dark:border-wp-background-100 flex w-full items-center justify-between gap-2 border-b pb-2"
+            class="border-wp-background-400/60 flex w-full items-center justify-between gap-2 border-b pb-2.5 dark:border-white/5"
           >
             <div
               class="flex items-center gap-2"
@@ -76,7 +74,6 @@
                 v-if="task.pipeline_number"
                 icon="chevron-right"
                 :title="$t('repo.pipeline.view')"
-                class="h-8 w-8"
                 :to="{
                   name: 'repo-pipeline',
                   params: { repoId: task.repo_id, pipelineId: task.pipeline_number, stepId: task.pid },

@@ -1,5 +1,5 @@
 <template>
-  <router-link v-if="to" :to="to" :title="title" :aria-label="title" class="icon-button h-8 w-8">
+  <router-link v-if="to" :to="to" :title="title" :aria-label="title" class="icon-button">
     <slot>
       <Icon v-if="icon" :name="icon" />
     </slot>
@@ -21,7 +21,7 @@
     <slot>
       <Icon v-if="icon" :name="icon" />
     </slot>
-    <div v-if="isLoading" class="absolute top-0 right-0 bottom-0 left-0 flex items-center justify-center">
+    <div v-if="isLoading" class="absolute inset-0 flex items-center justify-center">
       <Icon name="spinner" class="animate-spin" />
     </div>
   </button>
@@ -47,7 +47,6 @@ defineProps<{
 @reference '~/tailwind.css';
 
 .icon-button {
-  @apply hover:bg-wp-control-neutral-100 dark:hover:bg-wp-control-neutral-300 relative flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md bg-transparent px-1 py-1 disabled:cursor-not-allowed disabled:opacity-50;
-  @apply in-[.border-wp-background-400]:hover:bg-wp-control-neutral-200;
+  @apply text-wp-text-alt-100 hover:bg-wp-control-neutral-100/80 hover:text-wp-text-100 focus-visible:ring-int-wp-primary-400/30 relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10;
 }
 </style>

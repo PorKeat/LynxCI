@@ -1,31 +1,35 @@
 <template>
   <Settings :title="$t('user.settings.cli_and_api.cli_and_api')" :description="$t('user.settings.cli_and_api.desc')">
     <InputField :label="$t('user.settings.cli_and_api.cli_usage')">
-      <template #headerActions>
-        <a :href="cliDownload" target="_blank" class="text-wp-link-100 hover:text-wp-link-200 ml-4">{{
-          $t('user.settings.cli_and_api.download_cli')
-        }}</a>
+      <template #titleActions>
+        <Button
+          class="ml-auto"
+          color="glass"
+          start-icon="download"
+          :text="$t('user.settings.cli_and_api.download_cli')"
+          :to="cliDownload"
+        />
       </template>
       <pre class="code-box">{{ usageWithCli }}</pre>
     </InputField>
 
     <InputField :label="$t('user.settings.cli_and_api.token')">
       <template #titleActions>
-        <Button class="ml-auto" :text="$t('user.settings.cli_and_api.reset_token')" @click="resetToken" />
+        <Button class="ml-auto" color="glass" :text="$t('user.settings.cli_and_api.reset_token')" @click="resetToken" />
       </template>
       <pre class="code-box">{{ token }}</pre>
     </InputField>
 
     <InputField :label="$t('user.settings.cli_and_api.api_usage')">
-      <template #headerActions>
-        <a
+      <template #titleActions>
+        <Button
           v-if="enableSwagger"
-          :href="`${address}/swagger/index.html`"
-          target="_blank"
-          class="text-wp-link-100 hover:text-wp-link-200 ml-4"
-        >
-          {{ $t('user.settings.cli_and_api.swagger_ui') }}
-        </a>
+          class="ml-auto"
+          color="glass"
+          start-icon="forge"
+          :text="$t('user.settings.cli_and_api.swagger_ui')"
+          :to="`${address}/swagger/index.html`"
+        />
       </template>
       <pre class="code-box">{{ usageWithCurl }}</pre>
     </InputField>

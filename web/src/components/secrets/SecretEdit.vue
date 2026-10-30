@@ -1,6 +1,6 @@
 <template>
   <div v-if="innerValue" class="space-y-4">
-    <form @submit.prevent="save">
+    <form class="max-w-2xl" @submit.prevent="save">
       <InputField v-slot="{ id }" :label="$t('secrets.name')">
         <TextField
           :id="id"

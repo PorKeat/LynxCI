@@ -1,19 +1,21 @@
 <template>
   <Panel>
-    <div class="border-wp-background-400 dark:border-wp-background-100 mb-4 flex flex-col justify-center border-b pb-4">
-      <div class="flex items-center justify-between">
-        <h1 class="text-wp-text-100 flex items-center gap-1 text-xl">
-          {{ title }}
-          <DocsLink v-if="docsUrl" :topic="title" :url="docsUrl" />
-        </h1>
-        <slot v-if="$slots.titleActions" name="titleActions" />
+    <div class="border-wp-background-400/60 mb-5 flex flex-col gap-3 border-b pb-4 dark:border-white/5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <h1 class="text-wp-text-100 flex items-center gap-2 text-lg font-semibold tracking-tight">
+            {{ title }}
+            <DocsLink v-if="docsUrl" :topic="title" :url="docsUrl" />
+          </h1>
+          <p v-if="description" class="text-wp-text-alt-100 max-w-3xl text-sm leading-relaxed">{{ description }}</p>
+        </div>
+        <div v-if="$slots.titleActions" class="flex shrink-0 items-center gap-2">
+          <slot name="titleActions" />
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p v-if="description" class="text-wp-text-alt-100 text-sm">{{ description }}</p>
-        <div v-if="$slots.headerActions">
-          <slot name="headerActions" />
-        </div>
+      <div v-if="$slots.headerActions" class="flex flex-wrap items-center gap-2">
+        <slot name="headerActions" />
       </div>
       <slot name="headerEnd" />
     </div>

@@ -46,7 +46,8 @@
   "empty_list": "No {entity} found!",
   "not_found": {
     "not_found": "Whoa 404, either we broke something or you had a typing mishap :-/",
-    "back_home": "Back to home"
+    "back_home": "Back to home",
+    "code": "404"
   },
   "errors": {
     "not_found": "Server could not find requested object"
@@ -464,7 +465,7 @@
         "agent": "agent",
         "waiting_for": "waiting for",
         "stats": {
-          "completed_count": "Completed Tasks",
+          "tasks_in_queue": "Tasks in queue",
           "worker_count": "Free",
           "running_count": "Running",
           "pending_count": "Pending",

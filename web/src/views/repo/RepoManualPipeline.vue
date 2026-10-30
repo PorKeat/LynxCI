@@ -1,8 +1,10 @@
 <template>
   <Panel v-if="!loading">
-    <form @submit.prevent="triggerManualPipeline">
-      <span class="text-wp-text-100 text-xl">{{ $t('repo.manual_pipeline.title') }}</span>
-
+    <div class="border-wp-background-400/60 mb-5 flex flex-col gap-1 border-b pb-4 dark:border-white/5">
+      <h1 class="text-wp-text-100 text-lg font-semibold tracking-tight">{{ $t('repo.manual_pipeline.title') }}</h1>
+      <p class="text-wp-text-alt-100 text-sm">{{ $t('repo.manual_pipeline.message.desc') }}</p>
+    </div>
+    <form class="max-w-2xl" @submit.prevent="triggerManualPipeline">
       <InputField v-slot="{ id }" :label="$t('repo.manual_pipeline.message.title')">
         <span class="text-wp-text-alt-100 mb-2 text-sm">{{ $t('repo.manual_pipeline.message.desc') }}</span>
         <TextField :id="id" v-model="payload.message" :placeholder="$t('repo.manual_pipeline.message.title')" />
@@ -30,7 +32,7 @@
         />
       </InputField>
 
-      <Button type="submit" :text="$t('repo.manual_pipeline.trigger')" :disabled="!isFormValid" />
+      <Button type="submit" color="primary" :text="$t('repo.manual_pipeline.trigger')" :disabled="!isFormValid" />
     </form>
   </Panel>
   <div v-else class="text-wp-text-100 flex justify-center">

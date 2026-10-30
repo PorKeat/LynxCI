@@ -3,9 +3,9 @@
     :href="`${docsUrl}`"
     :title="$t('documentation_for', { topic })"
     target="_blank"
-    class="text-wp-link-100 hover:text-wp-link-200 cursor-pointer"
+    class="text-wp-text-alt-100 hover:text-int-wp-primary-400 cursor-pointer transition-colors"
   >
-    <Icon name="question" class="h-5! w-5!" />
+    <Icon name="question" class="h-4! w-4!" />
   </a>
 </template>
 

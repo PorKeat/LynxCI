@@ -1,6 +1,6 @@
 <template>
   <Settings :title="$t('extensions')" :description="$t('extensions_description')" docs-url="docs/usage/extensions">
-    <form @submit.prevent="saveExtensions">
+    <form class="max-w-3xl" @submit.prevent="saveExtensions">
       <InputField :label="$t('extensions_signatures_public_key')">
         <pre class="code-box">{{ signaturePublicKey }}</pre>
         <template #description>
@@ -54,7 +54,7 @@
 </template>
 
 <script lang="ts" setup>
-import { inject, onMounted, ref } from 'vue';
+import { computed, inject, onMounted, ref } from 'vue';
 import type { Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -66,6 +66,7 @@ import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
 import useNotifications from '~/compositions/useNotifications';
+import { useWPTitle } from '~/compositions/useWPTitle';
 import type { ExtensionSettings, Repo } from '~/lib/api/types';
 
 const i18n = useI18n();
@@ -77,6 +78,8 @@ const repo = inject<Ref<Repo>>('repo');
 if (!repo) {
   throw new Error('Missing repo');
 }
+
+useWPTitle(computed(() => [i18n.t('extensions'), repo.value.full_name]));
 
 const signaturePublicKey = ref<string>();
 

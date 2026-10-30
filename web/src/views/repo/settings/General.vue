@@ -1,6 +1,6 @@
 <template>
   <Settings :title="$t('repo.settings.general.project')">
-    <form v-if="repoSettings" class="flex flex-col" @submit.prevent="saveRepoSettings">
+    <form v-if="repoSettings" class="flex max-w-3xl flex-col" @submit.prevent="saveRepoSettings">
       <InputField docs-url="docs/usage/project-settings" :label="$t('repo.settings.general.general')">
         <Checkbox
           v-model="repoSettings.allow_pr"

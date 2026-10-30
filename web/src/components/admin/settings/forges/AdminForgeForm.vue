@@ -1,5 +1,5 @@
 <template>
-  <form @submit.prevent="submit">
+  <form class="max-w-2xl" @submit.prevent="submit">
     <Warning v-if="!isNew && forge.id === 1" :text="$t('forge_managed_by_env')" />
 
     <InputField v-slot="{ id }" :label="$t('forge_type')">

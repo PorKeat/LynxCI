@@ -1,32 +1,37 @@
 <template>
-  <div v-if="pipeline" class="text-wp-text-100 flex w-full">
-    <PipelineStatusIcon :status="pipeline.status" class="flex items-center" />
-    <div class="ml-4 flex min-w-0 flex-col">
+  <div v-if="pipeline" class="text-wp-text-100 flex w-full items-start gap-3">
+    <span
+      class="border-wp-background-400/50 bg-wp-background-100/70 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+    >
+      <PipelineStatusIcon :status="pipeline.status" class="[&_svg]:h-4 [&_svg]:w-4" />
+    </span>
+
+    <div class="min-w-0 flex-1">
       <router-link
         :to="{
           name: 'repo',
           params: { repoId: pipeline.repo_id },
         }"
-        class="underline"
+        class="text-wp-text-100 hover:text-int-wp-primary-400 block truncate text-sm font-medium transition-colors"
       >
         <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
         {{ repo?.owner }} / {{ repo?.name }}
       </router-link>
       <RenderMarkdown
-        class="overflow-hidden text-ellipsis whitespace-nowrap"
+        class="text-wp-text-alt-100 mt-0.5 overflow-hidden text-xs text-ellipsis whitespace-nowrap"
         :title="message"
         :content="shortMessage"
         inline
       />
-      <div class="mt-2 flex flex-col">
-        <div class="flex items-center space-x-2" :title="created">
-          <Icon name="since" />
-          <span>{{ since }}</span>
-        </div>
-        <div class="flex items-center space-x-2">
-          <Icon name="duration" />
-          <span>{{ duration }}</span>
-        </div>
+      <div class="text-wp-text-alt-100 mt-1.5 flex flex-wrap items-center gap-3 text-[11px]">
+        <span class="flex items-center gap-1" :title="created">
+          <Icon name="since" class="h-3.5 w-3.5" />
+          {{ since }}
+        </span>
+        <span class="flex items-center gap-1">
+          <Icon name="duration" class="h-3.5 w-3.5" />
+          {{ duration }}
+        </span>
       </div>
     </div>
   </div>

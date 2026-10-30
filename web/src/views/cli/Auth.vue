@@ -1,28 +1,33 @@
 <template>
-  <div class="m-auto flex flex-col gap-4">
-    <div class="text-wp-text-100 text-center">
-      <img :src="logo" class="m-auto mb-8 w-32 drop-shadow-[0_16px_40px_rgba(246,96,8,0.25)]" alt="LynxCI" />
+  <div class="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-4 py-10">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(246,96,8,0.16),transparent_55%),radial-gradient(circle_at_80%_90%,rgba(255,138,61,0.12),transparent_55%)]"
+    />
+    <div
+      class="border-wp-background-400/70 bg-wp-background-200/70 dark:bg-wp-background-200/50 relative w-full max-w-md rounded-2xl border p-8 text-center shadow-2xl backdrop-blur dark:border-white/10"
+    >
+      <img :src="logo" class="mx-auto mb-6 w-24 drop-shadow-[0_16px_40px_rgba(246,96,8,0.35)]" alt="LynxCI" />
       <template v-if="state === 'confirm'">
-        <h1 class="text-4xl font-bold">{{ $t('login_to_cli') }}</h1>
-        <p class="text-2xl">{{ $t('login_to_cli_description') }}</p>
+        <h1 class="text-wp-text-100 text-2xl font-semibold tracking-tight">{{ $t('login_to_cli') }}</h1>
+        <p class="text-wp-text-alt-100 mt-2 text-sm leading-relaxed">{{ $t('login_to_cli_description') }}</p>
       </template>
       <template v-else-if="state === 'success'">
-        <h1 class="text-4xl font-bold">{{ $t('cli_login_success') }}</h1>
-        <p class="text-2xl">{{ $t('return_to_cli') }}</p>
+        <h1 class="text-wp-text-100 text-2xl font-semibold tracking-tight">{{ $t('cli_login_success') }}</h1>
+        <p class="text-wp-text-alt-100 mt-2 text-sm">{{ $t('return_to_cli') }}</p>
       </template>
       <template v-else-if="state === 'failed'">
-        <h1 class="mt-4 text-4xl font-bold">{{ $t('cli_login_failed') }}</h1>
-        <p class="text-2xl">{{ $t('return_to_cli') }}</p>
+        <h1 class="text-wp-error-100 text-2xl font-semibold tracking-tight">{{ $t('cli_login_failed') }}</h1>
+        <p class="text-wp-text-alt-100 mt-2 text-sm">{{ $t('return_to_cli') }}</p>
       </template>
       <template v-else-if="state === 'denied'">
-        <h1 class="mt-4 text-4xl font-bold">{{ $t('cli_login_denied') }}</h1>
-        <p class="text-2xl">{{ $t('return_to_cli') }}</p>
+        <h1 class="text-wp-text-100 text-2xl font-semibold tracking-tight">{{ $t('cli_login_denied') }}</h1>
+        <p class="text-wp-text-alt-100 mt-2 text-sm">{{ $t('return_to_cli') }}</p>
       </template>
-    </div>
 
-    <div v-if="state === 'confirm'" class="flex justify-center gap-4">
-      <Button :text="$t('login_to_cli')" color="primary" @click="sendToken(false)" />
-      <Button :text="$t('abort')" color="red" @click="abortLogin" />
+      <div v-if="state === 'confirm'" class="mt-6 flex justify-center gap-3">
+        <Button :text="$t('login_to_cli')" color="primary" @click="sendToken(false)" />
+        <Button :text="$t('abort')" color="red" @click="abortLogin" />
+      </div>
     </div>
   </div>
 </template>

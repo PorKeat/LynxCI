@@ -20,43 +20,35 @@
     </template>
 
     <div v-if="!selectedCron" class="text-wp-text-100 space-y-4">
-      <ListItem
-        v-for="cron in crons"
-        :key="cron.id"
-        class="bg-wp-background-200! dark:bg-wp-background-200! items-center"
-      >
-        <span class="grid w-full grid-cols-3">
-          <span>{{ cron.name }}</span>
-          <span
-            v-if="cron.enabled && cron.next_exec && cron.next_exec > 0"
-            :title="$t('repo.settings.crons.your_timezone')"
-            class="md:display-unset col-span-2 hidden"
-          >
-            {{
-              $t('repo.settings.crons.next_exec_local', { local: date.toLocaleString(new Date(cron.next_exec * 1000)) })
-            }}
-          </span>
-          <span v-else-if="cron.enabled" class="md:display-unset col-span-2 hidden">{{
-            $t('repo.settings.crons.not_executed_yet')
-          }}</span>
-          <span v-else class="md:display-unset col-span-2 hidden">{{ $t('disabled') }}</span>
+      <ListItem v-for="cron in crons" :key="cron.id" class="gap-3">
+        <span
+          class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+        >
+          <Icon name="cron" class="h-4 w-4" />
         </span>
-        <div class="flex items-center gap-2">
-          <IconButton
-            icon="play-outline"
-            class="h-8 w-8"
-            :title="$t('repo.settings.crons.run')"
-            @click="runCron(cron)"
-          />
-          <IconButton
-            icon="edit"
-            class="h-8 w-8"
-            :title="$t('repo.settings.crons.edit')"
-            @click="selectedCron = cron"
-          />
+        <div class="min-w-0 flex-1">
+          <div class="text-wp-text-100 truncate text-sm font-medium">{{ cron.name }}</div>
+          <div class="text-wp-text-alt-100 mt-0.5 text-xs">
+            <span
+              v-if="cron.enabled && cron.next_exec && cron.next_exec > 0"
+              :title="$t('repo.settings.crons.your_timezone')"
+            >
+              {{
+                $t('repo.settings.crons.next_exec_local', {
+                  local: date.toLocaleString(new Date(cron.next_exec * 1000)),
+                })
+              }}
+            </span>
+            <span v-else-if="cron.enabled">{{ $t('repo.settings.crons.not_executed_yet') }}</span>
+            <span v-else>{{ $t('disabled') }}</span>
+          </div>
+        </div>
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+          <IconButton icon="play-outline" :title="$t('repo.settings.crons.run')" @click="runCron(cron)" />
+          <IconButton icon="edit" :title="$t('repo.settings.crons.edit')" @click="selectedCron = cron" />
           <IconButton
             icon="trash"
-            class="hover:text-wp-error-100 h-8 w-8"
+            class="hover:text-wp-error-100"
             :is-loading="isDeleting"
             :title="$t('repo.settings.crons.delete')"
             @click="deleteCron(cron)"
@@ -67,11 +59,21 @@
       <div v-if="loading" class="flex justify-center">
         <Icon name="spinner" class="animate-spin" />
       </div>
-      <div v-else-if="crons?.length === 0" class="ml-2">{{ $t('repo.settings.crons.none') }}</div>
+      <div
+        v-else-if="crons?.length === 0"
+        class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 flex flex-col items-center gap-2 rounded-xl border p-8 text-center dark:border-white/10"
+      >
+        <span
+          class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-10 w-10 items-center justify-center rounded-xl border dark:border-white/10 dark:bg-white/5"
+        >
+          <Icon name="cron" class="h-5 w-5" />
+        </span>
+        <p class="text-wp-text-alt-100 text-sm">{{ $t('repo.settings.crons.none') }}</p>
+      </div>
     </div>
 
     <div v-else class="space-y-4">
-      <form @submit.prevent="createCron">
+      <form class="max-w-2xl" @submit.prevent="createCron">
         <InputField v-slot="{ id }" :label="$t('repo.settings.crons.name.name')">
           <TextField
             :id="id"

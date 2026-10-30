@@ -2,16 +2,15 @@
   <IconButton
     v-if="pipelineCount > 0"
     :title="`${$t('pipeline_feed')} (${pipelineCount})`"
-    class="active-pipelines-toggle relative p-1.5! text-current"
+    class="active-pipelines-toggle relative"
     @click="toggle"
   >
-    <div v-if="pipelineCount > 0" class="spinner" />
-    <div
-      class="bg-int-wp-primary-400/20 text-int-wp-primary-300 z-0 flex h-full w-full items-center justify-center rounded-lg font-semibold"
+    <span
+      class="bg-int-wp-primary-400/15 text-int-wp-primary-400 ring-int-wp-primary-400/25 flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-xs font-semibold ring-1"
     >
       <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
       {{ pipelineCount > 9 ? '9+' : pipelineCount }}
-    </div>
+    </span>
   </IconButton>
 </template>
 
@@ -30,45 +29,3 @@ onMounted(async () => {
   await pipelineFeed.load();
 });
 </script>
-
-<style scoped>
-@reference '~/tailwind.css';
-
-@keyframes rotate {
-  100% {
-    transform: rotate(1turn);
-  }
-}
-.spinner {
-  @apply absolute inset-1.5 rounded-md;
-  overflow: hidden;
-}
-.spinner::before {
-  @apply bg-wp-primary-200 absolute;
-  content: '';
-  left: -50%;
-  top: -50%;
-  width: 200%;
-  height: 200%;
-  background-repeat: no-repeat;
-  background-size:
-    50% 50%,
-    50% 50%;
-  background-image: linear-gradient(#fff, #fff);
-  animation: rotate 1.5s linear infinite;
-}
-.spinner::after {
-  @apply bg-wp-primary-200 absolute inset-0.5;
-  /*
-  The nested border radius needs to be calculated correctly to look right:
-  https://www.30secondsofcode.org/css/s/nested-border-radius/
-  */
-  border-radius: calc(0.375rem - 0.125rem);
-  content: '';
-}
-
-:root[data-theme='dark'] .spinner::before,
-:root[data-theme='dark'] .spinner::after {
-  @apply bg-wp-primary-300;
-}
-</style>

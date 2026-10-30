@@ -3,7 +3,9 @@
     <router-view v-if="layout === 'blank'" />
     <template v-else>
       <Navbar />
-      <main class="relative flex h-full min-h-0">
+      <main
+        class="relative flex h-full min-h-0 bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.05),transparent_42%)] dark:bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.08),transparent_42%)]"
+      >
         <div id="scroll-component" class="flex grow flex-col overflow-y-auto">
           <router-view />
         </div>

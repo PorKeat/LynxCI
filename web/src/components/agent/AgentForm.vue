@@ -1,5 +1,5 @@
 <template>
-  <form @submit.prevent="$emit('save')">
+  <form class="max-w-2xl" @submit.prevent="$emit('save')">
     <InputField v-slot="{ id }" :label="$t('admin.settings.agents.name.name')">
       <TextField :id="id" v-model="agent.name" :placeholder="$t('admin.settings.agents.name.placeholder')" required />
     </InputField>

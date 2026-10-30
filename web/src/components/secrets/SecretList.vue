@@ -1,24 +1,30 @@
 <template>
-  <div class="text-wp-text-100 space-y-4">
-    <ListItem
-      v-for="secret in secrets"
-      :key="secret.id"
-      class="bg-wp-background-200! dark:bg-wp-background-200! items-center"
-    >
-      <span :title="secret.note">{{ secret.name }}</span>
-      <Badge
-        v-if="secret.edit === false"
-        class="ml-2"
-        :value="secret.org_id === 0 ? $t('global_level_secret') : $t('org_level_secret')"
-      />
-      <div class="md:display-unset ml-auto hidden space-x-2">
-        <Badge v-for="event in secret.events" :key="event" :value="event" />
+  <div class="text-wp-text-100 space-y-2">
+    <ListItem v-for="secret in secrets" :key="secret.id" class="gap-3">
+      <span
+        class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+      >
+        <Icon name="secret" class="h-4 w-4" />
+      </span>
+
+      <div class="min-w-0 flex-1">
+        <div class="flex min-w-0 flex-wrap items-center gap-2">
+          <span class="text-wp-text-100 truncate text-sm font-medium" :title="secret.note">{{ secret.name }}</span>
+          <Badge
+            v-if="secret.edit === false"
+            :value="secret.org_id === 0 ? $t('global_level_secret') : $t('org_level_secret')"
+          />
+        </div>
+        <div v-if="secret.events.length > 0" class="mt-1.5 hidden flex-wrap gap-1 md:flex">
+          <Badge v-for="event in secret.events" :key="event" :value="event" />
+        </div>
       </div>
-      <div v-if="secret.edit !== false" class="flex items-center gap-2">
-        <IconButton icon="edit" class="h-8 w-8 md:ml-2" :title="$t('secrets.edit')" @click="editSecret(secret)" />
+
+      <div v-if="secret.edit !== false" class="ml-auto flex shrink-0 items-center gap-1">
+        <IconButton icon="edit" :title="$t('secrets.edit')" @click="editSecret(secret)" />
         <IconButton
           icon="trash"
-          class="hover:text-wp-error-100 h-8 w-8"
+          class="hover:text-wp-error-100"
           :is-loading="isDeleting"
           :title="$t('secrets.delete')"
           @click="deleteSecret(secret)"
@@ -26,10 +32,20 @@
       </div>
     </ListItem>
 
-    <div v-if="loading" class="flex justify-center">
-      <Icon name="spinner" class="animate-spin" />
+    <div v-if="loading" class="flex justify-center py-6">
+      <Icon name="spinner" class="text-wp-text-alt-100 animate-spin" />
     </div>
-    <div v-else-if="secrets?.length === 0" class="ml-2">{{ $t('secrets.none') }}</div>
+    <div
+      v-else-if="secrets?.length === 0"
+      class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 flex flex-col items-center gap-2 rounded-xl border p-8 text-center dark:border-white/10"
+    >
+      <span
+        class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-10 w-10 items-center justify-center rounded-xl border dark:border-white/10 dark:bg-white/5"
+      >
+        <Icon name="secret" class="h-5 w-5" />
+      </span>
+      <p class="text-wp-text-alt-100 text-sm">{{ $t('secrets.none') }}</p>
+    </div>
   </div>
 </template>
 

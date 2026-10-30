@@ -23,6 +23,7 @@ import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
 import useNotifications from '~/compositions/useNotifications';
+import { useWPTitle } from '~/compositions/useWPTitle';
 import type { Forge } from '~/lib/api/types';
 
 const apiClient = useApiClient();
@@ -33,6 +34,8 @@ const route = useRoute();
 const forgeId = computed(() => Number.parseInt(route.params.forgeId.toString(), 10));
 const forge = ref<Forge>();
 const loading = ref(false);
+
+useWPTitle(computed(() => [t('forges'), t('admin.settings.settings')]));
 
 async function load() {
   loading.value = true;

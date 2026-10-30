@@ -1,6 +1,6 @@
 <template>
   <span
-    class="bg-wp-control-neutral-200 text-wp-text-100 dark:bg-wp-control-neutral-300 inline-block min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs leading-4 font-bold"
+    class="bg-int-wp-primary-400/15 text-int-wp-primary-400 ring-int-wp-primary-400/20 inline-block min-w-5 rounded-full px-2 py-0.5 text-center text-[11px] leading-4 font-semibold ring-1"
   >
     {{ value }}
   </span>
