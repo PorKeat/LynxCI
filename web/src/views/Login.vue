@@ -27,14 +27,14 @@
       color="#f66008"
       speed="8s"
       :thickness="2"
-      radius="1.5rem"
+      radius="0.75rem"
       class="relative z-10 w-full shadow-[0_40px_120px_-50px_rgba(246,96,8,0.55)] md:w-4xl"
     >
       <CardSpotlight
         :gradient-size="520"
         gradient-color="rgba(246, 96, 8, 0.2)"
         :gradient-opacity="0.8"
-        class="border-wp-background-300/70 bg-wp-background-100/90 dark:bg-wp-background-200/90 min-h-sm w-full rounded-3xl border ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:ring-white/10"
+        class="border-wp-background-300/70 bg-wp-background-100/90 dark:bg-wp-background-200/90 min-h-sm w-full rounded-xl border ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:ring-white/10"
         slot-class="flex w-full flex-col md:flex-row"
       >
         <div
@@ -83,14 +83,14 @@
               background="linear-gradient(135deg, #ff8a3d 0%, #f66008 45%, #b54500 100%)"
               shimmer-color="#ffffff"
               shimmer-size="0.06em"
-              border-radius="14px"
+              border-radius="10px"
               shimmer-duration="2.6s"
               type="button"
               class="group w-full justify-start gap-3 px-4 text-white dark:text-white"
               @click="authenticate(forge.id)"
             >
               <span
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/95 p-1.5 shadow-sm"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/95 p-1.5 shadow-sm"
               >
                 <Icon v-if="forge.type !== 'addon'" :name="forge.icon" class="h-full w-full text-[#242126]" />
                 <img

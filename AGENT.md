@@ -21,6 +21,8 @@ keep the upstream attribution header.
 - Use `cn()` from [`web/src/lib/utils/index.ts`](web/src/lib/utils/index.ts) for class merging.
 - Respect `prefers-reduced-motion` for every animation.
 - Keep components responsive at mobile widths and keyboard accessible.
+- Shape language: use crisp 8–12px radii for cards and controls, and reserve fully rounded pills
+  for small badges. Avoid 0-radius except for a deliberate brutalist treatment.
 - Add only the dependencies the component actually needs (`motion-v`, `clsx`,
   `tailwind-merge` are already installed).
 - Preserve upstream license/attribution headers. Inspira UI is MIT. Vue Bits is MIT + Commons
