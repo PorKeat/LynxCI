@@ -3,7 +3,7 @@
     v-if="pipeline"
     class="group border-wp-background-400/70! bg-wp-background-200/70! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/60! relative w-full overflow-hidden rounded-xl! p-0! transition-colors dark:border-white/10!"
   >
-    <div class="flex w-full min-w-0 items-center gap-3 px-4 py-3" :class="{ 'pb-14!': isRunning }">
+    <div class="flex w-full min-w-0 items-center gap-3 px-4 py-3">
       <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1" :class="statusTone">
         <PipelineStatusIcon :status="pipeline.status" />
       </span>
