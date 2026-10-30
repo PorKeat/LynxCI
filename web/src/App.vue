@@ -11,7 +11,7 @@
         <main
           class="relative flex min-h-0 min-w-0 flex-1 bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.05),transparent_42%)] dark:bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.08),transparent_42%)]"
         >
-          <div id="scroll-component" class="flex grow flex-col overflow-y-auto pb-16 lg:pb-0">
+          <div id="scroll-component" class="flex min-w-0 grow flex-col overflow-x-hidden overflow-y-auto pb-16 lg:pb-0">
             <router-view />
           </div>
           <transition name="slide-right">
