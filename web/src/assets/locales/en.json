@@ -230,19 +230,28 @@
       },
       "actions": {
         "actions": "Actions",
+        "desc": "Maintenance and lifecycle actions for this repository.",
+        "maintenance": "Maintenance",
+        "danger_zone": "Danger zone",
+        "active": "Active",
+        "inactive": "Disabled",
         "repair": {
+          "desc": "Re-sync this repository with the forge and refresh its permissions.",
           "repair": "Repair repository",
           "success": "Repository repaired"
         },
         "disable": {
+          "desc": "Pause pipelines for this repository without deleting its settings or secrets.",
           "disable": "Disable repository",
           "success": "Repository disabled"
         },
         "enable": {
+          "desc": "Resume pipelines and webhook processing for this repository.",
           "enable": "Enable repository",
           "success": "Repository enabled"
         },
         "delete": {
+          "desc": "Permanently remove this repository, its pipelines, and its configuration.",
           "delete": "Delete repository",
           "confirm": "All data will be lost after this action!\n\nDo you really want to proceed?",
           "success": "Repository deleted"
