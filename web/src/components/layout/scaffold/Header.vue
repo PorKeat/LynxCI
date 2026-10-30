@@ -53,7 +53,7 @@
           </div>
         </div>
 
-        <div v-if="enableTabs" class="flex flex-col gap-3 py-2 md:flex-row md:items-center md:justify-between md:py-0">
+        <div v-if="enableTabs" class="flex flex-col gap-3 pt-1 pb-3 md:flex-row md:items-center md:justify-between">
           <Tabs class="order-2 md:order-none" />
           <div v-if="$slots.headerActions" class="flex flex-wrap content-start md:justify-end">
             <slot name="tabActions" />
