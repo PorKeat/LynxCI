@@ -20,6 +20,7 @@
   <SvgIcon v-else-if="name === 'status-blocked'" :path="mdiPlayCircle" size="1.3rem" />
   <SvgIcon v-else-if="name === 'status-declined'" :path="mdiStopCircle" size="1.3rem" />
   <SvgIcon v-else-if="name === 'list-group'" :path="mdiFormatListGroup" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'menu'" :path="mdiMenu" size="1.3rem" />
   <SvgIcon v-else-if="name === 'secret'" :path="mdiShieldKeyOutline" size="1.3rem" />
   <SvgIcon v-else-if="name === 'console'" :path="mdiConsole" size="1.3rem" />
   <SvgIcon v-else-if="name === 'agent'" :path="mdiPlayNetworkOutline" size="1.3rem" />
@@ -158,6 +159,7 @@ import {
   mdiLockOpenOutline,
   mdiLockOutline,
   mdiMagnify,
+  mdiMenu,
   mdiMinus,
   mdiMinusCircle,
   mdiPackageVariant,
@@ -231,6 +233,7 @@ export type IconNames =
   | 'forgejo'
   | 'question'
   | 'list'
+  | 'menu'
   | 'plus'
   | 'minus'
   | 'refresh'

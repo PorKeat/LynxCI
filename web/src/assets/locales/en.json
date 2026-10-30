@@ -1,8 +1,8 @@
 {
   "cancel": "Cancel",
+  "close": "Close",
   "login_to_lynxci_with": "Sign in to LynxCI with",
   "login": "Sign in",
-  "repos": "Repos",
   "repositories": {
     "title": "Repositories",
     "empty": {
@@ -35,6 +35,8 @@
   },
   "workspace": {
     "label": "Workspace",
+    "menu": "Menu",
+    "open_menu": "Open menu",
     "pinned": "Pinned",
     "recent": "Recent",
     "switch_repository": "Switch repository",
@@ -47,6 +49,31 @@
     "pin_repository": "Pin repository",
     "unpin_repository": "Unpin repository"
   },
+  "about": {
+    "title": "About",
+    "tagline": "A fast, self-hosted CI/CD server with a clean interface for building, testing, and deploying your code.",
+    "about_project": "About LynxCI",
+    "description": "LynxCI is an open-source continuous integration server that connects to your forge, runs pipelines in isolated environments, and keeps build history easy to explore. It is built on the Woodpecker CI project and preserves its Apache 2.0 license and upstream copyright notices.",
+    "chip_self_hosted": "Self-hosted",
+    "chip_multi_forge": "Multi-forge",
+    "chip_open_source": "Open source",
+    "instance": "This instance",
+    "version": "Version",
+    "license": "License",
+    "license_value": "Apache 2.0",
+    "upstream": "Upstream",
+    "upstream_value": "Woodpecker CI",
+    "links": "Links",
+    "source": "Source code",
+    "source_desc": "Browse the project on GitHub",
+    "docs_desc": "Read guides and documentation",
+    "issues": "Report an issue",
+    "issues_desc": "Help improve LynxCI",
+    "credits": "Credits",
+    "credits_text": "LynxCI is a fork of Woodpecker CI. Thank you to the Woodpecker maintainers and contributors for the foundation this project builds on.",
+    "view_source": "View source",
+    "open_docs": "Documentation"
+  },
   "command_palette": {
     "title": "Command palette",
     "trigger": "Search or jump to…",
@@ -55,7 +82,6 @@
     "navigation": "Navigation",
     "repositories": "Repositories",
     "actions": "Actions",
-    "search": "Search",
     "hint_navigate": "↑↓ navigate",
     "hint_select": "↵ select",
     "hint_close": "esc close",

@@ -180,6 +180,13 @@ const commands = computed<CommandItem[]>(() => {
       icon: 'question',
       href: 'https://lynx-ci.org/',
     },
+    {
+      id: 'about',
+      label: t('about.title'),
+      group: navigation,
+      icon: 'info',
+      to: { name: 'about' },
+    },
     ...(enableSwagger
       ? [
           {

@@ -21,6 +21,11 @@ const routes: RouteRecordRaw[] = [
     redirect: { name: 'repos' },
   },
   {
+    path: '/about',
+    name: 'about',
+    component: (): Component => import('~/views/About.vue'),
+  },
+  {
     path: '/repos',
     component: (): Component => import('~/views/RouterView.vue'),
     children: [

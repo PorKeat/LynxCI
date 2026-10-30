@@ -1,7 +1,27 @@
 <template>
   <aside
-    class="border-wp-background-400/60 bg-wp-background-100/75 dark:bg-wp-background-300/75 hidden w-64 shrink-0 flex-col border-r backdrop-blur-xl lg:flex dark:border-white/5"
+    id="workspace-sidebar"
+    :inert="!isDesktop && !mobileOpen"
+    class="border-wp-background-400/60 bg-wp-background-100/95 dark:bg-wp-background-300/95 fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] shrink-0 flex-col border-r shadow-2xl backdrop-blur-xl transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-64 lg:translate-x-0 lg:shadow-none dark:border-white/5"
+    :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
   >
+    <div
+      class="border-wp-background-400/60 flex items-center justify-between border-b px-3 py-2 lg:hidden dark:border-white/5"
+    >
+      <span class="text-wp-text-alt-100 text-[10px] font-semibold tracking-wider uppercase">
+        {{ $t('workspace.menu') }}
+      </span>
+      <button
+        type="button"
+        class="text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex h-8 w-8 items-center justify-center rounded-lg transition-colors dark:hover:bg-white/10"
+        :title="$t('close')"
+        :aria-label="$t('close')"
+        @click="closeMobileSidebar"
+      >
+        <Icon name="close" class="h-4 w-4" />
+      </button>
+    </div>
+
     <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
       <template v-if="settingsContext">
         <button
@@ -39,7 +59,7 @@
         <button
           type="button"
           class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
-          @click="openPalette"
+          @click="openRepositoryPalette"
         >
           <template v-if="currentRepo">
             <img
@@ -80,7 +100,12 @@
             <Icon name="list-group" class="h-4 w-4 shrink-0" />
             <span class="min-w-0 flex-1 truncate">{{ $t('repositories.title') }}</span>
           </router-link>
-          <button type="button" class="sidebar-link" :class="{ 'sidebar-link-active': feedOpen }" @click="toggleFeed">
+          <button
+            type="button"
+            class="sidebar-link"
+            :class="{ 'sidebar-link-active': feedOpen }"
+            @click="toggleFeedFromSidebar"
+          >
             <Icon name="pulse" class="h-4 w-4 shrink-0" />
             <span class="min-w-0 flex-1 truncate">{{ $t('pipeline_feed') }}</span>
             <span
@@ -181,27 +206,42 @@
           {{ density === 'compact' ? $t('workspace.comfortable_mode') : $t('workspace.compact_mode') }}
         </span>
       </button>
-      <div class="border-wp-background-400/50 mt-1 flex items-center gap-1 border-t pt-1 dark:border-white/5">
-        <a href="https://lynx-ci.org/" target="_blank" rel="noopener noreferrer" class="sidebar-footer flex-1">
-          <Icon name="question" class="h-4 w-4 shrink-0" />
-          <span>{{ $t('docs') }}</span>
-        </a>
-        <a
-          v-if="enableSwagger"
-          :href="`${rootPath}/swagger/index.html`"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sidebar-footer flex-1"
-        >
-          <Icon name="console" class="h-4 w-4 shrink-0" />
-          <span>{{ $t('api') }}</span>
-        </a>
+      <div class="border-wp-background-400/50 mt-1 flex flex-col gap-1 border-t pt-1 dark:border-white/5">
+        <router-link :to="{ name: 'about' }" class="sidebar-footer" @click="closeMobileSidebar">
+          <Icon name="info" class="h-4 w-4 shrink-0" />
+          <span class="flex-1">{{ $t('about.title') }}</span>
+          <Icon name="chevron-right" class="h-3.5 w-3.5 shrink-0" />
+        </router-link>
+        <div class="flex items-center gap-1">
+          <a
+            href="https://lynx-ci.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sidebar-footer flex-1"
+            @click="closeMobileSidebar"
+          >
+            <Icon name="question" class="h-4 w-4 shrink-0" />
+            <span>{{ $t('docs') }}</span>
+          </a>
+          <a
+            v-if="enableSwagger"
+            :href="`${rootPath}/swagger/index.html`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sidebar-footer flex-1"
+            @click="closeMobileSidebar"
+          >
+            <Icon name="console" class="h-4 w-4 shrink-0" />
+            <span>{{ $t('api') }}</span>
+          </a>
+        </div>
       </div>
     </div>
   </aside>
 </template>
 
 <script lang="ts" setup>
+import { useMediaQuery } from '@vueuse/core';
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -210,6 +250,7 @@ import useCommandPalette from '~/compositions/useCommandPalette';
 import useConfig from '~/compositions/useConfig';
 import useContextSidebar from '~/compositions/useContextSidebar';
 import type { ContextSidebarItem } from '~/compositions/useContextSidebar';
+import useMobileSidebar from '~/compositions/useMobileSidebar';
 import usePipelineFeed from '~/compositions/usePipelineFeed';
 import useUserConfig from '~/compositions/useUserConfig';
 import { useRepoStore } from '~/store/repos';
@@ -221,7 +262,9 @@ const { user, enableSwagger, rootPath } = useConfig();
 const { userConfig, setUserConfig } = useUserConfig();
 const { open: openPalette } = useCommandPalette();
 const { context: settingsContext } = useContextSidebar();
+const { isOpen: mobileOpen, close: closeMobileSidebar } = useMobileSidebar();
 const { activePipelines, isOpen: feedOpen, toggle: toggleFeed, load: loadFeed } = pipelineFeed;
+const isDesktop = useMediaQuery('(min-width: 1024px)');
 
 const pinnedIds = computed(() => userConfig.value.pinnedRepos ?? []);
 const currentRepo = computed(() => {
@@ -252,6 +295,16 @@ function isSettingsItemActive(item: ContextSidebarItem) {
 
 function leaveSettings() {
   void settingsContext.value?.goBack();
+}
+
+function openRepositoryPalette() {
+  closeMobileSidebar();
+  openPalette();
+}
+
+function toggleFeedFromSidebar() {
+  toggleFeed();
+  closeMobileSidebar();
 }
 
 function togglePin(repoId: number) {
@@ -287,11 +340,24 @@ onMounted(async () => {
 @reference '~/tailwind.css';
 
 .sidebar-link {
-  @apply text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors dark:hover:bg-white/5;
+  @apply text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 relative flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors dark:hover:bg-white/5;
 }
 
 .sidebar-link-active {
-  @apply bg-wp-control-neutral-100/80 text-wp-text-100 dark:bg-white/10;
+  @apply bg-int-wp-primary-400/10 text-wp-text-100;
+}
+
+.sidebar-link-active:hover {
+  @apply bg-int-wp-primary-400/15;
+}
+
+.sidebar-link-active::before {
+  content: '';
+  @apply bg-int-wp-primary-400 absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-full;
+}
+
+.sidebar-link-active :deep(svg) {
+  @apply text-int-wp-primary-400;
 }
 
 .sidebar-section {
