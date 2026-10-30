@@ -16,8 +16,8 @@
         <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div class="flex items-center gap-4 sm:gap-5">
             <img
-              :src="logoMark"
-              class="h-16 w-16 shrink-0 drop-shadow-[0_10px_28px_rgba(246,96,8,0.4)] sm:h-20 sm:w-20"
+              :src="logo"
+              class="h-20 w-auto shrink-0 drop-shadow-[0_10px_28px_rgba(246,96,8,0.4)] sm:h-24"
               alt="LynxCI"
             />
             <div class="min-w-0">
@@ -161,7 +161,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import logoMark from '~/assets/logo-mark.png';
+import logo from '~/assets/logo.png';
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';

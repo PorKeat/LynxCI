@@ -17,7 +17,7 @@
       :to="{ name: 'home' }"
       class="flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors hover:bg-white/5"
     >
-      <img :src="logoMark" class="h-8 w-8 drop-shadow-[0_4px_14px_rgba(246,96,8,0.45)]" alt="LynxCI" />
+      <img :src="logo" class="h-11 w-auto drop-shadow-[0_4px_14px_rgba(246,96,8,0.45)]" alt="LynxCI" />
       <span class="hidden items-center gap-2 sm:flex">
         <span class="text-sm font-semibold tracking-tight text-white">{{ brandName }}</span>
         <span
@@ -87,7 +87,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
-import logoMark from '~/assets/logo-mark.png';
+import logo from '~/assets/logo.png';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import useAuthentication from '~/compositions/useAuthentication';
