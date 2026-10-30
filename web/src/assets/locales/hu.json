@@ -567,7 +567,7 @@
         "not_started": "Nem indult még el",
         "just_now": "Most éppen"
     },
-    "update_lynx-ci": "Kérlek frissítsd a LynxCIed {0}-ra",
+    "update_lynxci": "Kérlek frissítsd a LynxCIed {0}-ra",
     "org_level_secret": "szervezeti titkos változó",
     "login_to_cli": "Bejelentkezés a CLIbe",
     "login_to_cli_description": "Ha folytatod, be leszel jelentkeztetve a CLIbe.",
@@ -578,7 +578,7 @@
     "return_to_cli": "Mostmár bezárhatod ezt az ablakot és visszaléphetsz a CLIbe.",
     "settings": "Beállítások",
     "access_denied": "Nincs hozzáférésed ehhez a munkamenethez",
-    "login_to_lynx-ci_with": "Bejelentkezés a LynxCIbe",
+    "login_to_lynxci_with": "Bejelentkezés a LynxCIbe",
     "fullscreen": "Teljes képernyő",
     "exit_fullscreen": "Kilépés teljes képernyőből",
     "help_translating": "Itt segíthetsz lefordítani a LynxCIt a saját nyelvedre: {0}.",

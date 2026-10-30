@@ -52,7 +52,7 @@ describe('useFavicon', () => {
     const { wrapper } = mountConsumer('running');
     await nextTick();
 
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-pending\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-pending\.png(\?v=\d+)?$/);
 
     wrapper.unmount();
   });
@@ -61,7 +61,7 @@ describe('useFavicon', () => {
     const { wrapper } = mountConsumer('failure');
     await nextTick();
 
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-error\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-error\.png(\?v=\d+)?$/);
 
     wrapper.unmount();
   });
@@ -71,12 +71,12 @@ describe('useFavicon', () => {
     // repo list — the error favicon must not stick around globally
     const { wrapper } = mountConsumer('failure');
     await nextTick();
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-error\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-error\.png(\?v=\d+)?$/);
 
     wrapper.unmount();
     await nextTick();
 
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png(\?v=\d+)?$/);
   });
 
   it('keeps the status of a still-mounted consumer when another one unmounts', async () => {
@@ -84,16 +84,16 @@ describe('useFavicon', () => {
     const first = mountConsumer('running');
     const second = mountConsumer('success');
     await nextTick();
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-success\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-success\.png(\?v=\d+)?$/);
 
     first.wrapper.unmount();
     await nextTick();
 
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-success\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-success\.png(\?v=\d+)?$/);
 
     second.wrapper.unmount();
     await nextTick();
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png(\?v=\d+)?$/);
   });
 
   it('can be used outside a component scope without registering cleanup', async () => {
@@ -102,10 +102,10 @@ describe('useFavicon', () => {
     favicon.updateStatus('running');
     await nextTick();
 
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-pending\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-pending\.png(\?v=\d+)?$/);
 
     favicon.updateStatus('default');
     await nextTick();
-    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png$/);
+    expect(faviconHref()).toMatch(/favicon-(light|dark)-default\.png(\?v=\d+)?$/);
   });
 });

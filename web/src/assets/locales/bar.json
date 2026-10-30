@@ -453,7 +453,7 @@
         }
     },
     "cancel": "Los ma's bleim",
-    "login_to_lynx-ci_with": "Bei LynxCI eilogga mid",
+    "login_to_lynxci_with": "Bei LynxCI eilogga mid",
     "login": "Eilogga",
     "repos": "Repositorys",
     "docs": "Doku",
@@ -555,7 +555,7 @@
     },
     "default": "standard",
     "running_version": "Du host LynxCI {0} am Laufa",
-    "update_lynx-ci": "Bitte update dei LynxCI-Instanz auf {0}",
+    "update_lynxci": "Bitte update dei LynxCI-Instanz auf {0}",
     "global_level_secret": "globales Secret",
     "org_level_secret": "Organisations-Secret",
     "login_to_cli": "Bei da CLI eilogga",

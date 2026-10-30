@@ -500,7 +500,7 @@
         "just_now": "tikko"
     },
     "unknown_error": "Notika neparedzēta kļūda",
-    "update_lynx-ci": "Lūdzu atjauniniet LynxCI instanci uz {0}",
+    "update_lynxci": "Lūdzu atjauniniet LynxCI instanci uz {0}",
     "url": "URL",
     "user": {
         "access_denied": "Jums nav tiesību autorizēties",
@@ -630,7 +630,7 @@
     "empty_list": "Nav {entity}!",
     "global_level_secret": "globāls noslēpums",
     "cli_login_denied": "Autorizešanās pie CLI liegta",
-    "login_to_lynx-ci_with": "Autorizēties ar",
+    "login_to_lynxci_with": "Autorizēties ar",
     "save": "Saglabāt",
     "add": "Pievienot",
     "delete": "Dzēst",

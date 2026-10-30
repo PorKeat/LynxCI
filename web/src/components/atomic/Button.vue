@@ -6,6 +6,8 @@
     :class="{
       'border-wp-control-neutral-300 bg-wp-control-neutral-100 text-wp-text-100 hover:bg-wp-control-neutral-200':
         color === 'gray',
+      'border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 text-wp-text-200 hover:border-int-wp-primary-400/60 hover:bg-wp-control-neutral-200/70 backdrop-blur':
+        color === 'glass',
       'border-int-wp-primary-600/70 from-int-wp-primary-400 via-int-wp-primary-500 to-int-wp-primary-600 text-wp-primary-text-100 bg-linear-to-br shadow-[0_8px_20px_-10px_rgba(246,96,8,0.9)] hover:-translate-y-px hover:shadow-[0_10px_24px_-10px_rgba(246,96,8,1)] hover:brightness-110 active:translate-y-0':
         color === 'primary',
       'border-wp-control-ok-300 bg-wp-control-ok-100 hover:bg-wp-control-ok-200 text-white': color === 'green',
@@ -25,6 +27,7 @@
         class="absolute top-0 right-0 bottom-0 left-0 flex items-center justify-center"
         :class="{
           'bg-wp-control-neutral-200': color === 'gray',
+          'bg-wp-control-neutral-200/80': color === 'glass',
           'bg-int-wp-primary-600/80': color === 'primary',
           'bg-wp-control-ok-200': color === 'green',
           'bg-wp-control-info-200': color === 'blue',
@@ -50,7 +53,7 @@ const props = withDefaults(
     title?: string;
     disabled?: boolean;
     to?: RouteLocationRaw;
-    color?: 'blue' | 'green' | 'red' | 'gray' | 'primary';
+    color?: 'blue' | 'green' | 'red' | 'gray' | 'primary' | 'glass';
     startIcon?: IconNames;
     endIcon?: IconNames;
     isLoading?: boolean;

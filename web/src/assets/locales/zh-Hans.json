@@ -594,7 +594,7 @@
         "just_now": "刚刚"
     },
     "unknown_error": "发生了未知错误",
-    "update_lynx-ci": "请更新你的 LynxCI 实例到 {0}",
+    "update_lynxci": "请更新你的 LynxCI 实例到 {0}",
     "url": "URL",
     "user": {
         "access_denied": "你没有登陆的权限",
@@ -761,7 +761,7 @@
     "no_forges": "还没有配置任何代码托管平台.",
     "developer_settings": "开发者设置",
     "delete_forge": "删除代码托管平台",
-    "login_to_lynx-ci_with": "登录 LynxCI 使用",
+    "login_to_lynxci_with": "登录 LynxCI 使用",
     "extensions": "扩展程序",
     "extensions_description": "扩展程序是可被 LynxCI 调用的 HTTP 服务。",
     "extension_endpoint_placeholder": "e.g. https://example.com/api",

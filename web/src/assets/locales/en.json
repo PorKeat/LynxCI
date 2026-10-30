@@ -1,6 +1,6 @@
 {
   "cancel": "Cancel",
-  "login_to_lynx-ci_with": "Sign in to LynxCI with",
+  "login_to_lynxci_with": "Sign in to LynxCI with",
   "login": "Sign in",
   "repos": "Repos",
   "repositories": {
@@ -570,7 +570,7 @@
   "default": "default",
   "info": "Info",
   "running_version": "You are running LynxCI {0}",
-  "update_lynx-ci": "Please update your LynxCI instance to {0}",
+  "update_lynxci": "Please update your LynxCI instance to {0}",
   "global_level_secret": "global secret",
   "org_level_secret": "organization secret",
   "global_level_registry": "global registry",

@@ -513,7 +513,7 @@
     },
     "default": "predefinito",
     "info": "Dettagli",
-    "update_lynx-ci": "Aggiorna la tua istanza LynxCI a {0}",
+    "update_lynxci": "Aggiorna la tua istanza LynxCI a {0}",
     "global_level_secret": "segreto globale",
     "org_level_secret": "segreto organizzazione",
     "login_to_cli": "Accedi alla CLI",
@@ -583,5 +583,5 @@
         }
     },
     "org_access_denied": "Non sei autorizzato ad accedere a questa organizzazione",
-    "login_to_lynx-ci_with": "Accedi a LynxCI con"
+    "login_to_lynxci_with": "Accedi a LynxCI con"
 }

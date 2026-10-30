@@ -545,5 +545,5 @@
     "welcome": "Witamy w LynxCI",
     "empty_list": "Nie znaleziono {entity}!",
     "api": "API",
-    "login_to_lynx-ci_with": "Zaloguj się do LynxCI za pomocą"
+    "login_to_lynxci_with": "Zaloguj się do LynxCI za pomocą"
 }

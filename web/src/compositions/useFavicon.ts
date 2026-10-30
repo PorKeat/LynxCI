@@ -8,6 +8,7 @@ const { theme } = useTheme();
 const darkMode = computed(() => theme.value);
 
 type Status = 'default' | 'success' | 'pending' | 'error';
+const faviconVersion = 'v=4';
 const faviconStatus = ref<Status>('default');
 
 watch(
@@ -17,14 +18,14 @@ watch(
     if (faviconPNG) {
       (faviconPNG as HTMLLinkElement).href = `${useConfig().rootPath}/favicons/favicon-${darkMode.value}-${
         faviconStatus.value
-      }.png`;
+      }.png?${faviconVersion}`;
     }
 
     const faviconSVG = document.getElementById('favicon-svg');
     if (faviconSVG) {
       (faviconSVG as HTMLLinkElement).href = `${useConfig().rootPath}/favicons/favicon-${darkMode.value}-${
         faviconStatus.value
-      }.svg`;
+      }.svg?${faviconVersion}`;
     }
   },
   { immediate: true },

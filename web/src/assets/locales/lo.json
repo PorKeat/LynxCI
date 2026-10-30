@@ -1,6 +1,6 @@
 {
     "cancel": "ຍົກເລີກ",
-    "login_to_lynx-ci_with": "ເຂົ້າສູ່ລະບົບ LynxCI ດ້ວຍ",
+    "login_to_lynxci_with": "ເຂົ້າສູ່ລະບົບ LynxCI ດ້ວຍ",
     "login": "ເຂົ້າສູ່ລະບົບ",
     "repos": "ຄັງເກັບ",
     "repositories": {
@@ -542,7 +542,7 @@
     "default": "ຄ່າເລີ່ມຕົ້ນ",
     "info": "ຂໍ້ມູນ",
     "running_version": "ທ່ານກຳລັງໃຊ້ LynxCI ເວີຊັນ {0}",
-    "update_lynx-ci": "ກະລຸນາອັບເດດ LynxCI ຂອງທ່ານໃຫ້ເປັນເວີຊັນ {0}",
+    "update_lynxci": "ກະລຸນາອັບເດດ LynxCI ຂອງທ່ານໃຫ້ເປັນເວີຊັນ {0}",
     "global_level_secret": "ຄວາມລັບລະດັບໂລກ",
     "org_level_secret": "ຄວາມລັບລະດັບອົງກອນ",
     "global_level_registry": "ຄັງເກັບອິເມຈລະດັບໂລກ",

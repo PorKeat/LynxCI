@@ -425,7 +425,7 @@
     },
     "url": "URL",
     "cancel": "Nuligi",
-    "login_to_lynx-ci_with": "Ensaluti al LynxCI per",
+    "login_to_lynxci_with": "Ensaluti al LynxCI per",
     "login": "Ensaluti",
     "repositories": {
         "title": "Repozitorioj",
@@ -501,7 +501,7 @@
     "default": "defaŭlta",
     "info": "Info",
     "running_version": "Vi uzas LynxCI {0}",
-    "update_lynx-ci": "Bonvolu ĝisdatigi vian LynxCI-instancon al {0}",
+    "update_lynxci": "Bonvolu ĝisdatigi vian LynxCI-instancon al {0}",
     "global_level_secret": "tutmonda sekreto",
     "org_level_secret": "organiza sekreto",
     "login_to_cli": "Ensaluti al CLI",

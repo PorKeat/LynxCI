@@ -489,7 +489,7 @@
         "just_now": "Justo ahora"
     },
     "unknown_error": "Se ha producido un error desconocido",
-    "update_lynx-ci": "Por favor, actualice su instancia de LynxCI a {0}",
+    "update_lynxci": "Por favor, actualice su instancia de LynxCI a {0}",
     "url": "URL",
     "user": {
         "access_denied": "No puede iniciar sesión",
@@ -565,5 +565,5 @@
     "gitea": "Gitea",
     "public_only": "Solo público",
     "extensions_signatures_public_key": "Clave pública para la firma",
-    "login_to_lynx-ci_with": "Iniciar sesión en LynxCI con"
+    "login_to_lynxci_with": "Iniciar sesión en LynxCI con"
 }

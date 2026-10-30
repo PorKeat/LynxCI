@@ -582,7 +582,7 @@
         "just_now": "gerade eben"
     },
     "unknown_error": "Ein unbekannter Fehler ist aufgetreten",
-    "update_lynx-ci": "Du solltest deine LynxCI-Instanz auf {0} aktualisieren",
+    "update_lynxci": "Du solltest deine LynxCI-Instanz auf {0} aktualisieren",
     "url": "URL",
     "user": {
         "access_denied": "Du bist nicht berechtigt, dich anzumelden",
@@ -768,7 +768,7 @@
     "advanced_options": "Erweiterte Optionen",
     "leave_empty_to_keep_current_value": "Leer lassen, um den aktuellen Wert beizubehalten",
     "forge_deleted": "Plattform gelöscht",
-    "login_to_lynx-ci_with": "In LynxCI anmelden mit",
+    "login_to_lynxci_with": "In LynxCI anmelden mit",
     "forges": "Plattformen",
     "forges_desc": "Die Plattformen konfigurieren, auf denen Repositorys gehostet sind, für die LynxCI verwendet wird.",
     "add_forge": "Plattform hinzufügen",

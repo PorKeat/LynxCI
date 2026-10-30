@@ -1,0 +1,15 @@
+{
+  "name": "LynxCI",
+  "short_name": "LynxCI",
+  "description": "A simple, powerful, self-hosted CI/CD engine.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0d0c0f",
+  "theme_color": "#f66008",
+  "icons": [
+    { "src": "favicons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "favicons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "favicons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

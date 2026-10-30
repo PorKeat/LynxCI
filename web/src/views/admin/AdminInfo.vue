@@ -8,7 +8,7 @@
       </i18n-t>
 
       <Error v-if="version?.needsUpdate">
-        <i18n-t keypath="update_lynx-ci" tag="span">
+        <i18n-t keypath="update_lynxci" tag="span">
           <a
             v-if="!version.usesNext"
             :href="`https://github.com/PorKeat/LynxCI/releases/tag/${version.latest}`"

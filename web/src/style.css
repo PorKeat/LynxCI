@@ -147,6 +147,72 @@
     linear-gradient(160deg, #1b181d 0%, #0d0c0f 100%);
 }
 
+/* Full-page login backdrop: warm mesh, subtle grid, floating glow. */
+.wp-login-page {
+  isolation: isolate;
+  background:
+    radial-gradient(1000px 600px at 12% -10%, rgba(246, 96, 8, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 90% 110%, rgba(255, 171, 115, 0.2), transparent 60%),
+    linear-gradient(180deg, #fffaf5 0%, #f6ebe2 100%);
+}
+
+:root[data-theme='dark'] .wp-login-page {
+  background:
+    radial-gradient(1000px 600px at 12% -10%, rgba(246, 96, 8, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 90% 110%, rgba(255, 138, 61, 0.14), transparent 60%),
+    linear-gradient(180deg, #0c0b0e 0%, #141117 60%, #0a090c 100%);
+}
+
+.wp-login-page::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 90, 70, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 90, 70, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: '';
+  mask-image: radial-gradient(circle at 50% 45%, black, transparent 75%);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, black, transparent 75%);
+}
+
+:root[data-theme='dark'] .wp-login-page::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.wp-login-page::after {
+  position: absolute;
+  top: -12%;
+  right: -6%;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(246, 96, 8, 0.24), transparent 70%);
+  content: '';
+  filter: blur(40px);
+  pointer-events: none;
+  animation: wp-float 14s ease-in-out infinite;
+}
+
+@keyframes wp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-40px, 36px, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-login-page::after {
+    animation: none;
+  }
+}
+
 html,
 body,
 #app {
