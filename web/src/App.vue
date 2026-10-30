@@ -22,6 +22,19 @@
         </main>
       </div>
       <MobileNav v-if="!focusMode" />
+      <Transition name="focus-exit">
+        <button
+          v-if="focusMode"
+          type="button"
+          class="border-wp-background-400/70 bg-wp-background-100/90 text-wp-text-100 hover:border-int-wp-primary-400/40 hover:bg-wp-control-neutral-100 dark:bg-wp-background-300/90 fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium shadow-xl backdrop-blur-xl sm:right-6 sm:bottom-6 dark:border-white/10"
+          :title="$t('workspace.exit_focus_mode')"
+          :aria-label="$t('workspace.exit_focus_mode')"
+          @click="exitFocusMode"
+        >
+          <Icon name="exit-fullscreen" class="text-int-wp-primary-400 h-4 w-4" />
+          {{ $t('workspace.exit_focus_mode') }}
+        </button>
+      </Transition>
       <CommandPalette />
     </template>
     <notifications position="bottom right" />
@@ -38,6 +51,7 @@ import MobileNav from '~/components/layout/MobileNav.vue';
 import WorkspaceSidebar from '~/components/layout/WorkspaceSidebar.vue';
 import Navbar from '~/components/layout/header/Navbar.vue';
 import PipelineFeedSidebar from '~/components/pipeline-feed/PipelineFeedSidebar.vue';
+import Icon from '~/components/atomic/Icon.vue';
 import useApiClient from '~/compositions/useApiClient';
 import useNotifications from '~/compositions/useNotifications';
 import useUserConfig from '~/compositions/useUserConfig';
@@ -45,7 +59,7 @@ import useUserConfig from '~/compositions/useUserConfig';
 const route = useRoute();
 const apiClient = useApiClient();
 const { notify } = useNotifications();
-const { userConfig } = useUserConfig();
+const { userConfig, setUserConfig } = useUserConfig();
 const i18n = useI18n();
 
 // eslint-disable-next-line promise/prefer-await-to-callbacks
@@ -60,6 +74,10 @@ apiClient.setErrorHandler((err) => {
 const layout = computed(() => route.meta.layout ?? 'default');
 const focusMode = computed(() => userConfig.value.focusMode);
 const density = computed(() => userConfig.value.density);
+
+function exitFocusMode() {
+  setUserConfig('focusMode', false);
+}
 
 const { locale } = useI18n();
 watch(
@@ -88,5 +106,16 @@ watch(
 .slide-right-enter-from,
 .slide-right-leave-to {
   transform: translate(100%, 0);
+}
+
+.focus-exit-enter-active,
+.focus-exit-leave-active {
+  transition: all 0.2s ease;
+}
+
+.focus-exit-enter-from,
+.focus-exit-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
 }
 </style>

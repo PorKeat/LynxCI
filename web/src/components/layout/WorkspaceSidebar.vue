@@ -57,6 +57,7 @@
             {{ activePipelines.length }}
           </span>
         </button>
+        <div class="sidebar-section mt-2">{{ $t('settings') }}</div>
         <router-link
           v-if="user?.admin"
           :to="{ name: 'admin-settings' }"
@@ -65,6 +66,10 @@
         >
           <Icon name="settings" class="h-4 w-4 shrink-0" />
           <span class="min-w-0 flex-1 truncate">{{ $t('admin.settings.settings') }}</span>
+        </router-link>
+        <router-link :to="{ name: 'user' }" class="sidebar-link" :class="{ 'sidebar-link-active': isUserActive }">
+          <Icon name="user" class="h-4 w-4 shrink-0" />
+          <span class="min-w-0 flex-1 truncate">{{ $t('user.settings.settings') }}</span>
         </router-link>
       </nav>
 
@@ -200,6 +205,7 @@ const recentRepos = computed(() =>
 );
 const isReposActive = computed(() => route.path.startsWith('/repos'));
 const isAdminActive = computed(() => route.path.startsWith('/admin'));
+const isUserActive = computed(() => route.path.startsWith('/user'));
 const focusMode = computed(() => userConfig.value.focusMode);
 const density = computed(() => userConfig.value.density);
 

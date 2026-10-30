@@ -21,13 +21,16 @@
 
     <button
       type="button"
-      class="hidden h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2 text-[11px] text-white/50 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white/80 sm:flex"
+      class="hidden h-9 max-w-lg min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-left text-xs text-white/50 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white/80 md:flex"
       :title="$t('command_palette.trigger')"
       :aria-label="$t('command_palette.trigger')"
       @click="openPalette"
     >
-      <Icon name="search" class="h-3.5 w-3.5 shrink-0" />
-      <span>{{ shortcut }}</span>
+      <Icon name="search" class="h-4 w-4 shrink-0" />
+      <span class="min-w-0 flex-1 truncate">{{ $t('command_palette.trigger') }}</span>
+      <kbd class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-white/40">
+        {{ shortcut }}
+      </kbd>
     </button>
 
     <div class="ml-auto flex min-w-0 items-center gap-2">
