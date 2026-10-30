@@ -8,7 +8,8 @@
     "empty": {
       "title": "No repositories yet",
       "desc": "Add a repository from your forge to start building, testing, and deploying with LynxCI.",
-      "hint": "Works with GitHub, GitLab, Gitea, Forgejo, and Bitbucket."
+      "hint": "Works with GitHub, GitLab, Gitea, Forgejo, and Bitbucket.",
+      "connected": "Connected via {forge}"
     },
     "stats": {
       "repositories": "Repositories",

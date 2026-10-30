@@ -1,22 +1,39 @@
 <template>
-  <nav class="wp-navbar flex p-4 font-bold text-white">
-    <div class="flex items-center space-x-2">
-      <router-link :to="{ name: 'home' }" class="-my-2 flex flex-col px-2">
+  <nav class="wp-navbar flex items-center gap-3 px-4 py-2 text-white">
+    <div class="flex min-w-0 items-center gap-1">
+      <router-link
+        :to="{ name: 'home' }"
+        class="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-white/5"
+      >
         <img :src="logoMark" class="h-8 w-8 drop-shadow-[0_4px_14px_rgba(246,96,8,0.45)]" alt="LynxCI" />
-        <span class="text-xs" :title="version?.current">{{ version?.currentShort }}</span>
+        <span class="hidden items-center gap-2 sm:flex">
+          <span class="text-sm font-semibold tracking-tight text-white">{{ brandName }}</span>
+          <span
+            v-if="version?.currentShort"
+            :title="version?.current"
+            class="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-white/50"
+          >
+            {{ version.currentShort }}
+          </span>
+        </span>
       </router-link>
-      <router-link v-if="user" :to="{ name: 'repos' }" class="navbar-clickable navbar-link">
-        <span class="flex md:hidden">{{ $t('repos') }}</span>
-        <span class="hidden md:flex">{{ $t('repositories.title') }}</span>
-      </router-link>
-      <a href="https://lynx-ci.org/" target="_blank" class="navbar-clickable navbar-link hidden md:flex">{{
-        $t('docs')
-      }}</a>
-      <a v-if="enableSwagger" :href="apiUrl" target="_blank" class="navbar-clickable navbar-link hidden md:flex">{{
-        $t('api')
-      }}</a>
+
+      <div class="ml-1 flex items-center gap-1">
+        <router-link
+          v-if="user"
+          :to="{ name: 'repos' }"
+          class="navbar-link"
+          :class="{ 'navbar-link-active': isReposActive }"
+        >
+          <span class="flex md:hidden">{{ $t('repos') }}</span>
+          <span class="hidden md:flex">{{ $t('repositories.title') }}</span>
+        </router-link>
+        <a href="https://lynx-ci.org/" target="_blank" class="navbar-link hidden md:flex">{{ $t('docs') }}</a>
+        <a v-if="enableSwagger" :href="apiUrl" target="_blank" class="navbar-link hidden md:flex">{{ $t('api') }}</a>
+      </div>
     </div>
-    <div class="-m-1.5 ml-auto flex items-center space-x-2">
+
+    <div class="ml-auto flex items-center gap-1">
       <IconButton
         v-if="user?.admin"
         class="navbar-icon relative"
@@ -24,26 +41,32 @@
         :to="{ name: 'admin-settings' }"
       >
         <Icon name="settings" />
-        <div v-if="version?.needsUpdate" class="bg-wp-error-100 absolute top-2 right-2 h-3 w-3 rounded-full" />
+        <div
+          v-if="version?.needsUpdate"
+          class="bg-wp-error-100 absolute top-1.5 right-1.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#1b181d]"
+        />
       </IconButton>
 
       <ActivePipelines v-if="user" class="navbar-icon p-1.5!" />
-      <IconButton v-if="user" :to="{ name: 'user' }" :title="$t('user.settings.settings')" class="navbar-icon p-1.5!">
-        <img v-if="user && user.avatar_url" class="rounded-md" :src="`${user.avatar_url}`" />
+      <IconButton v-if="user" :to="{ name: 'user' }" :title="$t('user.settings.settings')" class="navbar-icon p-1!">
+        <img
+          v-if="user && user.avatar_url && !avatarFailed"
+          class="h-full w-full rounded-full object-cover ring-1 ring-white/20"
+          :src="`${user.avatar_url}`"
+          alt=""
+          @error="avatarFailed = true"
+        />
+        <span v-else class="text-xs font-semibold text-white/80">
+          {{ user?.login?.charAt(0).toUpperCase() }}
+        </span>
       </IconButton>
-      <Button
-        v-else
-        :text="$t('login')"
-        :to="{ name: 'login' }"
-        color="primary"
-        class="navbar-link !border-transparent"
-        @click="saveRedirect"
-      />
+      <Button v-else :text="$t('login')" :to="{ name: 'login' }" color="primary" class="ml-1" @click="saveRedirect" />
     </div>
   </nav>
 </template>
 
 <script lang="ts" setup>
+import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 import logoMark from '~/assets/logo-mark.png';
@@ -64,6 +87,9 @@ const route = useRoute();
 const authentication = useAuthentication();
 const { user } = authentication;
 const apiUrl = `${config.rootPath ?? ''}/swagger/index.html`;
+const brandName = 'LynxCI';
+const avatarFailed = ref(false);
+const isReposActive = computed(() => route.path.startsWith('/repos'));
 
 const { enableSwagger } = config;
 
@@ -76,7 +102,7 @@ function saveRedirect() {
 @reference '~/tailwind.css';
 
 .navbar-icon {
-  @apply h-11 w-11 rounded-md p-2.5 hover:bg-black/20! dark:hover:bg-white/10!;
+  @apply flex h-9 w-9 items-center justify-center rounded-lg p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white;
 }
 
 .navbar-icon :deep(svg) {
@@ -84,6 +110,21 @@ function saveRedirect() {
 }
 
 .navbar-link {
-  @apply -my-1 rounded-md px-3 py-2 hover:bg-black/20! dark:hover:bg-white/10!;
+  @apply relative rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white;
+}
+
+.navbar-link-active {
+  @apply bg-white/10 text-white;
+}
+
+.navbar-link-active::after {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--color-int-wp-primary-400);
+  content: '';
 }
 </style>

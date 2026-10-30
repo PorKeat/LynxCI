@@ -80,7 +80,7 @@
               <span
                 class="border-int-wp-primary-400/30 bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-[0_0_40px_-8px_rgba(246,96,8,0.6)]"
               >
-                <Icon name="repo" class="h-8 w-8" />
+                <Icon :name="forgeIcon" class="h-8 w-8" />
               </span>
               <div class="flex flex-col gap-2">
                 <h2 class="text-wp-text-100 text-2xl font-semibold tracking-tight">
@@ -98,7 +98,14 @@
                   @click="refreshRepositories"
                 />
               </div>
-              <p class="text-wp-text-alt-100 text-xs">{{ $t('repositories.empty.hint') }}</p>
+              <p
+                v-if="forges.length > 0"
+                class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 text-wp-text-alt-100 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] dark:border-white/10 dark:bg-white/5"
+              >
+                <span class="bg-wp-state-ok-100 h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(46,160,67,0.8)]" />
+                {{ $t('repositories.empty.connected', { forge: connectedForge }) }}
+              </p>
+              <p v-else class="text-wp-text-alt-100 text-xs">{{ $t('repositories.empty.hint') }}</p>
             </div>
           </div>
 
@@ -167,18 +174,56 @@ import { useI18n } from 'vue-i18n';
 
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
+import type { IconNames } from '~/components/atomic/Icon.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';
 import RepoItem from '~/components/repo/RepoItem.vue';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
+import useApiClient from '~/compositions/useApiClient';
 import useRepos from '~/compositions/useRepos';
 import { useRepoSearch } from '~/compositions/useRepoSearch';
 import { useWPTitle } from '~/compositions/useWPTitle';
+import type { Forge } from '~/lib/api/types';
 import { useRepoStore } from '~/store/repos';
 
+const apiClient = useApiClient();
 const repoStore = useRepoStore();
+const forges = ref<Forge[]>([]);
 
 const { sortReposByLastAccess, sortReposByLastActivity, repoWithLastPipeline } = useRepos();
 const repos = computed(() => Object.values(repoStore.ownedRepos).map((r) => repoWithLastPipeline(r)));
+
+const forgeIcons: Record<string, IconNames> = {
+  github: 'github',
+  gitlab: 'gitlab',
+  gitea: 'gitea',
+  forgejo: 'forgejo',
+  bitbucket: 'bitbucket',
+  'bitbucket-dc': 'bitbucket-dc',
+  addon: 'repo',
+};
+const forgeLabels: Record<string, string> = {
+  github: 'GitHub',
+  gitlab: 'GitLab',
+  gitea: 'Gitea',
+  forgejo: 'Forgejo',
+  bitbucket: 'Bitbucket',
+  'bitbucket-dc': 'Bitbucket DC',
+  addon: 'Addon',
+};
+const primaryForge = computed(() => forges.value[0]);
+const forgeIcon = computed<IconNames>(() => forgeIcons[primaryForge.value?.type ?? ''] ?? 'repo');
+const connectedForge = computed(() => {
+  const forge = primaryForge.value;
+  if (!forge) return '';
+  const label = forgeLabels[forge.type] ?? forge.type;
+  const rawUrl = forge.url || forge.oauth_host;
+  if (!rawUrl) return label;
+  try {
+    return `${label} · ${new URL(rawUrl).host}`;
+  } catch {
+    return label;
+  }
+});
 
 const activeStatuses = new Set(['blocked', 'pending', 'running', 'started']);
 const attentionStatuses = new Set(['declined', 'error', 'failure', 'killed']);
@@ -202,7 +247,8 @@ const { doSubmit: refreshRepositories, isLoading: isRefreshing } = useAsyncActio
 });
 
 onMounted(async () => {
-  await repoStore.loadRepos();
+  const [forgeList] = await Promise.all([apiClient.getForges(), repoStore.loadRepos()]);
+  forges.value = forgeList ?? [];
 });
 
 const { t } = useI18n();
