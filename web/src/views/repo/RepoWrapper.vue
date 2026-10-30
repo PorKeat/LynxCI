@@ -26,12 +26,14 @@
     <template #tabActions>
       <Button
         v-if="repoPermissions.push && route.name !== 'repo-manual'"
+        color="primary"
         :text="$t('repo.manual_pipeline.trigger')"
         start-icon="manual-pipeline"
         :to="{ name: 'repo-manual' }"
       />
       <Button
         v-else-if="repoPermissions.push"
+        color="glass"
         :text="$t('repo.manual_pipeline.show_pipelines')"
         start-icon="back"
         :to="{ name: 'repo' }"

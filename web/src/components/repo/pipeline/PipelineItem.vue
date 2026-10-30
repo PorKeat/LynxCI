@@ -1,5 +1,8 @@
 <template>
-  <ListItem v-if="pipeline" class="w-full p-0!">
+  <ListItem
+    v-if="pipeline"
+    class="border-wp-background-400/70! bg-wp-background-200/70! hover:border-int-wp-primary-400/40! hover:bg-wp-control-neutral-100/60! dark:bg-wp-background-200/50! dark:hover:bg-wp-control-neutral-200/60! relative w-full overflow-hidden rounded-xl! p-0! transition-colors dark:border-white/10!"
+  >
     <div class="flex w-11 items-center">
       <div
         class="h-full w-3"
@@ -12,12 +15,11 @@
         }"
       />
       <div class="flex h-full w-6 flex-wrap items-center justify-between">
-        <PipelineRunningIcon v-if="pipeline.status === 'started' || pipeline.status === 'running'" />
-        <PipelineStatusIcon v-else class="mx-2 md:mx-3" :status="pipeline.status" />
+        <PipelineStatusIcon class="mx-2 md:mx-3" :status="pipeline.status" />
       </div>
     </div>
 
-    <div class="flex min-w-0 grow flex-wrap px-4 py-2 md:flex-nowrap">
+    <div class="flex min-w-0 grow flex-wrap px-4 py-2 md:flex-nowrap" :class="{ 'pb-14!': isRunning }">
       <div class="hidden shrink-0 items-center md:flex">
         <Icon v-if="pipeline.event === 'cron'" name="stopwatch" class="text-wp-text-100" />
         <img v-else class="w-6 rounded-md" :src="pipeline.author_avatar" />
@@ -74,6 +76,8 @@
         </div>
       </div>
     </div>
+
+    <LynxWalk v-if="isRunning" />
   </ListItem>
 </template>
 
@@ -85,7 +89,7 @@ import Icon from '~/components/atomic/Icon.vue';
 import ListItem from '~/components/atomic/ListItem.vue';
 import RenderMarkdown from '~/components/atomic/RenderMarkdown.vue';
 import { pipelineStatusColors } from '~/components/repo/pipeline/pipeline-status';
-import PipelineRunningIcon from '~/components/repo/pipeline/PipelineRunningIcon.vue';
+import LynxWalk from '~/components/repo/pipeline/LynxWalk.vue';
 import PipelineStatusIcon from '~/components/repo/pipeline/PipelineStatusIcon.vue';
 import { useDate } from '~/compositions/useDate';
 import usePipeline from '~/compositions/usePipeline';
@@ -99,6 +103,7 @@ const { t } = useI18n();
 const { durationAsNumber } = useDate();
 
 const pipeline = toRef(props, 'pipeline');
+const isRunning = computed(() => pipeline.value.status === 'running' || pipeline.value.status === 'started');
 const { since, duration, durationElapsed, message, shortMessage, prettyRef, created } = usePipeline(pipeline);
 
 const pipelineEventTitle = computed(() => {
