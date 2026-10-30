@@ -261,8 +261,12 @@
       "flow": {
         "start": "Start",
         "done": "Done",
+        "title": "Execution flow",
         "empty": "There are no steps to visualize yet.",
-        "hint": "Select a step to open its logs."
+        "hint": "Select a step to open its logs.",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "fit": "Fit to view"
       },
       "step_types": {
         "clone": "Clone",
