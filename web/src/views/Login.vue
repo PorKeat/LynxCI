@@ -2,7 +2,12 @@
   <main
     class="wp-login-page relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-4 md:p-8"
   >
-    <AuroraBackground class="-z-10" />
+    <LetterGlitch
+      :glitch-colors="glitchColors"
+      :glitch-speed="65"
+      smooth
+      class="wp-letter-glitch -z-10 opacity-20 dark:opacity-25"
+    />
 
     <Error v-if="errorMessage" class="relative z-10 w-full md:w-3xl">
       <span class="whitespace-pre">{{ errorMessage }}</span>
@@ -25,8 +30,12 @@
       radius="1.5rem"
       class="relative z-10 w-full shadow-[0_40px_120px_-50px_rgba(246,96,8,0.55)] md:w-4xl"
     >
-      <div
-        class="border-wp-background-300/70 bg-wp-background-100/80 dark:bg-wp-background-200/80 min-h-sm flex w-full flex-col overflow-hidden rounded-3xl border ring-1 ring-black/5 backdrop-blur-xl md:flex-row dark:border-white/10 dark:ring-white/10"
+      <CardSpotlight
+        :gradient-size="520"
+        gradient-color="rgba(246, 96, 8, 0.2)"
+        :gradient-opacity="0.8"
+        class="border-wp-background-300/70 bg-wp-background-100/90 dark:bg-wp-background-200/90 min-h-sm w-full rounded-3xl border ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:ring-white/10"
+        slot-class="flex w-full flex-col md:flex-row"
       >
         <div
           class="wp-login-hero relative flex min-h-64 items-center justify-center overflow-hidden md:min-h-[28rem] md:w-1/2"
@@ -34,7 +43,7 @@
           <div class="bg-int-wp-primary-400/30 absolute h-64 w-64 rounded-full blur-3xl" />
           <img
             :src="logo"
-            class="relative h-56 w-56 object-contain drop-shadow-[0_30px_70px_rgba(246,96,8,0.45)] md:h-72 md:w-72"
+            class="logo-float relative h-56 w-56 object-contain drop-shadow-[0_30px_70px_rgba(246,96,8,0.45)] md:h-72 md:w-72"
             alt="LynxCI"
           />
         </div>
@@ -43,6 +52,14 @@
           class="border-wp-background-300/70 flex flex-1 flex-col justify-center gap-6 p-6 text-center md:border-l md:p-10 md:text-left dark:border-white/10"
         >
           <div class="flex flex-col items-center gap-3 md:items-start">
+            <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
+            <span
+              class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/70 text-wp-text-alt-100 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-semibold tracking-[0.2em] uppercase dark:border-white/10 dark:bg-white/5"
+            >
+              <span class="bg-int-wp-primary-400 h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(246,96,8,0.8)]" />
+              Self-hosted · Open source
+            </span>
+            <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
             <h1 class="text-wp-text-100 text-2xl font-semibold tracking-tight">
               <TextGenerateEffect :words="$t('login_to_lynxci_with')" class="tracking-tight" />
             </h1>
@@ -96,10 +113,28 @@
             </ShimmerButton>
           </div>
 
-          <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
-          <p class="text-wp-text-alt-100 text-[11px]">Self-hosted CI/CD · Your server, your data</p>
+          <div class="flex flex-col items-center gap-2 md:items-start">
+            <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
+            <p class="text-wp-text-alt-100 text-[11px]">Self-hosted CI/CD · Your server, your data</p>
+            <div class="text-wp-text-alt-100 flex items-center gap-3 text-[11px]">
+              <a href="https://lynx-ci.org/" target="_blank" class="hover:text-int-wp-primary-300 transition-colors">{{
+                $t('docs')
+              }}</a>
+              <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
+              <span class="opacity-40">·</span>
+              <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
+              <a
+                href="https://github.com/PorKeat/LynxCI"
+                target="_blank"
+                class="hover:text-int-wp-primary-300 transition-colors"
+              >
+                GitHub
+              </a>
+              <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
+            </div>
+          </div>
         </div>
-      </div>
+      </CardSpotlight>
     </StarBorder>
   </main>
 </template>
@@ -113,7 +148,8 @@ import logo from '~/assets/logo.png';
 import Error from '~/components/atomic/Error.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
-import AuroraBackground from '~/components/ui/AuroraBackground.vue';
+import CardSpotlight from '~/components/ui/CardSpotlight.vue';
+import LetterGlitch from '~/components/ui/LetterGlitch.vue';
 import ShimmerButton from '~/components/ui/ShimmerButton.vue';
 import ShinyText from '~/components/ui/ShinyText.vue';
 import StarBorder from '~/components/ui/StarBorder.vue';
@@ -128,6 +164,7 @@ const { authenticate } = useAuthentication();
 const i18n = useI18n();
 const apiClient = useApiClient();
 
+const glitchColors = ['#f66008', '#c24a00', '#8a5a42', '#3b373c'];
 const forges = ref<Forge[]>([]);
 
 const authErrorMessages = {
@@ -203,3 +240,26 @@ const forgesWithNameAndFavicon = computed(() =>
   }),
 );
 </script>
+
+<style scoped>
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.logo-float {
+  animation: logo-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-float {
+    animation: none;
+  }
+}
+</style>

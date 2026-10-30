@@ -33,7 +33,8 @@ keep the upstream attribution header.
 The login page ([`web/src/views/Login.vue`](web/src/views/Login.vue)) demonstrates the intended
 style:
 
-- Inspira UI **Aurora Background** for the animated page backdrop
+- Vue Bits **Letter Glitch** for the animated letterfield backdrop
+- Inspira UI **Card Spotlight** for the cursor-following card glow
 - Inspira UI **Text Generate Effect** for the heading
 - Inspira UI **Shimmer Button** for the forge sign-in action
 - Vue Bits **Star Border** around the login card
