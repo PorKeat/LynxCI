@@ -19,16 +19,19 @@
       />
     </template>
 
-    <div v-if="!selectedCron" class="text-wp-text-100 space-y-4">
-      <ListItem v-for="cron in crons" :key="cron.id" class="gap-3">
-        <span
-          class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
-        >
-          <Icon name="cron" class="h-4 w-4" />
-        </span>
-        <div class="min-w-0 flex-1">
-          <div class="text-wp-text-100 truncate text-sm font-medium">{{ cron.name }}</div>
-          <div class="text-wp-text-alt-100 mt-0.5 text-xs">
+    <div v-if="!selectedCron" class="text-wp-text-100 space-y-3">
+      <DataTable v-if="crons && crons.length > 0" :columns="columns">
+        <div v-for="cron in crons" :key="cron.id" class="wp-table-row">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span
+              class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+            >
+              <Icon name="cron" class="h-4 w-4" />
+            </span>
+            <span class="text-wp-text-100 truncate text-sm font-medium">{{ cron.name }}</span>
+          </div>
+
+          <div class="text-wp-text-alt-100 text-xs">
             <span
               v-if="cron.enabled && cron.next_exec && cron.next_exec > 0"
               :title="$t('repo.settings.crons.your_timezone')"
@@ -42,22 +45,36 @@
             <span v-else-if="cron.enabled">{{ $t('repo.settings.crons.not_executed_yet') }}</span>
             <span v-else>{{ $t('disabled') }}</span>
           </div>
-        </div>
-        <div class="ml-auto flex shrink-0 items-center gap-1">
-          <IconButton icon="play-outline" :title="$t('repo.settings.crons.run')" @click="runCron(cron)" />
-          <IconButton icon="edit" :title="$t('repo.settings.crons.edit')" @click="selectedCron = cron" />
-          <IconButton
-            icon="trash"
-            class="hover:text-wp-error-100"
-            :is-loading="isDeleting"
-            :title="$t('repo.settings.crons.delete')"
-            @click="deleteCron(cron)"
-          />
-        </div>
-      </ListItem>
 
-      <div v-if="loading" class="flex justify-center">
-        <Icon name="spinner" class="animate-spin" />
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 text-xs"
+              :class="cron.enabled ? 'text-wp-state-ok-100' : 'text-wp-text-alt-100'"
+            >
+              <span
+                class="h-1.5 w-1.5 rounded-full"
+                :class="cron.enabled ? 'bg-wp-state-ok-100' : 'bg-wp-state-neutral-100'"
+              />
+              {{ cron.enabled ? $t('repo.settings.crons.enabled') : $t('disabled') }}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-end gap-1">
+            <IconButton icon="play-outline" :title="$t('repo.settings.crons.run')" @click="runCron(cron)" />
+            <IconButton icon="edit" :title="$t('repo.settings.crons.edit')" @click="selectedCron = cron" />
+            <IconButton
+              icon="trash"
+              class="hover:text-wp-error-100"
+              :is-loading="isDeleting"
+              :title="$t('repo.settings.crons.delete')"
+              @click="deleteCron(cron)"
+            />
+          </div>
+        </div>
+      </DataTable>
+
+      <div v-if="loading" class="flex justify-center py-6">
+        <Icon name="spinner" class="text-wp-text-alt-100 animate-spin" />
       </div>
       <div
         v-else-if="crons?.length === 0"
@@ -157,12 +174,13 @@ import { useI18n } from 'vue-i18n';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
-import ListItem from '~/components/atomic/ListItem.vue';
 import Checkbox from '~/components/form/Checkbox.vue';
 import InputField from '~/components/form/InputField.vue';
 import KeyValueEditor from '~/components/form/KeyValueEditor.vue';
 import SelectField from '~/components/form/SelectField.vue';
 import TextField from '~/components/form/TextField.vue';
+import DataTable from '~/components/layout/DataTable.vue';
+import type { TableColumn } from '~/components/layout/DataTable.vue';
 import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
@@ -182,6 +200,13 @@ const repo = requiredInject('repo');
 const selectedCron = ref<Partial<Cron>>();
 const isEditingCron = computed(() => !!selectedCron.value?.id);
 const date = useDate();
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'name', label: i18n.t('repo.settings.crons.name.name') },
+  { key: 'next_run', label: i18n.t('table.next_run') },
+  { key: 'status', label: i18n.t('table.status'), width: '8rem' },
+  { key: 'actions', label: i18n.t('table.actions'), width: '7rem', align: 'right' },
+]);
 
 const timezones = Intl.supportedValuesOf('timeZone').map((tz) => ({
   value: tz,

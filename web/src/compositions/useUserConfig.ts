@@ -5,6 +5,9 @@ interface UserConfig {
   isPipelineFeedOpen: boolean;
   redirectUrl: string;
   collapseLogGroupsByDefault: boolean;
+  density: 'comfortable' | 'compact';
+  focusMode: boolean;
+  pinnedRepos: number[];
 }
 
 const config = useStorage<UserConfig>(
@@ -13,6 +16,9 @@ const config = useStorage<UserConfig>(
     isPipelineFeedOpen: false,
     redirectUrl: '',
     collapseLogGroupsByDefault: true,
+    density: 'comfortable',
+    focusMode: false,
+    pinnedRepos: [],
   },
   undefined,
   { mergeDefaults: true },

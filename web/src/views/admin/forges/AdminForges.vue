@@ -4,32 +4,40 @@
       <Button :text="$t('add_forge')" start-icon="plus" :to="{ name: 'admin-settings-forge-create' }" />
     </template>
 
-    <div class="text-wp-text-100 space-y-2">
-      <ListItem v-for="forge in forges" :key="forge.id" class="gap-3">
-        <span
-          class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
-        >
-          <Icon name="forge" class="h-4 w-4" />
-        </span>
-        <span class="min-w-0 flex-1 truncate text-sm font-medium">
-          {{ forge.url.replace(/http(s):\/\//, '') }}
-        </span>
-        <Badge :value="forge.type" />
-        <div class="ml-auto flex shrink-0 items-center gap-1">
-          <IconButton
-            icon="edit"
-            :title="$t('edit_forge')"
-            :to="{ name: 'admin-settings-forge', params: { forgeId: forge.id } }"
-          />
-          <IconButton
-            icon="trash"
-            :title="$t('delete_forge')"
-            class="hover:text-wp-error-100"
-            :is-loading="isDeleting"
-            @click="deleteForge(forge)"
-          />
+    <div class="text-wp-text-100 space-y-3">
+      <DataTable v-if="forges && forges.length > 0" :columns="columns">
+        <div v-for="forge in forges" :key="forge.id" class="wp-table-row">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span
+              class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+            >
+              <Icon name="forge" class="h-4 w-4" />
+            </span>
+            <span class="text-wp-text-100 truncate text-sm font-medium">
+              {{ forge.url.replace(/http(s):\/\//, '') }}
+            </span>
+          </div>
+
+          <div>
+            <Badge :value="forge.type" />
+          </div>
+
+          <div class="flex items-center justify-end gap-1">
+            <IconButton
+              icon="edit"
+              :title="$t('edit_forge')"
+              :to="{ name: 'admin-settings-forge', params: { forgeId: forge.id } }"
+            />
+            <IconButton
+              icon="trash"
+              :title="$t('delete_forge')"
+              class="hover:text-wp-error-100"
+              :is-loading="isDeleting"
+              @click="deleteForge(forge)"
+            />
+          </div>
         </div>
-      </ListItem>
+      </DataTable>
 
       <div v-if="loading" class="flex justify-center py-6">
         <Icon name="spinner" class="text-wp-text-alt-100 animate-spin" />
@@ -57,7 +65,8 @@ import Badge from '~/components/atomic/Badge.vue';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
-import ListItem from '~/components/atomic/ListItem.vue';
+import DataTable from '~/components/layout/DataTable.vue';
+import type { TableColumn } from '~/components/layout/DataTable.vue';
 import Settings from '~/components/layout/Settings.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
@@ -69,6 +78,12 @@ import type { Forge } from '~/lib/api/types';
 const apiClient = useApiClient();
 const notifications = useNotifications();
 const { t } = useI18n();
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'forge', label: t('table.forge') },
+  { key: 'type', label: t('forge_type'), width: '9rem' },
+  { key: 'actions', label: t('table.actions'), width: '5.5rem', align: 'right' },
+]);
 
 useWPTitle(computed(() => [t('forges'), t('admin.settings.settings')]));
 

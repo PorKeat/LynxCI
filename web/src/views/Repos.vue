@@ -107,45 +107,11 @@
             </div>
           </div>
 
-          <div
+          <OnboardingWizard
             v-else-if="repos.length === 0 && search === ''"
-            class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 relative overflow-hidden rounded-2xl border p-8 text-center backdrop-blur md:p-14 dark:border-white/10"
-          >
-            <div
-              class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(246,96,8,0.16),transparent_60%)]"
-            />
-            <div class="relative mx-auto flex max-w-xl flex-col items-center gap-5">
-              <span
-                class="border-int-wp-primary-400/30 bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-[0_0_40px_-8px_rgba(246,96,8,0.6)]"
-              >
-                <Icon :name="forgeIcon" class="h-8 w-8" />
-              </span>
-              <div class="flex flex-col gap-2">
-                <h2 class="text-wp-text-100 text-2xl font-semibold tracking-tight">
-                  {{ $t('repositories.empty.title') }}
-                </h2>
-                <p class="text-wp-text-alt-100 mx-auto max-w-md text-sm">{{ $t('repositories.empty.desc') }}</p>
-              </div>
-              <div class="flex flex-wrap items-center justify-center gap-2">
-                <Button color="primary" :to="{ name: 'repo-add' }" start-icon="plus" :text="$t('repo.add')" />
-                <Button
-                  color="glass"
-                  start-icon="refresh"
-                  :text="$t('repositories.refresh')"
-                  :is-loading="isRefreshing"
-                  @click="refreshRepositories"
-                />
-              </div>
-              <p
-                v-if="forges.length > 0"
-                class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 text-wp-text-alt-100 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] dark:border-white/10 dark:bg-white/5"
-              >
-                <span class="bg-wp-state-ok-100 h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(46,160,67,0.8)]" />
-                {{ $t('repositories.empty.connected', { forge: connectedForge }) }}
-              </p>
-              <p v-else class="text-wp-text-alt-100 text-xs">{{ $t('repositories.empty.hint') }}</p>
-            </div>
-          </div>
+            :forges="forges"
+            :connected-forge="connectedForge"
+          />
 
           <div
             v-else-if="reposLastActivity.length === 0"
@@ -212,8 +178,8 @@ import { useI18n } from 'vue-i18n';
 
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
-import type { IconNames } from '~/components/atomic/Icon.vue';
 import Scaffold from '~/components/layout/scaffold/Scaffold.vue';
+import OnboardingWizard from '~/components/repo/OnboardingWizard.vue';
 import RepoItem from '~/components/repo/RepoItem.vue';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
 import useApiClient from '~/compositions/useApiClient';
@@ -230,15 +196,6 @@ const forges = ref<Forge[]>([]);
 const { sortReposByLastAccess, sortReposByLastActivity, repoWithLastPipeline } = useRepos();
 const repos = computed(() => Object.values(repoStore.ownedRepos).map((r) => repoWithLastPipeline(r)));
 
-const forgeIcons: Record<string, IconNames> = {
-  github: 'github',
-  gitlab: 'gitlab',
-  gitea: 'gitea',
-  forgejo: 'forgejo',
-  bitbucket: 'bitbucket',
-  'bitbucket-dc': 'bitbucket-dc',
-  addon: 'repo',
-};
 const forgeLabels: Record<string, string> = {
   github: 'GitHub',
   gitlab: 'GitLab',
@@ -249,7 +206,6 @@ const forgeLabels: Record<string, string> = {
   addon: 'Addon',
 };
 const primaryForge = computed(() => forges.value[0]);
-const forgeIcon = computed<IconNames>(() => forgeIcons[primaryForge.value?.type ?? ''] ?? 'repo');
 const connectedForge = computed(() => {
   const forge = primaryForge.value;
   if (!forge) return '';

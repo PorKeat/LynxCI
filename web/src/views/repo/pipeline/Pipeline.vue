@@ -31,12 +31,22 @@
           <button
             type="button"
             class="view-tab"
-            :class="{ 'view-tab-active': viewMode === 'graph' }"
-            :aria-pressed="viewMode === 'graph'"
-            @click="viewMode = 'graph'"
+            :class="{ 'view-tab-active': viewMode === 'flow' }"
+            :aria-pressed="viewMode === 'flow'"
+            @click="viewMode = 'flow'"
           >
             <Icon name="agent" class="h-4 w-4" />
             <span>{{ $t('repo.pipeline.view_mode.flow') }}</span>
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            :class="{ 'view-tab-active': viewMode === 'timeline' }"
+            :aria-pressed="viewMode === 'timeline'"
+            @click="viewMode = 'timeline'"
+          >
+            <Icon name="timeline" class="h-4 w-4" />
+            <span>{{ $t('repo.pipeline.view_mode.timeline') }}</span>
           </button>
         </div>
       </div>
@@ -85,11 +95,8 @@
       </div>
     </div>
 
-    <div class="flex min-h-0 w-full grow flex-wrap-reverse md:flex-nowrap md:gap-4">
-      <div
-        class="flex min-h-0 w-full flex-col pb-2"
-        :class="viewMode === 'graph' ? 'md:w-8/12' : 'md:w-3/12 md:max-w-md md:min-w-xs'"
-      >
+    <div class="flex min-h-0 w-full grow flex-col gap-3 md:flex-row md:gap-0">
+      <div class="flex min-h-0 min-w-0 flex-1 flex-col pb-2 md:pb-0">
         <PipelineStepList
           v-if="viewMode === 'list'"
           v-model:selected-step-id="selectedStepId"
@@ -97,6 +104,12 @@
           :pipeline="pipeline!"
         />
         <PipelineGraph
+          v-else-if="viewMode === 'flow'"
+          v-model:selected-step-id="selectedStepId"
+          :class="{ 'hidden md:flex': pipeline!.status === 'blocked' }"
+          :pipeline="pipeline!"
+        />
+        <PipelineTimeline
           v-else
           v-model:selected-step-id="selectedStepId"
           :class="{ 'hidden md:flex': pipeline!.status === 'blocked' }"
@@ -104,7 +117,18 @@
         />
       </div>
 
-      <div class="relative flex grow basis-full items-start justify-center md:basis-auto">
+      <div
+        v-if="showLog"
+        class="bg-wp-background-400/40 hover:bg-int-wp-primary-400/50 hidden w-1.5 shrink-0 cursor-col-resize rounded-full transition-colors md:block"
+        :class="{ 'bg-int-wp-primary-400/60': resizing }"
+        @pointerdown="startResize"
+      />
+
+      <div
+        v-if="rightPaneVisible"
+        class="relative flex min-h-0 w-full shrink-0 basis-full flex-col md:w-(--log-width) md:max-w-[900px] md:min-w-[360px] md:basis-auto"
+        :style="{ '--log-width': `${logWidth}px` }"
+      >
         <div v-if="showErrorPanel" class="mb-4 w-full md:mb-auto">
           <Panel>
             <div class="flex flex-col items-center gap-4 text-center">
@@ -155,7 +179,7 @@
 
 <script lang="ts" setup>
 import { useStorage } from '@vueuse/core';
-import { computed, ref, toRef, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -168,6 +192,7 @@ import PipelineGraph from '~/components/repo/pipeline/PipelineGraph.vue';
 import { pipelineStatusColors } from '~/components/repo/pipeline/pipeline-status';
 import PipelineLog from '~/components/repo/pipeline/PipelineLog.vue';
 import PipelineStepList from '~/components/repo/pipeline/PipelineStepList.vue';
+import PipelineTimeline from '~/components/repo/pipeline/PipelineTimeline.vue';
 import useApiClient from '~/compositions/useApiClient';
 import { useAsyncAction } from '~/compositions/useAsyncAction';
 import { useDate } from '~/compositions/useDate';
@@ -245,7 +270,67 @@ const selectedStepId = computed({
   },
 });
 
-const viewMode = useStorage<'list' | 'graph'>('lynx-ci:pipeline-view', 'list');
+type ViewMode = 'list' | 'flow' | 'timeline';
+const storedViewMode = useStorage<string>('lynx-ci:pipeline-view', 'list');
+const viewMode = computed<ViewMode>({
+  get: () => {
+    if (storedViewMode.value === 'graph') {
+      return 'flow';
+    }
+    if (storedViewMode.value === 'flow' || storedViewMode.value === 'timeline') {
+      return storedViewMode.value;
+    }
+    return 'list';
+  },
+  set: (value) => {
+    storedViewMode.value = value;
+  },
+});
+const logWidth = useStorage('lynx-ci:log-width', 520);
+const resizing = ref(false);
+let stopResize: (() => void) | undefined;
+const showLog = computed(
+  () =>
+    selectedStepId.value !== null &&
+    !showErrorPanel.value &&
+    pipeline.value.status !== 'blocked' &&
+    pipeline.value.status !== 'declined',
+);
+const rightPaneVisible = computed(
+  () =>
+    showLog.value ||
+    showErrorPanel.value ||
+    pipeline.value.status === 'blocked' ||
+    pipeline.value.status === 'declined',
+);
+
+function startResize(event: PointerEvent) {
+  event.preventDefault();
+  resizing.value = true;
+  const startX = event.clientX;
+  const startWidth = logWidth.value;
+
+  const onMove = (moveEvent: PointerEvent) => {
+    logWidth.value = Math.min(900, Math.max(360, startWidth + (startX - moveEvent.clientX)));
+  };
+
+  const stop = () => {
+    resizing.value = false;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', stop);
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    stopResize = undefined;
+  };
+
+  document.body.style.cursor = 'col-resize';
+  document.body.style.userSelect = 'none';
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', stop, { once: true });
+  stopResize = stop;
+}
+
+onBeforeUnmount(() => stopResize?.());
 const avatarFailed = ref(false);
 watch(
   () => pipeline.value?.author_avatar,

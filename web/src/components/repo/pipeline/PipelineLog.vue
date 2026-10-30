@@ -96,6 +96,34 @@
       </div>
 
       <div
+        v-if="hasLogs"
+        class="bg-wp-code-100/70 flex flex-wrap items-center gap-2 border-b border-white/5 px-4 py-1.5"
+      >
+        <div class="relative min-w-0 flex-1 sm:max-w-xs">
+          <Icon
+            name="search"
+            class="text-wp-code-text-alt-100 pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2"
+          />
+          <input
+            v-model="searchQuery"
+            type="search"
+            class="bg-wp-background-100/10 text-wp-code-text-100 placeholder:text-wp-code-text-alt-100 focus:border-int-wp-primary-400/60 h-8 w-full rounded-lg border border-white/10 pr-2 pl-8 text-xs outline-none"
+            :placeholder="$t('repo.pipeline.log_search_placeholder')"
+            :aria-label="$t('repo.pipeline.log_search_placeholder')"
+            @keydown.enter.prevent="nextMatch"
+          />
+        </div>
+        <span v-if="searchQuery" class="text-wp-code-text-alt-100 text-[10px] tabular-nums">{{ matchLabel }}</span>
+        <IconButton
+          v-if="errorCount > 0"
+          :title="$t('repo.pipeline.log_jump_error')"
+          class="hover:bg-white/10!"
+          icon="alert"
+          @click="jumpToFirstError"
+        />
+      </div>
+
+      <div
         v-show="hasLogs && loadedLogs && (log?.length || 0) > 0"
         ref="consoleElement"
         class="grid w-full max-w-full grow scroll-pt-8 auto-rows-min grid-cols-[min-content_minmax(0,1fr)_min-content] overflow-x-hidden overflow-y-auto p-4 text-xs md:text-sm"
@@ -141,7 +169,7 @@
             <div
               v-for="line in group.lines"
               :key="line.index"
-              v-memo="[line, selectedLineNumber]"
+              v-memo="[line, selectedLineNumber, searchMatchNumbers]"
               class="log-row font-mono"
             >
               <a
@@ -163,6 +191,7 @@
                 :class="{
                   'bg-red-600/40 dark:bg-red-500/40': line.type === 'error',
                   'bg-yellow-600/40 dark:bg-yellow-500/40': line.type === 'warning',
+                  'bg-amber-400/10 dark:bg-amber-300/10': searchMatchNumbers.has(line.number),
                   'bg-blue-600/30 dark:bg-blue-500/40': line.number === selectedLineNumber,
                 }"
                 v-html="line.text"
@@ -300,6 +329,24 @@ const selectedLineNumber = computed(() => {
   const value = Number.parseInt(route.hash.substring(2), 10);
   return Number.isNaN(value) ? -1 : value;
 });
+const searchQuery = ref('');
+const matchIndex = ref(0);
+const emptyMatches = new Set<number>();
+const searchMatches = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  if (!query) {
+    return [];
+  }
+  return (log.value ?? []).filter((line) => (line.rawText ?? '').toLowerCase().includes(query));
+});
+const searchMatchNumbers = computed(() =>
+  searchQuery.value.trim() ? new Set(searchMatches.value.map((line) => line.number)) : emptyMatches,
+);
+const matchLabel = computed(() =>
+  searchMatches.value.length === 0 ? '0' : `${matchIndex.value + 1}/${searchMatches.value.length}`,
+);
+const errorLines = computed(() => (log.value ?? []).filter((line) => line.type === 'error'));
+const errorCount = computed(() => errorLines.value.length);
 const typeLabels: Record<string, string> = {
   [StepType.Clone]: i18n.t('repo.pipeline.step_types.clone'),
   [StepType.Commands]: i18n.t('repo.pipeline.step_types.commands'),
@@ -368,6 +415,36 @@ function formatTime(time?: number): string {
   return time === undefined ? '' : `${time}s`;
 }
 
+function scrollToLine(number: number) {
+  const group = groupedLogs.value.find(
+    (entry) => entry.id === number || entry.lines.some((line) => line.number === number),
+  );
+  if (group && collapsedCommands.value.has(group.id)) {
+    collapsedCommands.value.delete(group.id);
+  }
+  void nextTick(() => {
+    document.getElementById(`L${number}`)?.scrollIntoView({
+      block: 'center',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  });
+}
+
+function nextMatch() {
+  if (searchMatches.value.length === 0) {
+    return;
+  }
+  matchIndex.value = (matchIndex.value + 1) % searchMatches.value.length;
+  scrollToLine(searchMatches.value[matchIndex.value].number);
+}
+
+function jumpToFirstError() {
+  const first = errorLines.value[0];
+  if (first) {
+    scrollToLine(first.number);
+  }
+}
+
 function toggleGroup(id: number) {
   if (collapsedCommands.value.has(id)) {
     collapsedCommands.value.delete(id);
@@ -401,13 +478,19 @@ function processText(text: string): string {
 
 function writeLog(line: Partial<LogLine>) {
   const rawText = decode(line.text ?? '');
+  const normalized = rawText.toLowerCase();
+  const type: 'error' | 'warning' | null = /\b(?:error|failed|failure|fatal|panic)\b/.test(normalized)
+    ? 'error'
+    : /\bwarn(?:ing)?\b/.test(normalized)
+      ? 'warning'
+      : null;
   logBuffer.value.push({
     index: line.index ?? 0,
     number: (line.index ?? 0) + 1,
     text: processText(line.text ?? ''),
     rawText,
     time: line.time ?? 0,
-    type: null, // TODO: implement way to detect errors and warnings
+    type,
   });
 }
 
@@ -595,6 +678,14 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   stream.value?.close();
+});
+
+watch(searchQuery, () => {
+  matchIndex.value = 0;
+  const first = searchMatches.value[0];
+  if (first) {
+    scrollToLine(first.number);
+  }
 });
 
 watch(stepSlug, async () => {

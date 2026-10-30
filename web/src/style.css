@@ -226,6 +226,45 @@ body,
   background: rgba(246, 96, 8, 0.25);
 }
 
+.density-compact .p-4 {
+  padding: 0.75rem !important;
+}
+
+.density-compact .p-3 {
+  padding: 0.5rem !important;
+}
+
+.density-compact .gap-4 {
+  gap: 0.75rem !important;
+}
+
+.density-compact .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem !important;
+}
+
+.wp-table-head {
+  @apply text-wp-text-alt-100 border-wp-background-400/50 bg-wp-control-neutral-100/40 hidden border-b px-4 py-2.5 text-[11px] font-semibold tracking-wider uppercase dark:border-white/5 dark:bg-white/5;
+  grid-template-columns: var(--table-cols);
+}
+
+.wp-table-row {
+  @apply border-wp-background-400/50 hover:bg-wp-control-neutral-100/50 grid grid-cols-1 gap-3 border-b px-4 py-3 text-sm transition-colors last:border-0 dark:border-white/5 dark:hover:bg-white/5;
+}
+
+@media (min-width: 768px) {
+  .wp-table-head {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .wp-table-row {
+    grid-template-columns: var(--table-cols);
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
 *::-webkit-scrollbar {
   @apply h-3 w-3 bg-transparent;
 }

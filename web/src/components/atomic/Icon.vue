@@ -46,6 +46,9 @@
   <SvgIcon v-else-if="name === 'status-success'" :path="mdiCheckCircle" size="1.3rem" />
   <SvgIcon v-else-if="name === 'alert'" :path="mdiAlertCircle" size="1.3rem" />
   <SvgIcon v-else-if="name === 'question'" :path="mdiHelpCircle" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'pin'" :path="mdiPinOutline" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'pulse'" :path="mdiPulse" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'timeline'" :path="mdiChartTimelineVariant" size="1.3rem" />
   <SvgIcon v-else-if="name === 'plus'" :path="mdiPlus" size="1.3rem" />
   <SvgIcon v-else-if="name === 'minus'" :path="mdiMinus" size="1.3rem" />
   <SvgIcon v-else-if="name === 'refresh'" :path="mdiRefresh" size="1.3rem" />
@@ -53,6 +56,7 @@
   <SvgIcon v-else-if="name === 'heal'" :path="mdiWrenchCogOutline" size="1.3rem" />
   <SvgIcon v-else-if="name === 'turn-off'" :path="mdiPower" size="1.3rem" />
   <SvgIcon v-else-if="name === 'chevron-right'" :path="mdiChevronRight" size="1.3rem" />
+  <SvgIcon v-else-if="name === 'chevron-down'" :path="mdiChevronDown" size="1.3rem" />
   <SvgIcon v-else-if="name === 'close'" :path="mdiClose" size="1.3rem" />
   <SvgIcon v-else-if="name === 'edit'" :path="mdiPencilOutline" size="1.3rem" />
   <SvgIcon v-else-if="name === 'download'" :path="mdiDownloadOutline" size="1.3rem" />
@@ -120,7 +124,9 @@ import {
   mdiBitbucket,
   mdiBugOutline,
   mdiCalendarClockOutline,
+  mdiChartTimelineVariant,
   mdiCheckCircle,
+  mdiChevronDown,
   mdiChevronRight,
   mdiClockTimeEightOutline,
   mdiClose,
@@ -157,12 +163,14 @@ import {
   mdiPackageVariant,
   mdiPause,
   mdiPencilOutline,
+  mdiPinOutline,
   mdiPlay,
   mdiPlayCircle,
   mdiPlayNetworkOutline,
   mdiPlayOutline,
   mdiPlus,
   mdiPower,
+  mdiPulse,
   mdiPuzzleOutline,
   mdiRadioboxBlank,
   mdiRadioboxIndeterminateVariant,
@@ -229,6 +237,10 @@ export type IconNames =
   | 'blank'
   | 'heal'
   | 'chevron-right'
+  | 'chevron-down'
+  | 'pin'
+  | 'pulse'
+  | 'timeline'
   | 'turn-off'
   | 'close'
   | 'edit'

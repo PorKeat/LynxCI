@@ -33,6 +33,69 @@
       "desc": "Most recently visited repositories sorted by access time"
     }
   },
+  "workspace": {
+    "pinned": "Pinned",
+    "recent": "Recent",
+    "switch_repository": "Switch repository",
+    "focus_mode": "Focus mode",
+    "exit_focus_mode": "Exit focus mode",
+    "focus_mode_desc": "Hide the sidebar and mobile navigation to give pipelines and logs more room.",
+    "density": "Density",
+    "compact_mode": "Compact density",
+    "comfortable_mode": "Comfortable density",
+    "pin_repository": "Pin repository",
+    "unpin_repository": "Unpin repository"
+  },
+  "command_palette": {
+    "title": "Command palette",
+    "trigger": "Search or jump to…",
+    "placeholder": "Search repositories, pages, and actions…",
+    "no_results": "No results found",
+    "navigation": "Navigation",
+    "repositories": "Repositories",
+    "actions": "Actions",
+    "search": "Search",
+    "hint_navigate": "↑↓ navigate",
+    "hint_select": "↵ select",
+    "hint_close": "esc close",
+    "close": "Close"
+  },
+  "onboarding": {
+    "step_connect": "Connect a forge",
+    "step_connect_desc": "Link GitHub, GitLab, Gitea, Forgejo, or Bitbucket so LynxCI can discover repositories.",
+    "step_repo": "Enable a repository",
+    "step_repo_desc": "Choose a repository. LynxCI adds its webhook and loads the pipeline config.",
+    "step_run": "Run your first pipeline",
+    "step_run_desc": "Open the repository and trigger a pipeline. Watch it live in the flow or timeline view.",
+    "connect_forge": "Connect forge",
+    "add_repo": "Add repository",
+    "waiting": "Waiting for a repository"
+  },
+  "table": {
+    "scope": "Scope",
+    "actions": "Actions",
+    "agent": "Agent",
+    "repository": "Repository",
+    "status": "Status",
+    "organization": "Organization",
+    "forge": "Forge",
+    "user": "User",
+    "next_run": "Next run"
+  },
+  "admin_dashboard": {
+    "control_center": "Control center",
+    "title": "Server overview",
+    "desc": "Queue, agents, repositories, and integrations at a glance.",
+    "healthy": "All systems healthy",
+    "attention": "Needs attention",
+    "online_agents": "{online} of {total} online",
+    "active_repos": "{active} active",
+    "fleet": "Agent fleet",
+    "no_agents": "No agents connected yet.",
+    "manage": "Manage",
+    "connected_forges": "{count} connected",
+    "open": "Open"
+  },
   "docs": "Docs",
   "api": "API",
   "logout": "Sign out",
@@ -95,6 +158,22 @@
       }
     },
     "activity": "Activity",
+    "cockpit": {
+      "health": "Build health",
+      "success_rate": "success rate",
+      "success_rate_desc": "{count} completed pipeline runs",
+      "average_duration": "Average duration",
+      "total_runs": "Pipeline runs",
+      "last_result": "Last result",
+      "view_logs": "Latest logs",
+      "last_run": "Last run",
+      "no_runs": "No runs yet",
+      "no_data": "—",
+      "recent_results": "Recent pipeline results",
+      "pipeline_history": "Pipeline history",
+      "pipeline_history_desc": "Every run for this repository, newest first.",
+      "pipeline_count": "{count} runs"
+    },
     "branches": "Branches",
     "pull_requests": "Pull requests",
     "add": "Add repository",
@@ -265,7 +344,8 @@
       "step_count": "{count} steps",
       "view_mode": {
         "list": "List",
-        "flow": "Flow"
+        "flow": "Flow",
+        "timeline": "Timeline"
       },
       "flow": {
         "start": "Start",
@@ -276,6 +356,9 @@
         "zoom_in": "Zoom in",
         "zoom_out": "Zoom out",
         "fit": "Fit to view"
+      },
+      "timeline": {
+        "empty": "No step timings are available yet."
       },
       "step_types": {
         "clone": "Clone",
@@ -299,6 +382,8 @@
       "log_title": "Step Logs",
       "log_live": "Live",
       "log_reconnecting": "Reconnecting…",
+      "log_search_placeholder": "Search logs…",
+      "log_jump_error": "Jump to first error",
       "log_delete_confirm": "Do you really want to delete the step logs?",
       "log_delete_error": "An error occurred when deleting the step logs",
       "actions": {

@@ -1,36 +1,38 @@
 <template>
-  <div class="text-wp-text-100 space-y-2">
-    <ListItem v-for="secret in secrets" :key="secret.id" class="gap-3">
-      <span
-        class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
-      >
-        <Icon name="secret" class="h-4 w-4" />
-      </span>
-
-      <div class="min-w-0 flex-1">
-        <div class="flex min-w-0 flex-wrap items-center gap-2">
+  <div class="text-wp-text-100 space-y-3">
+    <DataTable v-if="secrets.length > 0" :columns="columns">
+      <div v-for="secret in secrets" :key="secret.id" class="wp-table-row">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span
+            class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+          >
+            <Icon name="secret" class="h-4 w-4" />
+          </span>
           <span class="text-wp-text-100 truncate text-sm font-medium" :title="secret.note">{{ secret.name }}</span>
-          <Badge
-            v-if="secret.edit === false"
-            :value="secret.org_id === 0 ? $t('global_level_secret') : $t('org_level_secret')"
-          />
         </div>
-        <div v-if="secret.events.length > 0" class="mt-1.5 hidden flex-wrap gap-1 md:flex">
+
+        <div>
+          <Badge :value="scopeLabel(secret)" />
+        </div>
+
+        <div class="flex flex-wrap gap-1">
           <Badge v-for="event in secret.events" :key="event" :value="event" />
         </div>
-      </div>
 
-      <div v-if="secret.edit !== false" class="ml-auto flex shrink-0 items-center gap-1">
-        <IconButton icon="edit" :title="$t('secrets.edit')" @click="editSecret(secret)" />
-        <IconButton
-          icon="trash"
-          class="hover:text-wp-error-100"
-          :is-loading="isDeleting"
-          :title="$t('secrets.delete')"
-          @click="deleteSecret(secret)"
-        />
+        <div class="flex items-center justify-end gap-1">
+          <template v-if="secret.edit !== false">
+            <IconButton icon="edit" :title="$t('secrets.edit')" @click="editSecret(secret)" />
+            <IconButton
+              icon="trash"
+              class="hover:text-wp-error-100"
+              :is-loading="isDeleting"
+              :title="$t('secrets.delete')"
+              @click="deleteSecret(secret)"
+            />
+          </template>
+        </div>
       </div>
-    </ListItem>
+    </DataTable>
 
     <div v-if="loading" class="flex justify-center py-6">
       <Icon name="spinner" class="text-wp-text-alt-100 animate-spin" />
@@ -50,13 +52,14 @@
 </template>
 
 <script lang="ts" setup>
-import { toRef } from 'vue';
+import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import Badge from '~/components/atomic/Badge.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
-import ListItem from '~/components/atomic/ListItem.vue';
+import DataTable from '~/components/layout/DataTable.vue';
+import type { TableColumn } from '~/components/layout/DataTable.vue';
 import type { Secret } from '~/lib/api/types';
 
 const props = defineProps<{
@@ -73,6 +76,23 @@ const emit = defineEmits<{
 const i18n = useI18n();
 
 const secrets = toRef(props, 'modelValue');
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'name', label: i18n.t('secrets.name') },
+  { key: 'scope', label: i18n.t('table.scope'), width: '8rem' },
+  { key: 'events', label: i18n.t('secrets.events.events') },
+  { key: 'actions', label: i18n.t('table.actions'), width: '5.5rem', align: 'right' },
+]);
+
+function scopeLabel(secret: Secret) {
+  if (secret.org_id === 0 && secret.repo_id === 0) {
+    return i18n.t('global_level_secret');
+  }
+  if (secret.repo_id === 0) {
+    return i18n.t('org_level_secret');
+  }
+  return i18n.t('table.repository');
+}
 
 function editSecret(secret: Secret) {
   emit('edit', secret);

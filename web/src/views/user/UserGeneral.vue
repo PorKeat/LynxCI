@@ -37,6 +37,19 @@
         :description="$t('user.settings.general.pipeline_logs.collapse_groups.desc')"
       />
     </InputField>
+
+    <InputField v-slot="{ id }" :label="$t('workspace.density')">
+      <SelectField :id="id" v-model="density" :options="densityOptions" />
+    </InputField>
+
+    <div class="mb-5">
+      <Checkbox
+        :model-value="focusMode"
+        :label="$t('workspace.focus_mode')"
+        :description="$t('workspace.focus_mode_desc')"
+        @update:model-value="focusMode = $event"
+      />
+    </div>
   </Settings>
 </template>
 
@@ -67,6 +80,21 @@ const collapseLogGroupsByDefault = computed<boolean>({
     setUserConfig('collapseLogGroupsByDefault', value);
   },
 });
+
+const density = computed<'comfortable' | 'compact'>({
+  get: () => userConfig.value.density,
+  set: (value) => setUserConfig('density', value),
+});
+
+const focusMode = computed<boolean>({
+  get: () => userConfig.value.focusMode,
+  set: (value) => setUserConfig('focusMode', value),
+});
+
+const densityOptions = computed(() => [
+  { value: 'comfortable', text: t('workspace.comfortable_mode') },
+  { value: 'compact', text: t('workspace.compact_mode') },
+]);
 
 const localeOptions = computed(() =>
   SUPPORTED_LOCALES.map((supportedLocale) => ({

@@ -10,50 +10,57 @@
       <Button v-else :text="$t('admin.settings.users.add')" start-icon="plus" @click="showAddUser" />
     </template>
 
-    <div v-if="!selectedUser" class="text-wp-text-100 space-y-2">
-      <ListItem v-for="user in users" :key="user.id" class="gap-3">
-        <img
-          v-if="user.avatar_url"
-          class="border-wp-background-400/50 h-9 w-9 shrink-0 rounded-lg border object-cover dark:border-white/10"
-          :src="user.avatar_url"
-          alt=""
-        />
-        <span
-          v-else
-          class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
-        >
-          <Icon name="user" class="h-4 w-4" />
-        </span>
+    <div v-if="!selectedUser" class="text-wp-text-100 space-y-3">
+      <DataTable v-if="users && users.length > 0" :columns="columns">
+        <div v-for="user in users" :key="user.id" class="wp-table-row">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <img
+              v-if="user.avatar_url"
+              class="border-wp-background-400/50 h-8 w-8 shrink-0 rounded-lg border object-cover dark:border-white/10"
+              :src="user.avatar_url"
+              alt=""
+            />
+            <span
+              v-else
+              class="border-wp-background-400/50 bg-wp-background-100/60 text-wp-text-alt-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border dark:border-white/10 dark:bg-white/5"
+            >
+              <Icon name="user" class="h-4 w-4" />
+            </span>
 
-        <div class="min-w-0 flex-1">
-          <span class="text-wp-text-100 block truncate text-sm font-medium">{{ user.login }}</span>
-          <div class="mt-1.5 flex flex-wrap gap-1">
+            <div class="min-w-0">
+              <span class="text-wp-text-100 block truncate text-sm font-medium">{{ user.login }}</span>
+              <div class="mt-1 flex flex-wrap gap-1">
+                <Badge
+                  v-if="user.admin_revoked"
+                  :value="$t('admin.settings.users.admin.admin_revoked')"
+                  :title="$t('admin.settings.users.admin.admin_revoked_desc')"
+                />
+                <Badge
+                  v-else-if="user.admin_env"
+                  :value="$t('admin.settings.users.admin.admin_env')"
+                  :title="$t('admin.settings.users.admin.admin_env_desc')"
+                />
+                <Badge v-else-if="user.admin" :value="$t('admin.settings.users.admin.admin')" />
+              </div>
+            </div>
+          </div>
+
+          <div>
             <Badge v-if="forgesMap.has(user.forge_id)" :value="forgesMap.get(user.forge_id)" />
-            <Badge
-              v-if="user.admin_revoked"
-              :value="$t('admin.settings.users.admin.admin_revoked')"
-              :title="$t('admin.settings.users.admin.admin_revoked_desc')"
+          </div>
+
+          <div class="flex items-center justify-end gap-1">
+            <IconButton icon="edit" :title="$t('admin.settings.users.edit_user')" @click="editUser(user)" />
+            <IconButton
+              icon="trash"
+              :title="$t('admin.settings.users.delete_user')"
+              class="hover:text-wp-error-100"
+              :is-loading="isDeleting"
+              @click="deleteUser(user)"
             />
-            <Badge
-              v-else-if="user.admin_env"
-              :value="$t('admin.settings.users.admin.admin_env')"
-              :title="$t('admin.settings.users.admin.admin_env_desc')"
-            />
-            <Badge v-else-if="user.admin" :value="$t('admin.settings.users.admin.admin')" />
           </div>
         </div>
-
-        <div class="ml-auto flex shrink-0 items-center gap-1">
-          <IconButton icon="edit" :title="$t('admin.settings.users.edit_user')" @click="editUser(user)" />
-          <IconButton
-            icon="trash"
-            :title="$t('admin.settings.users.delete_user')"
-            class="hover:text-wp-error-100"
-            :is-loading="isDeleting"
-            @click="deleteUser(user)"
-          />
-        </div>
-      </ListItem>
+      </DataTable>
 
       <div v-if="loading" class="flex justify-center py-6">
         <Icon name="spinner" class="text-wp-text-alt-100 animate-spin" />
@@ -146,7 +153,8 @@ import Badge from '~/components/atomic/Badge.vue';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import IconButton from '~/components/atomic/IconButton.vue';
-import ListItem from '~/components/atomic/ListItem.vue';
+import DataTable from '~/components/layout/DataTable.vue';
+import type { TableColumn } from '~/components/layout/DataTable.vue';
 import Warning from '~/components/atomic/Warning.vue';
 import Checkbox from '~/components/form/Checkbox.vue';
 import InputField from '~/components/form/InputField.vue';
@@ -167,6 +175,12 @@ const notifications = useNotifications();
 const { t } = useI18n();
 
 const forgesMap = ref<Map<number, string>>(new Map());
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'user', label: t('table.user') },
+  { key: 'forge', label: t('admin.settings.users.forge'), width: '10rem' },
+  { key: 'actions', label: t('table.actions'), width: '5.5rem', align: 'right' },
+]);
 
 const selectedUser = ref<Partial<User>>();
 const isEditingUser = computed(() => !!selectedUser.value?.id);

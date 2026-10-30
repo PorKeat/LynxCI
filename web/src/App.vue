@@ -1,20 +1,28 @@
 <template>
-  <div class="app bg-wp-background-100 dark:bg-wp-background-300 m-auto flex h-full w-full flex-col">
+  <div
+    class="app bg-wp-background-100 dark:bg-wp-background-300 m-auto flex h-full w-full flex-col"
+    :class="{ 'density-compact': density === 'compact' }"
+  >
     <router-view v-if="layout === 'blank'" />
     <template v-else>
       <Navbar />
-      <main
-        class="relative flex h-full min-h-0 bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.05),transparent_42%)] dark:bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.08),transparent_42%)]"
-      >
-        <div id="scroll-component" class="flex grow flex-col overflow-y-auto">
-          <router-view />
-        </div>
-        <transition name="slide-right">
-          <PipelineFeedSidebar
-            class="dark:shadow-wp-background-500 absolute top-0 right-0 bottom-0 w-full max-w-80 border-l shadow-lg xl:max-w-96"
-          />
-        </transition>
-      </main>
+      <div class="flex min-h-0 flex-1">
+        <WorkspaceSidebar v-if="!focusMode" />
+        <main
+          class="relative flex min-h-0 min-w-0 flex-1 bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.05),transparent_42%)] dark:bg-[radial-gradient(circle_at_15%_-10%,rgba(246,96,8,0.08),transparent_42%)]"
+        >
+          <div id="scroll-component" class="flex grow flex-col overflow-y-auto pb-16 lg:pb-0">
+            <router-view />
+          </div>
+          <transition name="slide-right">
+            <PipelineFeedSidebar
+              class="dark:shadow-wp-background-500 absolute top-0 right-0 bottom-0 w-full max-w-80 border-l shadow-lg xl:max-w-96"
+            />
+          </transition>
+        </main>
+      </div>
+      <MobileNav v-if="!focusMode" />
+      <CommandPalette />
     </template>
     <notifications position="bottom right" />
   </div>
@@ -25,14 +33,19 @@ import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
+import CommandPalette from '~/components/layout/CommandPalette.vue';
+import MobileNav from '~/components/layout/MobileNav.vue';
+import WorkspaceSidebar from '~/components/layout/WorkspaceSidebar.vue';
 import Navbar from '~/components/layout/header/Navbar.vue';
 import PipelineFeedSidebar from '~/components/pipeline-feed/PipelineFeedSidebar.vue';
 import useApiClient from '~/compositions/useApiClient';
 import useNotifications from '~/compositions/useNotifications';
+import useUserConfig from '~/compositions/useUserConfig';
 
 const route = useRoute();
 const apiClient = useApiClient();
 const { notify } = useNotifications();
+const { userConfig } = useUserConfig();
 const i18n = useI18n();
 
 // eslint-disable-next-line promise/prefer-await-to-callbacks
@@ -45,6 +58,8 @@ apiClient.setErrorHandler((err) => {
 });
 
 const layout = computed(() => route.meta.layout ?? 'default');
+const focusMode = computed(() => userConfig.value.focusMode);
+const density = computed(() => userConfig.value.density);
 
 const { locale } = useI18n();
 watch(
