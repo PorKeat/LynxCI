@@ -74,12 +74,26 @@ Requirements:
 - Node.js 24+ with pnpm 12+ (`corepack enable`)
 - Docker for running pipeline containers
 
-Useful commands:
+Start the whole stack locally with one command:
 
 ```bash
-make build                    # frontend, server, agent, and CLI
-go test ./...                 # Go tests
-cd web && pnpm test --run     # frontend tests
+make run   # install dependencies, generate local secrets, start server + UI
+```
+
+Open <http://localhost:8000>. `make run` creates `.env` from `.env.example` when
+it is missing, generates the agent and gRPC secrets, then starts the server and
+the Vite dev server; the server proxies the UI to Vite. The agent starts as well
+when Docker is running.
+
+Other useful commands:
+
+```bash
+make dev       # start the stack without re-running setup
+make doctor    # check toolchain, ports, and .env
+make build     # frontend, server, agent, and CLI into dist/
+make test      # Go test suites
+make test-ui   # lint, format check, typecheck, and frontend tests
+make help      # list every target
 ```
 
 The documentation site lives in [`docs/`](docs/) and is built with Docusaurus.

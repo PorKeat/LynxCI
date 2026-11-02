@@ -121,14 +121,19 @@ export const usePipelineStore = defineStore('pipelines', () => {
   );
 
   async function loadPipelineFeed() {
-    await repoStore.loadRepos();
+    if (repoStore.ownedRepoIds.length === 0) {
+      await repoStore.loadRepos();
+    }
 
     loading.value = true;
-    const _pipelines = await apiClient.getPipelineFeed();
-    _pipelines.forEach((pipeline) => {
-      setPipeline(pipeline.repo_id, pipeline);
-    });
-    loading.value = false;
+    try {
+      const _pipelines = await apiClient.getPipelineFeed();
+      _pipelines.forEach((pipeline) => {
+        setPipeline(pipeline.repo_id, pipeline);
+      });
+    } finally {
+      loading.value = false;
+    }
   }
 
   return {

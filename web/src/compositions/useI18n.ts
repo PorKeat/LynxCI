@@ -1,18 +1,31 @@
 import { useStorage } from '@vueuse/core';
-import { SUPPORTED_LOCALES } from 'virtual:vue-i18n-supported-locales';
 import { nextTick } from 'vue';
 import { createI18n } from 'vue-i18n';
 
 import { useDate } from './useDate';
 
-export function getUserLanguage(): string {
+export const SELECTABLE_LOCALES = ['en', 'km'] as const;
+type SelectableLocale = (typeof SELECTABLE_LOCALES)[number];
+
+function isSelectableLocale(locale: string): locale is SelectableLocale {
+  return (SELECTABLE_LOCALES as readonly string[]).includes(locale);
+}
+
+export function getUserLanguage(): SelectableLocale {
   let browserLocale = navigator.language;
-  if (!SUPPORTED_LOCALES.includes(browserLocale)) {
+  if (!isSelectableLocale(browserLocale)) {
     browserLocale = browserLocale.split('-')[0];
   }
-  const selectedLocale = useStorage('lynx-ci:locale', browserLocale).value;
+  if (!isSelectableLocale(browserLocale)) {
+    browserLocale = 'en';
+  }
 
-  return selectedLocale;
+  const selectedLocale = useStorage('lynx-ci:locale', browserLocale);
+  if (!isSelectableLocale(selectedLocale.value)) {
+    selectedLocale.value = 'en';
+  }
+
+  return selectedLocale.value as SelectableLocale;
 }
 
 const { setDateLocale } = useDate();
@@ -34,6 +47,9 @@ const loadLocaleMessages = async (locale: string) => {
 };
 
 export const setI18nLanguage = async (lang: string): Promise<void> => {
+  if (!isSelectableLocale(lang)) {
+    return;
+  }
   if (!i18n.global.availableLocales.includes(lang)) {
     await loadLocaleMessages(lang);
   }

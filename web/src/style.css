@@ -10,6 +10,11 @@
   --wp-background-400: #e8d7c9;
   --wp-background-500: #d7c0ae;
 
+  --wp-chrome-100: #f7eee6;
+  --wp-chrome-200: #efe0d3;
+  --wp-chrome-300: #e2cebe;
+  --wp-chrome-400: #cfb49e;
+
   --wp-text-100: #4a403a;
   --wp-text-200: #2e2723;
   --wp-text-alt-100: #7a6a5f;
@@ -69,6 +74,11 @@
   --wp-background-400: var(--color-int-wp-secondary-600);
   --wp-background-500: var(--color-int-wp-secondary-800);
 
+  --wp-chrome-100: var(--color-int-wp-secondary-300);
+  --wp-chrome-200: var(--color-int-wp-secondary-200);
+  --wp-chrome-300: var(--color-int-wp-secondary-100);
+  --wp-chrome-400: #474247;
+
   --wp-text-100: #e9e1db;
   --wp-text-200: #f6f1ec;
   --wp-text-alt-100: #b6a79c;
@@ -124,7 +134,7 @@
   position: relative;
   background:
     radial-gradient(circle at 8% -60%, rgba(246, 96, 8, 0.28), transparent 55%),
-    linear-gradient(135deg, #17151a 0%, #1e1b21 100%);
+    linear-gradient(135deg, var(--wp-chrome-200) 0%, var(--wp-chrome-100) 100%);
   box-shadow:
     inset 0 -1px 0 rgba(246, 96, 8, 0.35),
     0 12px 32px -24px rgba(246, 96, 8, 0.65);
@@ -133,7 +143,7 @@
 :root[data-theme='light'] .wp-navbar {
   background:
     radial-gradient(circle at 8% -70%, rgba(246, 96, 8, 0.12), transparent 55%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(252, 246, 240, 0.97) 100%);
+    linear-gradient(135deg, var(--wp-chrome-100) 0%, var(--wp-chrome-200) 100%);
   box-shadow:
     inset 0 -1px 0 rgba(246, 96, 8, 0.22),
     0 12px 32px -26px rgba(74, 64, 58, 0.35);

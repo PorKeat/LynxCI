@@ -14,6 +14,14 @@
           <div id="scroll-component" class="flex min-w-0 grow flex-col overflow-x-hidden overflow-y-auto">
             <router-view />
           </div>
+          <Transition name="fade">
+            <div
+              v-if="pipelineFeedOpen"
+              class="absolute inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
+              aria-hidden="true"
+              @click="closePipelineFeed"
+            />
+          </Transition>
           <transition name="slide-right">
             <PipelineFeedSidebar
               class="dark:shadow-wp-background-500 absolute top-0 right-0 bottom-0 w-full max-w-80 border-l shadow-lg xl:max-w-96"
@@ -62,6 +70,7 @@ import PipelineFeedSidebar from '~/components/pipeline-feed/PipelineFeedSidebar.
 import useApiClient from '~/compositions/useApiClient';
 import useMobileSidebar from '~/compositions/useMobileSidebar';
 import useNotifications from '~/compositions/useNotifications';
+import usePipelineFeed from '~/compositions/usePipelineFeed';
 import useUserConfig from '~/compositions/useUserConfig';
 
 const route = useRoute();
@@ -69,6 +78,7 @@ const apiClient = useApiClient();
 const { notify } = useNotifications();
 const { userConfig, setUserConfig } = useUserConfig();
 const { isOpen: mobileSidebarOpen, close: closeMobileSidebar } = useMobileSidebar();
+const { isOpen: pipelineFeedOpen, close: closePipelineFeed } = usePipelineFeed();
 const i18n = useI18n();
 
 // eslint-disable-next-line promise/prefer-await-to-callbacks
@@ -90,18 +100,25 @@ function exitFocusMode() {
 
 watch(
   () => route.fullPath,
-  () => closeMobileSidebar(),
+  () => {
+    closeMobileSidebar();
+    closePipelineFeed();
+  },
 );
 
 watch(focusMode, (enabled) => {
   if (enabled) {
     closeMobileSidebar();
+    closePipelineFeed();
   }
 });
 
 onKeyStroke('Escape', () => {
   if (mobileSidebarOpen.value) {
     closeMobileSidebar();
+  }
+  if (pipelineFeedOpen.value) {
+    closePipelineFeed();
   }
 });
 

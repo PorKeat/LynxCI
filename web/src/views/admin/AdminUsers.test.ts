@@ -57,6 +57,18 @@ async function openAddUserForm(wrapper: Awaited<ReturnType<typeof mountAdminUser
   await nextTick();
 }
 
+async function selectForge(wrapper: Awaited<ReturnType<typeof mountAdminUsers>>, value: string) {
+  const trigger = wrapper.find('[role="combobox"]');
+  expect(trigger.exists()).toBe(true);
+  await trigger.trigger('click');
+  await nextTick();
+
+  const option = document.body.querySelector<HTMLButtonElement>(`[role="option"][data-value="${value}"]`);
+  expect(option).not.toBeNull();
+  option!.click();
+  await nextTick();
+}
+
 describe('adminUsers', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -69,24 +81,29 @@ describe('adminUsers', () => {
     const wrapper = await mountAdminUsers();
     await openAddUserForm(wrapper);
 
-    const forgeSelect = wrapper.find('select');
+    const forgeSelect = wrapper.find('[role="combobox"]');
     expect(forgeSelect.exists()).toBe(true);
+    expect(forgeSelect.text()).toContain('github.com');
 
-    const options = forgeSelect.findAll('option');
+    await forgeSelect.trigger('click');
+    await nextTick();
+    const options = [...document.body.querySelectorAll('[role="option"]')];
     expect(options).toHaveLength(2);
-    expect(forgeSelect.element.value).toBe('1');
-    expect(options[1].text()).toBe('gitlab.com');
+    expect(options[1].textContent).toContain('gitlab.com');
+
+    await forgeSelect.trigger('keydown', { key: 'Escape' });
+    await nextTick();
   });
 
   it('keeps the forge select after picking a forge for a new user', async () => {
     const wrapper = await mountAdminUsers();
     await openAddUserForm(wrapper);
 
-    await wrapper.find('select').setValue('2');
+    await selectForge(wrapper, '2');
 
-    const forgeSelect = wrapper.find('select');
+    const forgeSelect = wrapper.find('[role="combobox"]');
     expect(forgeSelect.exists()).toBe(true);
-    expect(forgeSelect.element.value).toBe('2');
+    expect(forgeSelect.text()).toContain('gitlab.com');
   });
 
   it('shows the forge of an existing user read-only', async () => {
@@ -98,7 +115,7 @@ describe('adminUsers', () => {
     await editButton.trigger('click');
     await nextTick();
 
-    expect(wrapper.find('select').exists()).toBe(false);
+    expect(wrapper.find('[role="combobox"]').exists()).toBe(false);
     const forgeInput = wrapper.findAll('input').find((input) => input.element.value === 'gitlab.com');
     expect(forgeInput).toBeDefined();
     expect(forgeInput!.element.disabled).toBe(true);
@@ -150,7 +167,7 @@ describe('adminUsers', () => {
     const wrapper = await mountAdminUsers();
     await openAddUserForm(wrapper);
 
-    await wrapper.find('select').setValue('2');
+    await selectForge(wrapper, '2');
 
     const loginInput = wrapper.findAll('input').find((input) => input.element.placeholder === 'Username');
     expect(loginInput).toBeDefined();

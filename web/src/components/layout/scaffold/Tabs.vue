@@ -3,7 +3,7 @@
   <div ref="tabsViewportRef" class="flex min-w-0 flex-auto">
     <div
       ref="tabsRef"
-      class="border-wp-background-400/60 bg-wp-background-200/60 flex w-fit max-w-full min-w-0 items-center gap-1 rounded-xl border p-1 backdrop-blur dark:border-white/10 dark:bg-white/5"
+      class="border-wp-chrome-300/60 bg-wp-background-100/75 flex w-fit max-w-full min-w-0 items-center gap-1 rounded-xl border p-1 backdrop-blur dark:border-white/10 dark:bg-white/5"
     >
       <router-link
         v-for="tab in visibleTabs"

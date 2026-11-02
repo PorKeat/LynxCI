@@ -55,7 +55,6 @@
 
 <script lang="ts" setup>
 import { useStorage } from '@vueuse/core';
-import { SUPPORTED_LOCALES } from 'virtual:vue-i18n-supported-locales';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -63,7 +62,7 @@ import Checkbox from '~/components/form/Checkbox.vue';
 import InputField from '~/components/form/InputField.vue';
 import SelectField from '~/components/form/SelectField.vue';
 import Settings from '~/components/layout/Settings.vue';
-import { setI18nLanguage } from '~/compositions/useI18n';
+import { SELECTABLE_LOCALES, setI18nLanguage } from '~/compositions/useI18n';
 import { useTheme } from '~/compositions/useTheme';
 import useUserConfig from '~/compositions/useUserConfig';
 import { useWPTitle } from '~/compositions/useWPTitle';
@@ -96,10 +95,11 @@ const densityOptions = computed(() => [
   { value: 'compact', text: t('workspace.compact_mode') },
 ]);
 
+const languageNames = new Intl.DisplayNames(['en'], { type: 'language' });
 const localeOptions = computed(() =>
-  SUPPORTED_LOCALES.map((supportedLocale) => ({
+  SELECTABLE_LOCALES.map((supportedLocale) => ({
     value: supportedLocale,
-    text: new Intl.DisplayNames(supportedLocale, { type: 'language' }).of(supportedLocale) || supportedLocale,
+    text: languageNames.of(supportedLocale) || supportedLocale,
   })),
 );
 

@@ -1,6 +1,6 @@
 <template>
   <header
-    class="text-wp-text-100 border-wp-background-400/60 bg-wp-background-100/85 dark:bg-wp-background-300/85 sticky top-0 z-20 border-b backdrop-blur-xl dark:border-white/5"
+    class="text-wp-text-100 border-wp-chrome-300/60 bg-wp-chrome-100/90 sticky top-0 z-20 border-b backdrop-blur-xl"
     :class="{ 'md:px-4': fullWidth }"
   >
     <Container :full-width="fullWidth" class="relative py-0!">

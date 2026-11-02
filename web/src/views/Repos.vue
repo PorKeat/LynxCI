@@ -1,11 +1,11 @@
 <template>
   <Scaffold v-model:search="search">
     <template #title>
-      <span class="flex items-center gap-2">
+      <span class="flex items-center gap-2.5">
         {{ $t('repositories.title') }}
         <span
           v-if="repos.length > 0"
-          class="border-wp-control-neutral-300/60 bg-wp-control-neutral-100/60 text-wp-text-alt-100 rounded-full border px-2 py-0.5 text-xs font-medium"
+          class="bg-wp-control-neutral-100 text-wp-text-alt-100 rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
         >
           {{ repos.length }}
         </span>
@@ -25,69 +25,42 @@
     </template>
 
     <div class="relative">
-      <div
-        class="bg-int-wp-primary-400/10 pointer-events-none absolute -top-24 left-1/2 h-56 w-[40rem] -translate-x-1/2 rounded-full blur-3xl"
-      />
-
       <div class="relative flex flex-col gap-8">
-        <div v-if="loading" class="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-hidden="true">
-          <div
-            v-for="i in 3"
-            :key="i"
-            class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 animate-pulse rounded-xl border p-4 backdrop-blur dark:border-white/10"
-          >
-            <div class="flex items-center justify-between">
-              <span class="bg-wp-control-neutral-200/70 h-3 w-24 rounded-full dark:bg-white/10" />
-              <span class="bg-wp-control-neutral-200/70 h-2 w-2 rounded-full dark:bg-white/10" />
-            </div>
-            <div class="bg-wp-control-neutral-200/70 mt-3 h-7 w-12 rounded-full dark:bg-white/10" />
+        <div
+          v-if="loading"
+          class="border-wp-background-400/70 bg-wp-background-200 divide-wp-background-400/60 grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/5 dark:border-white/10"
+          aria-hidden="true"
+        >
+          <div v-for="i in 3" :key="i" class="flex animate-pulse items-center justify-between gap-4 px-4 py-3.5">
+            <span class="bg-wp-control-neutral-200/70 h-3 w-24 rounded-md dark:bg-white/10" />
+            <span class="bg-wp-control-neutral-200/70 h-6 w-8 rounded-md dark:bg-white/10" />
           </div>
         </div>
 
-        <div v-else-if="repos.length > 0" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div
-            class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-4 backdrop-blur dark:border-white/10"
-          >
-            <div class="flex items-center justify-between">
-              <span class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
-                {{ $t('repositories.stats.repositories') }}
-              </span>
-              <span class="bg-int-wp-primary-400 h-2 w-2 rounded-full" />
-            </div>
-            <div class="text-wp-text-100 mt-2 text-2xl font-semibold">{{ repos.length }}</div>
+        <dl
+          v-else-if="repos.length > 0"
+          class="border-wp-background-400/70 bg-wp-background-200 divide-wp-background-400/60 grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/5 dark:border-white/10"
+        >
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5">
+            <dt class="text-wp-text-alt-100 text-xs font-medium">{{ $t('repositories.stats.repositories') }}</dt>
+            <dd class="text-wp-text-100 text-xl font-semibold tabular-nums">{{ repos.length }}</dd>
           </div>
-
-          <div
-            class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-4 backdrop-blur dark:border-white/10"
-          >
-            <div class="flex items-center justify-between">
-              <span class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
-                {{ $t('repositories.stats.active') }}
-              </span>
-              <span class="bg-wp-state-ok-100 h-2 w-2 rounded-full" />
-            </div>
-            <div class="text-wp-text-100 mt-2 text-2xl font-semibold">{{ activePipelines }}</div>
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5">
+            <dt class="text-wp-text-alt-100 text-xs font-medium">{{ $t('repositories.stats.active') }}</dt>
+            <dd class="text-wp-text-100 text-xl font-semibold tabular-nums">{{ activePipelines }}</dd>
           </div>
-
-          <div
-            class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 rounded-xl border p-4 backdrop-blur dark:border-white/10"
-          >
-            <div class="flex items-center justify-between">
-              <span class="text-wp-text-alt-100 text-[11px] font-semibold tracking-wider uppercase">
-                {{ $t('repositories.stats.attention') }}
-              </span>
-              <span class="bg-wp-error-100 h-2 w-2 rounded-full" />
-            </div>
-            <div class="text-wp-text-100 mt-2 text-2xl font-semibold">{{ attentionPipelines }}</div>
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5">
+            <dt class="text-wp-text-alt-100 text-xs font-medium">{{ $t('repositories.stats.attention') }}</dt>
+            <dd class="text-wp-text-100 text-xl font-semibold tabular-nums">{{ attentionPipelines }}</dd>
           </div>
-        </div>
+        </dl>
 
         <Transition name="fade" mode="out-in">
           <div v-if="loading" class="grid grid-cols-1 gap-4 md:grid-cols-2" aria-hidden="true">
             <div
               v-for="i in 4"
               :key="i"
-              class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 animate-pulse rounded-xl border p-4 backdrop-blur dark:border-white/10"
+              class="border-wp-background-400/70 bg-wp-background-200 animate-pulse rounded-xl border p-4 dark:border-white/10"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <span class="bg-wp-control-neutral-200/70 h-10 w-10 shrink-0 rounded-lg dark:bg-white/10" />
@@ -115,10 +88,10 @@
 
           <div
             v-else-if="reposLastActivity.length === 0"
-            class="border-wp-background-400/70 bg-wp-background-200/50 dark:bg-wp-background-200/40 rounded-2xl border p-10 text-center backdrop-blur dark:border-white/10"
+            class="border-wp-background-400/70 bg-wp-background-200 rounded-xl border p-9 text-center dark:border-white/10"
           >
             <span
-              class="border-wp-background-400/60 bg-wp-background-100 text-wp-text-alt-100 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border dark:border-white/10 dark:bg-white/5"
+              class="bg-wp-background-100 text-wp-text-alt-100 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg dark:bg-white/5"
             >
               <Icon name="search" class="h-7 w-7" />
             </span>
@@ -134,10 +107,9 @@
           <div v-else class="grid gap-8">
             <section v-if="search === '' && reposLastAccess.length > 0 && repos.length > 4" class="flex flex-col gap-4">
               <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-2">
-                  <span class="bg-int-wp-primary-400 h-1 w-6 rounded-full" />
-                  <h2 class="text-wp-text-100 text-lg font-semibold">{{ $t('repositories.last.title') }}</h2>
-                </div>
+                <h2 class="text-wp-text-100 text-lg font-semibold tracking-tight">
+                  {{ $t('repositories.last.title') }}
+                </h2>
                 <span class="text-wp-text-alt-100 text-sm">{{ $t('repositories.last.desc') }}</span>
               </div>
               <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -147,12 +119,9 @@
 
             <section class="flex flex-col gap-4">
               <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-2">
-                  <span class="bg-int-wp-primary-400 h-1 w-6 rounded-full" />
-                  <h2 class="text-wp-text-100 text-lg font-semibold">
-                    {{ search === '' ? $t('repositories.all.title') : $t('repositories.search.results') }}
-                  </h2>
-                </div>
+                <h2 class="text-wp-text-100 text-lg font-semibold tracking-tight">
+                  {{ search === '' ? $t('repositories.all.title') : $t('repositories.search.results') }}
+                </h2>
                 <span class="text-wp-text-alt-100 text-sm">
                   {{
                     search === ''

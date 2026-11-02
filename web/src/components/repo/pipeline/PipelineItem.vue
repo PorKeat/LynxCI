@@ -20,12 +20,7 @@
               loading="lazy"
               @error="avatarFailed = true"
             />
-            <img
-              v-else
-              :src="logoMark"
-              class="hidden h-5 w-5 shrink-0 rounded-full object-cover sm:block"
-              alt="LynxCI"
-            />
+            <img v-else :src="logo" class="hidden h-6 w-auto shrink-0 object-contain sm:block" alt="LynxCI" />
           </template>
           <Icon v-else name="stopwatch" class="text-wp-text-alt-100 h-4 w-4 shrink-0" />
           <RenderMarkdown
@@ -75,7 +70,7 @@
 import { computed, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import logoMark from '~/assets/logo-mark.png';
+import logo from '~/assets/logo.png';
 import Icon from '~/components/atomic/Icon.vue';
 import type { IconNames } from '~/components/atomic/Icon.vue';
 import ListItem from '~/components/atomic/ListItem.vue';

@@ -2,7 +2,6 @@ import { useStorage } from '@vueuse/core';
 import { computed } from 'vue';
 
 interface UserConfig {
-  isPipelineFeedOpen: boolean;
   redirectUrl: string;
   collapseLogGroupsByDefault: boolean;
   density: 'comfortable' | 'compact';
@@ -13,7 +12,6 @@ interface UserConfig {
 const config = useStorage<UserConfig>(
   'lynx-ci:user-config',
   {
-    isPipelineFeedOpen: false,
     redirectUrl: '',
     collapseLogGroupsByDefault: true,
     density: 'comfortable',

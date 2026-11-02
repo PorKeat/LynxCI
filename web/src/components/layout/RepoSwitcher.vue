@@ -3,8 +3,8 @@
     id="repo-switcher-trigger"
     ref="triggerRef"
     type="button"
-    class="border-wp-background-400/70 bg-wp-background-200/60 dark:bg-wp-background-200/50 hover:border-int-wp-primary-400/30 hover:bg-wp-control-neutral-100/70 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors dark:border-white/10 dark:hover:bg-white/5"
-    :class="{ 'ring-int-wp-primary-400/30 ring-1': isOpen }"
+    class="hover:bg-wp-control-neutral-100/70 focus-visible:ring-int-wp-primary-400/30 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none dark:hover:bg-white/5"
+    :class="{ 'bg-wp-control-neutral-100/70 dark:bg-white/5': isOpen }"
     :title="$t('workspace.switch_repository')"
     aria-haspopup="dialog"
     :aria-expanded="isOpen"
@@ -16,14 +16,11 @@
         v-if="currentRepo.avatar_url && !failedAvatars.has(currentRepo.id)"
         :src="currentRepo.avatar_url"
         alt=""
-        class="h-8 w-8 shrink-0 rounded-lg object-cover"
+        class="h-7 w-7 shrink-0 rounded-md object-cover"
         @error="markAvatarFailed(currentRepo.id)"
       />
-      <span
-        v-else
-        class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
-      >
-        {{ initial(currentRepo.name) }}
+      <span v-else class="text-int-wp-primary-400 flex h-7 w-7 shrink-0 items-center justify-center">
+        <Icon name="repo" class="h-4 w-4" />
       </span>
       <span class="min-w-0 flex-1">
         <span class="text-wp-text-alt-100 block truncate text-[10px]">{{ currentRepo.owner }}</span>
@@ -31,9 +28,7 @@
       </span>
     </template>
     <template v-else>
-      <span
-        class="bg-int-wp-primary-400/10 text-int-wp-primary-400 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-      >
+      <span class="text-int-wp-primary-400 flex h-7 w-7 shrink-0 items-center justify-center">
         <Icon name="repo" class="h-4 w-4" />
       </span>
       <span class="min-w-0 flex-1">
@@ -307,10 +302,6 @@ function selectFirst() {
 
 function isCurrentRepo(repo: Repo) {
   return currentRepo.value?.id === repo.id;
-}
-
-function initial(name?: string) {
-  return (name ?? '?').charAt(0).toUpperCase();
 }
 
 function markAvatarFailed(id: number) {

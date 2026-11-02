@@ -49,6 +49,7 @@
     </button>
 
     <div class="ml-auto flex min-w-0 items-center gap-2">
+      <ActivePipelines v-if="user" />
       <button
         type="button"
         class="text-wp-text-alt-100 hover:bg-wp-control-neutral-100/70 hover:text-wp-text-100 flex h-8 w-8 items-center justify-center rounded-lg transition-colors md:hidden dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
@@ -94,6 +95,7 @@ import { useRoute } from 'vue-router';
 import logo from '~/assets/logo.png';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
+import ActivePipelines from '~/components/layout/header/ActivePipelines.vue';
 import useAuthentication from '~/compositions/useAuthentication';
 import useCommandPalette from '~/compositions/useCommandPalette';
 import useMobileSidebar from '~/compositions/useMobileSidebar';

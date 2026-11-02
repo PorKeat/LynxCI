@@ -8,7 +8,7 @@
         color === 'gray',
       'border-wp-background-400/60 bg-wp-background-200/60 text-wp-text-100 hover:border-int-wp-primary-400/40 hover:bg-wp-control-neutral-100/70 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10':
         color === 'glass',
-      'border-int-wp-primary-600/70 from-int-wp-primary-400 via-int-wp-primary-500 to-int-wp-primary-600 text-wp-primary-text-100 bg-linear-to-br shadow-[0_8px_20px_-10px_rgba(246,96,8,0.9)] hover:-translate-y-px hover:shadow-[0_10px_24px_-10px_rgba(246,96,8,1)] hover:brightness-110 active:translate-y-0':
+      'border-int-wp-primary-600/70 from-int-wp-primary-400 via-int-wp-primary-500 to-int-wp-primary-600 text-wp-primary-text-100 bg-linear-to-br hover:brightness-110 active:brightness-95':
         color === 'primary',
       'border-wp-state-ok-100/30 bg-wp-state-ok-100/10 text-wp-state-ok-100 hover:bg-wp-state-ok-100/20':
         color === 'green',

@@ -74,7 +74,7 @@
             loading="lazy"
             @error="avatarFailed = true"
           />
-          <img v-else :src="logoMark" alt="LynxCI" class="h-5 w-5 shrink-0 rounded-full object-cover" />
+          <img v-else :src="logo" alt="LynxCI" class="h-6 w-auto shrink-0 object-contain" />
           <span class="text-wp-text-100 truncate">{{ pipeline!.author }}</span>
         </span>
         <span
@@ -183,7 +183,7 @@ import { computed, onBeforeUnmount, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
-import logoMark from '~/assets/logo-mark.png';
+import logo from '~/assets/logo.png';
 import Button from '~/components/atomic/Button.vue';
 import Icon from '~/components/atomic/Icon.vue';
 import Container from '~/components/layout/Container.vue';
